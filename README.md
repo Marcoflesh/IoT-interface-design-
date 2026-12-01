@@ -6,7 +6,7 @@
 
 Un ESP32 mide **pH, turbidez, conductividad y temperatura** cada 20 segundos, guarda las lecturas en **ThingSpeak** y en **MariaDB**, y una página web las resume en un **semáforo**.
 
-[**🌐 Página en vivo**](https://marcoflesh.github.io/IoT-interface-design-/) · [**📘 Booklet (PDF)**](booklet/Booklet_Water_Boys.pdf) · [**🔌 Hardware y manuales**](hardware/) · [**🧭 Guías**](guias/)
+[**Página en vivo**](https://marcoflesh.github.io/IoT-interface-design-/) · [**Booklet (PDF)**](booklet/Booklet_Water_Boys.pdf) · [**Hardware y manuales**](hardware/) · [**Guías**](guias/)
 
 ![ESP32](https://img.shields.io/badge/ESP32-WROOM--32-0C2340) ![Arduino](https://img.shields.io/badge/Arduino_IDE-firmware-2E6BB5) ![ThingSpeak](https://img.shields.io/badge/ThingSpeak-canal_privado-1D4F8F) ![MariaDB](https://img.shields.io/badge/MariaDB-11.4-3A4F7A) ![Docker](https://img.shields.io/badge/Docker-compose-0F7C8C) ![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-docs%2F-0b6666)
 
@@ -38,10 +38,10 @@ flowchart LR
 
 | Color | Regla |
 |---|---|
-| 🟢 Verde | Los 4 parámetros en rango |
-| 🟡 Amarillo | 3 o 2 de 4 en rango |
-| 🔴 Rojo | 1 o 0 de 4 en rango |
-| ⚪ Gris | Falta un dato o la última lectura tiene más de 3 min |
+| Verde | Los 4 parámetros en rango |
+| Amarillo | 3 o 2 de 4 en rango |
+| Rojo | 1 o 0 de 4 en rango |
+| Gris | Falta un dato o la última lectura tiene más de 3 min |
 
 | Variable | Rango aceptable | Crítico |
 |---|---|---|
@@ -56,19 +56,19 @@ Los rangos se pueden cambiar en **Ajustes** de la página.
 
 ```
 IoT-interface-design-/
-├── 📘 booklet/          Booklet del proyecto (PDF) y sus fuentes
-├── 🔌 hardware/         Lista de materiales, pines, manuales de sensores y PCB
-├── 📟 esp32/            Programas del ESP32
-│   ├── calidad_agua/    firmware principal (pH, turbidez, TDS, DS18B20, HC-SR04T → ThingSpeak + API)
-│   └── prueba_red/      prueba de WiFi y de la API
-├── 🌐 docs/             Página web (HTML, CSS, JS, Chart.js) · la publica GitHub Pages
-├── 🗄️ api/              API Node + Express, puente ThingSpeak → MariaDB y migraciones SQL
-├── 🐳 docker/           Dockerfile y configuración de nginx
-├── 🧭 guias/            Paso a paso: Fedora, Windows, Docker general y puesta en marcha
-├── 🛠️ scripts/          Scripts de Fedora (bash) y Windows (PowerShell)
-├── 🧪 tests/            Pruebas del semáforo
-├── 🎤 presentacion/     Presentación final
-├── 📋 proyecto/         handoff, trazabilidad y roadmap
+├── booklet/          Booklet del proyecto (PDF) y sus fuentes
+├── hardware/         Lista de materiales, pines, manuales de sensores y PCB
+├── esp32/            Programas del ESP32
+│   ├── calidad_agua/ firmware principal (pH, turbidez, TDS, DS18B20, HC-SR04T → ThingSpeak + API)
+│   └── prueba_red/   prueba de WiFi y de la API
+├── docs/             Página web (HTML, CSS, JS, Chart.js) · la publica GitHub Pages
+├── api/              API Node + Express, puente ThingSpeak → MariaDB y migraciones SQL
+├── docker/           Dockerfile y configuración de nginx
+├── guias/            Paso a paso: Fedora, Windows, Docker general y puesta en marcha
+├── scripts/          Scripts de Fedora (bash) y Windows (PowerShell)
+├── tests/            Pruebas del semáforo
+├── presentacion/     Presentación final
+├── proyecto/         handoff, trazabilidad y roadmap
 ├── docker-compose.yml          MariaDB dentro de Docker (Windows, Mac, Linux)
 ├── docker-compose.fedora.yml   usa la MariaDB instalada en Fedora
 ├── .env.example                plantilla de contraseñas y llaves
@@ -110,7 +110,7 @@ docker compose --profile thingspeak up -d --build
 
 Después: página en http://localhost:8080 y estado de la API en http://localhost:8080/api/salud.
 
-> 🔒 `.env` y `secretos.h` están en `.gitignore`. Nunca pongan la Write API Key ni la `ESP32_API_KEY` en `docs/`: todo lo que está ahí es público.
+> `.env` y `secretos.h` están en `.gitignore`. Nunca pongan la Write API Key ni la `ESP32_API_KEY` en `docs/`: todo lo que está ahí es público.
 
 ## Pruebas
 
