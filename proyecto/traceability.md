@@ -76,3 +76,4 @@
 | R61 | Usuario | Portada sin "Proyecto IoT", sin subtítulo ni texto inferior; página 4 sin la nota de librerías | `booklet/fuente/booklet.html` → PDF | ✅ Hecho |
 | R62 | Usuario | Integrantes del equipo en el README | README (Equipo) y booklet página 2 | ✅ Hecho |
 | R63 | Usuario | Quitar los emojis del README | README (enlaces, estructura, semáforo, aviso de llaves) | ✅ Hecho |
+| R64 | Usuario | Cambiar lo necesario para el firmware nuevo del equipo (v1.7.0) | `calidad_agua.ino` v1.7.1 (ThingSpeak primero + `ts_entry_id`), esp32/README, hardware/README, guías, booklet (LCD, pines, diagrama, calibración) | ✅ Hecho. ⚠️ pH en null deja el semáforo gris: decisión pendiente |

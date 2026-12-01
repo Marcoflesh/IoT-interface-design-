@@ -73,7 +73,7 @@ Los cambios dentro de `docs/` se ven con solo recargar el navegador. Si cambian 
 1. Saquen la **IP de la laptop** que corre Docker (misma red WiFi que el ESP32):
    Windows `ipconfig` (Adaptador Wi-Fi → IPv4) · Mac `ipconfig getifaddr en0` · Linux `hostname -I`.
 2. Copien `esp32/secretos.example.h` como `esp32/calidad_agua/secretos.h` y llenen: WiFi, `TS_WRITE_KEY`, `API_URL` (ej. `http://192.168.1.50:8080/api/lecturas`) y `API_KEY` (la misma `ESP32_API_KEY` del `.env`).
-3. Suban `esp32/calidad_agua/calidad_agua.ino` (librerías OneWire y DallasTemperature). Es el programa del equipo con la `X-API-Key` y los campos que pide la API.
+3. Suban `esp32/calidad_agua/calidad_agua.ino` (librerías OneWire, DallasTemperature y LiquidCrystal). Es el programa del equipo con la `X-API-Key` y los campos que pide la API.
 4. Monitor serie: cada 20 s debe salir `API -> 201 guardado en MariaDB`.
 
 Qué significa cada respuesta de la API:

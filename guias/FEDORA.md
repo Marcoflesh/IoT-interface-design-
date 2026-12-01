@@ -199,7 +199,7 @@ Prueba también desde **tu celular conectado a la misma WiFi**: abre `http://IP-
    sudo usermod -aG dialout $USER
    ```
 2. Conecta el ESP32 y revisa que aparezca: `ls /dev/ttyUSB* /dev/ttyACM*`.
-3. Abre `esp32/calidad_agua/calidad_agua.ino` en Arduino IDE (instala las librerías **OneWire** y **DallasTemperature**). En esa misma carpeta copia `esp32/secretos.example.h` como `secretos.h` y llénalo:
+3. Abre `esp32/calidad_agua/calidad_agua.ino` en Arduino IDE (instala las librerías **OneWire**, **DallasTemperature** y **LiquidCrystal**). En esa misma carpeta copia `esp32/secretos.example.h` como `secretos.h` y llénalo:
    ```cpp
    const char* WIFI_SSID     = "TU_RED";          // la misma red que la laptop
    const char* WIFI_PASSWORD = "TU_CLAVE";

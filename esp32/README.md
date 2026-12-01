@@ -1,22 +1,28 @@
 # ESP32 · sensores y conexión a la red
 
-## Pines del firmware actual
+## Pines del firmware actual (v1.7.1)
 
-| Sensor | Pin |
+| Pieza | Pin |
 | --- | --- |
 | TDS (Keyestudio TDS V1) | GPIO36 (VP, ADC1) |
-| DS18B20 | GPIO4 |
+| TSW-10 (turbidez) | GPIO34 (ADC1), sensor alimentado a 3.3 V, sin divisor |
+| DS18B20 | GPIO21 (pull-up de 4.7 kΩ a 3.3 V) |
 | HC-SR04T trigger | GPIO16 |
-| HC-SR04T echo | GPIO17 (a 3.3 V) |
-| PH-4502C (Po) | GPIO34 (ADC1), con divisor 1 kΩ / 2 kΩ |
-| TSW-10 | GPIO39 (VN, ADC1), con divisor 1 kΩ / 2 kΩ |
+| HC-SR04T echo | GPIO17 (bajarlo a 3.3 V) |
+| LCD 16x2 (modo 4 bits) | RS 32 · E 33 · D4 26 · D5 27 · D6 14 · D7 13 |
+| PH-4502C | No se lee en este firmware: el pH va como `null` |
 
-Si en la PCB quedaron en otros pines, cambien `PH_PIN` y `TURB_PIN` al inicio de `calidad_agua.ino` (siempre en GPIO32 a GPIO39).
+## Qué hace
+
+- Cada 40 ms toma una muestra del TDS y de la turbidez; cada segundo lee todo (mediana de 30 muestras) y actualiza el LCD.
+- **Detección de agua:** si el HC-SR04T mide 30 cm o menos (`DISTANCIA_MAX_AGUA_CM`) hay agua. Sin agua (o sin eco) **no envía nada**; la página pasa a gris después de 3 minutos sin lecturas.
+- Cada 20 s publica en ThingSpeak (field2 turbidez, field3 conductividad, field4 temperatura) y luego manda la misma lectura a la API con el `ts_entry_id` que regresó ThingSpeak.
+- El LCD alterna cada 3 s entre: temperatura y agua sí/no · conductividad y TDS · turbidez y estado del WiFi.
 
 ## Qué manda a la API
 
 ```json
-{"dispositivo":"esp32-1","ph":7.12,"turbidez":2.4,"conductividad":412.3,"temperatura":22.40,"ts_entry_id":57,"rssi":-61,"firmware":"v1.3.0"}
+{"dispositivo":"esp32-1","ph":null,"turbidez":2.4,"conductividad":412.3,"temperatura":22.40,"ts_entry_id":57,"rssi":-61,"firmware":"v1.7.1"}
 ```
 
 Si un sensor falla o está desconectado, ese campo va como `null` (nunca 0 ni un valor viejo). `dispositivo` solo puede ser `esp32-1`: la API rechaza cualquier otro. `ts_entry_id` es la entrada que ThingSpeak le dio a esa misma lectura; con él el puente no la copia otra vez. Va con el header `X-API-Key`. Respuestas: `201` guardado, `400` un dato no tiene sentido (la API dice cuál), `401` falta la llave o no coincide, número negativo = no llegó a la laptop.
@@ -25,18 +31,19 @@ Si un sensor falla o está desconectado, ese campo va como `null` (nunca 0 ni un
 
 | Pieza | Modelo | Variable | Señal | Estado |
 | --- | --- | --- | --- | --- |
-| Microcontrolador | ESP32-WROOM-32 (DevKit 38 pines) | — | — | Lo tienen |
-| pH | PH-4502C | pH | Analógica | Lo tienen |
-| Conductividad | Keyestudio TDS V1 | µS/cm | Analógica | Lo tienen |
-| Temperatura | DS18B20 | °C | Digital 1-Wire | Lo tienen |
-| Nivel | HC-SR04T | cm (distancia a la superficie) | Digital (trigger + echo) | Lo tienen; solo sale en el monitor serie, no se guarda |
-| Turbidez | TSW-10 | % (0 = agua limpia, 0 a 100) | Analógica | Lo tienen |
+| Microcontrolador | ESP32-WROOM-32 (DevKit 38 pines) | — | — | En uso |
+| Conductividad | Keyestudio TDS V1 | µS/cm | Analógica | En uso |
+| Turbidez | TSW-10 | % (0 = agua de referencia, 100 = opaca) | Analógica | En uso |
+| Temperatura | DS18B20 | °C | Digital 1-Wire | En uso |
+| Nivel | HC-SR04T | cm (distancia a la superficie) | Digital (trigger + echo) | En uso: decide si hay agua; no se guarda |
+| Pantalla | LCD 16x2 | — | Paralelo 4 bits | En uso |
+| pH | PH-4502C | pH | Analógica | Sin leer en el firmware actual |
 
 Para la PCB:
 
-- Con el WiFi encendido, el ESP32 solo lee analógico en el ADC1 (GPIO32 a GPIO39). pH, TDS y turbidez van ahí.
+- Con el WiFi encendido, el ESP32 solo lee analógico en el ADC1 (GPIO32 a GPIO39). TDS y turbidez van ahí.
 - El echo del HC-SR04T sale a 5 V; el ESP32 aguanta 3.3 V.
-- Las salidas del PH-4502C y del TSW-10 pueden llegar a 5 V: pasan por un divisor 1 kΩ / 2 kΩ. Si no usan divisor, pongan `DIVISOR_PH` y `DIVISOR_TURB` en `1.0`.
+- El TSW-10 se alimenta a 3.3 V, así su salida nunca pasa de 3.3 V y va directo al GPIO34. Su hoja de datos lo especifica a 5 V: por eso se calibra con su propia referencia de agua clara.
 - Si un sensor falla, el firmware manda `NAN`: ThingSpeak omite el field, la API guarda `null` y el semáforo queda en gris.
 
 ## Archivos
@@ -45,28 +52,24 @@ Para la PCB:
 | --- | --- |
 | `secretos.example.h` | Plantilla de WiFi y llaves. Cópienla como `secretos.h` (no se sube a GitHub). |
 | `prueba_red/prueba_red.ino` | Diagnóstico de red, sin sensores. Súbanlo primero. |
-| `calidad_agua/calidad_agua.ino` | El firmware del equipo listo para la API y ThingSpeak: pH, turbidez, TDS, DS18B20 y HC-SR04T. |
+| `calidad_agua/calidad_agua.ino` | El firmware del equipo: TDS, turbidez, DS18B20, HC-SR04T y LCD, con envío a ThingSpeak y a la API. |
 
-Los dos sketches no se han compilado todavía en un ESP32 real. Usen el core de ESP32 2.0.3 o más nuevo (Arduino IDE → Gestor de tarjetas → esp32 de Espressif).
+Librerías: **OneWire**, **DallasTemperature** y **LiquidCrystal** (Arduino IDE → Gestionar librerías). Placa: **ESP32 Dev Module**, core de ESP32 2.0.3 o más nuevo.
 
-## Calibrar pH y turbidez
+## Calibrar la turbidez
 
-El monitor serie imprime cada segundo el valor y el voltaje de cada sensor:
+El monitor serie imprime cada segundo:
 
 ```
-pH: 7.02 (Po 2.49 V) | Turb: 3.1 % (3.98 V) | Temp: 23.44 C | Cond: 612 uS/cm (TDS 306 ppm) | Distancia: 18.2 cm
+Temp: 23.44 C | Cond: 612 uS/cm (TDS 306 ppm) | Turb: 2.4 % (2928 mV) | Distancia: 18.2 cm | Agua: si
 ```
 
-Con esos voltajes se llenan las constantes de la sección `CALIBRACIÓN` de `calidad_agua.ino`:
+1. Metan el TSW-10 en agua clara de referencia (garrafón) y anoten los mV que marca `Turb`.
+2. Pongan ese número en `TURB_CLARA_MV` (hoy 3000) y suban otra vez el programa.
 
-| Constante | Cómo sacarla |
-| --- | --- |
-| `PH_V7` | Sonda en buffer pH 7, esperen 1 min y anoten el voltaje `Po`. |
-| `PH_PENDIENTE` | Enjuaguen, sonda en buffer pH 4, anoten `Po` y calculen `(Po en pH 4 − PH_V7) / 3` (sale cerca de 0.18). |
-| `TURB_V_LIMPIA` | TSW-10 en agua purificada: voltaje que marca `Turb` (será 0 %). |
-| `TURB_V_OPACA` | TSW-10 tapado o en agua muy turbia: voltaje que marca (será 100 %). |
+Fórmula: `turbidez % = 100 − (mV / TURB_CLARA_MV) × 100`, limitada a 0–100. 0 % = tan clara como la referencia; 100 % = no pasa luz.
 
-Fórmulas: `pH = 7 + (PH_V7 − Po) / PH_PENDIENTE` y `turbidez % = (TURB_V_LIMPIA − V) / (TURB_V_LIMPIA − TURB_V_OPACA) × 100` (limitada a 0–100). Cambien los números, suban otra vez el programa y comprueben con buffer pH 7 que marque 7.0 ± 0.1.
+Para la detección de agua, `DISTANCIA_MAX_AGUA_CM` (30 cm) es la distancia máxima del sensor a la superficie que cuenta como "hay agua".
 
 ## Paso a paso: ESP32 → laptop
 

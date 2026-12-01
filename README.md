@@ -59,7 +59,7 @@ IoT-interface-design-/
 ├── booklet/          Booklet del proyecto (PDF) y sus fuentes
 ├── hardware/         Lista de materiales, pines, manuales de sensores y PCB
 ├── esp32/            Programas del ESP32
-│   ├── calidad_agua/ firmware principal (pH, turbidez, TDS, DS18B20, HC-SR04T → ThingSpeak + API)
+│   ├── calidad_agua/ firmware principal (turbidez, TDS, DS18B20, HC-SR04T, LCD → ThingSpeak + API)
 │   └── prueba_red/   prueba de WiFi y de la API
 ├── docs/             Página web (HTML, CSS, JS, Chart.js) · la publica GitHub Pages
 ├── api/              API Node + Express, puente ThingSpeak → MariaDB y migraciones SQL

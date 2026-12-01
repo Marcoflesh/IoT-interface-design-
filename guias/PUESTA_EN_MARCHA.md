@@ -178,7 +178,7 @@ En la laptop que tiene el ESP32 conectado por USB:
    const char* API_KEY       = "LA MISMA ESP32_API_KEY DEL .env";
    ```
 
-3. Arduino IDE → abre `esp32/calidad_agua/calidad_agua.ino` → librerías **OneWire** y **DallasTemperature** → placa **ESP32 Dev Module** → **Subir**.
+3. Arduino IDE → abre `esp32/calidad_agua/calidad_agua.ino` → librerías **OneWire**, **DallasTemperature** y **LiquidCrystal** → placa **ESP32 Dev Module** → **Subir**.
 4. **Monitor Serie** a 115200. Cada segundo sale la lectura y cada 20 s:
 
    ```

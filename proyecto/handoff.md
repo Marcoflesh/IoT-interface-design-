@@ -220,10 +220,17 @@ Ninguna se manda por chat ni se sube a GitHub (`.env` y `secretos.h` están en `
 ## README sin emojis (2026-11-30)
 - Se quitaron todos los emojis del README; el árbol de carpetas se realineó y la tabla del semáforo quedó con los nombres de color en texto.
 
+## Firmware del equipo v1.7.x (2026-12-01)
+- Marco mandó `Calidad_Agua.ino` v1.7.0 del equipo. Cambios respecto a v1.3.0: **turbidez en GPIO 34** con el TSW-10 a 3.3 V (sin divisor) y fórmula `100 − mV / TURB_CLARA_MV × 100` (referencia 3000 mV, garrafón); **DS18B20 en GPIO 21**; **LCD 16x2** en modo 4 bits (RS 32, E 33, D4 26, D5 27, D6 14, D7 13; librería LiquidCrystal; 3 pantallas cada 3 s); **detección de agua** con el HC-SR04T (≤ 30 cm; sin agua no envía); **pH ya no se lee** (`"ph": null`); ThingSpeak por campos configurables (2, 3, 4).
+- Se subió tal cual como `esp32/calidad_agua/calidad_agua.ino` con un solo cambio de lógica (v1.7.1): ThingSpeak primero y su número de entrada como `ts_entry_id` en la API. En v1.7.0 la API iba primero y sin `ts_entry_id`, así que el puente habría copiado cada lectura otra vez (filas duplicadas en MariaDB). Se agregó un encabezado de comentario. Sintaxis revisada con g++ y encabezados simulados.
+- Docs: `esp32/README.md` (pines, qué hace, JSON, librerías, calibración de turbidez), `hardware/README.md` (LCD, pines, pH sin leer), guías (librería LiquidCrystal), README (árbol), booklet (tarjetas con LCD y pH "Sin leer aún", tabla de pines, diagrama nuevo con LCD y sin pH, código, monitor serie, página de calibración de turbidez + detección de agua + LCD).
+- **Problema abierto:** con pH en `null` el semáforo de la página queda siempre gris ("falta alguna variable"). Opciones: leer el pH en el firmware o cambiar la regla para evaluar solo los parámetros disponibles. Decisión del equipo.
+
 ## Pendiente del equipo
 - Responder el banco de preguntas (divisores, fórmulas, pines) para el firmware real.
 - FEDORA.md Paso 10 (quitar el simulador) y luego conectar el ESP32 real con `esp32/README.md`.
 - Activar GitHub Pages.
 - Wireframes y presentación (entregable de la actividad): la presentación va en `presentacion/`.
-- Archivos de la PCB en `hardware/pcb/` y confirmar pines (pH 34, turbidez 39) y divisores.
-- Calibrar pH (buffers 7 y 4) y turbidez (agua limpia y sensor tapado) y poner los valores en `calidad_agua.ino`.
+- Archivos de la PCB en `hardware/pcb/`.
+- Medir `TURB_CLARA_MV` con agua de garrafón y ajustar `DISTANCIA_MAX_AGUA_CM` al recipiente.
+- Decidir qué hacer con el pH (leerlo o semáforo con 3 parámetros).
