@@ -121,4 +121,11 @@ cd api && npm install && npm test      # API (necesita una MariaDB de prueba)
 
 ## Equipo
 
-**Water Boys** · Marco Antonio Hernández Roque (A01709802) y equipo.
+**Water Boys**
+
+| Integrante | Matrícula |
+|---|---|
+| Daniel Cortizo Merelles | A01715091 |
+| Isauro Alejandro Garza Elizondo | A01715088 |
+| Marco Antonio Hernández Roque | A01709802 |
+| Gerardo Silva Esqueda | A01714794 |

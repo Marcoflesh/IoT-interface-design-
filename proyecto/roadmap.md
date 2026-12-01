@@ -70,7 +70,7 @@
 - [x] Booklet en el formato del NodeMCU Booklet (`booklet/`).
 - [x] Manuales y referencias de sensores (`hardware/manuales/`).
 - [x] Repo organizado: `guias/`, `docker/`, `hardware/`, `presentacion/`, README nuevo; GitHub Pages sin cambios.
-- [ ] Nombres del equipo en el booklet (`booklet/fuente/booklet.html` → `construir.py`).
+- [x] Nombres del equipo en el README y el booklet.
 - [ ] Archivos de la PCB en `hardware/pcb/` y confirmar pines de pH (34) y TSW-10 (39).
 - [ ] Calibrar pH y turbidez y poner las constantes en `calidad_agua.ino`.
 - [ ] Presentación final en `presentacion/`.

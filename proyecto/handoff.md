@@ -214,6 +214,9 @@ Ninguna se manda por chat ni se sube a GitHub (`.env` y `secretos.h` están en `
 - Portada: título solo "Monitoreo de calidad del agua con ESP32" (sin "Proyecto IoT" ni subtítulo), centrado en su recuadro; se quitó el texto del curso abajo a la izquierda.
 - Página 4 (Descargas): se quitó la nota de librerías OneWire y DallasTemperature (siguen en la sección 03).
 
+## Equipo (2026-11-30)
+- Daniel Cortizo Merelles (A01715091), Isauro Alejandro Garza Elizondo (A01715088), Marco Antonio Hernández Roque (A01709802), Gerardo Silva Esqueda (A01714794). En el README (sección Equipo) y en la página 2 del booklet.
+
 ## Pendiente del equipo
 - Responder el banco de preguntas (divisores, fórmulas, pines) para el firmware real.
 - FEDORA.md Paso 10 (quitar el simulador) y luego conectar el ESP32 real con `esp32/README.md`.
@@ -221,4 +224,3 @@ Ninguna se manda por chat ni se sube a GitHub (`.env` y `secretos.h` están en `
 - Wireframes y presentación (entregable de la actividad): la presentación va en `presentacion/`.
 - Archivos de la PCB en `hardware/pcb/` y confirmar pines (pH 34, turbidez 39) y divisores.
 - Calibrar pH (buffers 7 y 4) y turbidez (agua limpia y sensor tapado) y poner los valores en `calidad_agua.ino`.
-- Nombres del equipo en el booklet.
