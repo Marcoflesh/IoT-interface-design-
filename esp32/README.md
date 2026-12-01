@@ -49,7 +49,7 @@ Los dos sketches no se han compilado todavía en un ESP32 real. Usen el core de 
 
 Para ThingSpeak basta con internet. Para la laptop, ESP32 y laptop deben estar en la **misma red** y la red debe dejar que se vean. El camino seguro es el **hotspot de un celular** en 2.4 GHz (iPhone: "Maximizar compatibilidad").
 
-1. **Prendan la laptop.** Docker como en `FEDORA.md` o `WINDOWS.md`. Abran `http://localhost:8080/api/salud`: debe decir `"ok":true`.
+1. **Prendan la laptop.** Docker como en [`guias/FEDORA.md`](../guias/FEDORA.md) o [`guias/WINDOWS.md`](../guias/WINDOWS.md). Abran `http://localhost:8080/api/salud`: debe decir `"ok":true`.
 2. **Misma red.** Laptop y ESP32 al mismo WiFi de 2.4 GHz.
 3. **IP de la laptop.**
    - Fedora: `hostname -I` (la primera)
@@ -78,7 +78,7 @@ const char* WIFI_USUARIO     = "el mismo usuario que usan en la laptop";
 El firmware usa PEAP + MSCHAPv2 sin certificado, lo más común en universidades. No está confirmada la configuración exacta del Tec: copien lo que usa la laptop para entrar a esa red.
 
 - Es la cuenta personal de alguien del equipo y queda en el ESP32. `secretos.h` nunca va a GitHub.
-- Si la prueba dice que hay internet pero la laptop no responde, la red aísla dispositivos. Dejen solo ThingSpeak y prendan el puente (`FEDORA.md`, Paso 11): las lecturas llegan igual a MariaDB.
+- Si la prueba dice que hay internet pero la laptop no responde, la red aísla dispositivos. Dejen solo ThingSpeak y prendan el puente ([`guias/FEDORA.md`](../guias/FEDORA.md), Paso 11): las lecturas llegan igual a MariaDB.
 - Si no entra aunque los datos estén bien, pregunten al profesor si hay una red para dispositivos IoT. La prueba imprime la MAC por si TI la pide.
 
 ## Si algo falla

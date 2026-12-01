@@ -1,6 +1,6 @@
 # Roadmap · Página web del monitoreo de calidad del agua
 
-**Actualizado:** 2026-11-24 · Complementa el roadmap de hardware de `TC1004B_proyecto_calidad_agua.md`.
+**Actualizado:** 2026-11-30 · Complementa el roadmap de hardware de `TC1004B_proyecto_calidad_agua.md`.
 
 ### Fase 0 · Evaluación ✅
 - [x] Revisar spec e instrucciones de la actividad.
@@ -34,7 +34,7 @@
 
 ### Fase 3 · Conexión real ⏳ (equipo)
 - [x] Retirar el ESP32 virtual (migración 004).
-- [ ] Correr FEDORA.md Paso 10 en la laptop para borrar los datos simulados.
+- [ ] Correr guias/FEDORA.md Paso 10 en la laptop para borrar los datos simulados.
 - [x] Encontrar por qué el ESP32 real no llegaba (faltaba `X-API-Key`).
 - [ ] Subir `esp32/calidad_agua/calidad_agua.ino` y ver `API -> 201` en el monitor serie.
 - [ ] Recibir respuestas del banco de preguntas.
@@ -63,5 +63,13 @@
 
 ### Fase 5 · Entregable de la actividad ⏳
 - [ ] Wireframes de las 4 pantallas (pueden salir de capturas de la página).
-- [ ] Presentación: resumen, interfaz, hardware, software y conectividad.
+- [ ] Presentación: resumen, interfaz, hardware, software y conectividad (va en `presentacion/`).
 - [ ] PDF/PPT con nombres del equipo y nombre del proyecto.
+
+### Fase 6 · Entrega final ⏳
+- [x] Booklet en el formato del NodeMCU Booklet (`booklet/`).
+- [x] Manuales y referencias de sensores (`hardware/manuales/`).
+- [x] Repo organizado: `guias/`, `docker/`, `hardware/`, `presentacion/`, README nuevo; GitHub Pages sin cambios.
+- [ ] Nombres del equipo en el booklet (`booklet/fuente/booklet.html` → `construir.py`).
+- [ ] Archivos de la PCB en `hardware/pcb/` y confirmar pines de pH y TSW-10.
+- [ ] Presentación final en `presentacion/`.

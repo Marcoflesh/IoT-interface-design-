@@ -70,6 +70,6 @@ if [ "$FALLAS" -eq 0 ]; then
   echo "Todo listo. En esp32/secretos.h usa:  API_URL = \"http://$IP:8080/api/lecturas\""
   echo "Prueba también desde tu celular (misma WiFi): http://$IP:8080/api/salud"
 else
-  echo "$FALLAS prueba(s) fallaron. Revisa la sección 'Problemas comunes' de FEDORA.md."
+  echo "$FALLAS prueba(s) fallaron. Revisa la sección 'Problemas comunes' de guias/FEDORA.md."
   exit 1
 fi

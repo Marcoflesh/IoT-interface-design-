@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Water Boys · Booklet del proyecto</title>
+<!--
+  Fuente del booklet. Formato tomado del "NodeMCU Project Booklet" de la clase:
+  hojas de 436.5 × 612 pt, portada oscura, separadores de color con números de
+  pixel, barra negra con el nombre de la sección, materiales, conexiones,
+  código y resultado. Para armar el PDF: python3 booklet/fuente/construir.py
+-->
+<style>
+  @page { size: 436.5pt 612pt; margin: 0; }
+  :root {
+    --navy: #0C2340; --azul: #2E6BB5; --azul-2: #1D4F8F; --teal: #0b6666;
+    --pizarra: #3A4F7A; --cian: #0F7C8C; --tinta: #14202e; --gris: #5b6675;
+    --linea: #d5dde8; --suave: #eef3f9;
+    --verde: #176442; --amarillo: #e4a83a; --rojo: #a23232;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "Fira Sans", "DejaVu Sans", sans-serif; color: var(--tinta); font-size: 8.4pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .hoja { width: 436.5pt; height: 612pt; position: relative; overflow: hidden; page-break-after: always; break-after: page; background: #fff; }
+  .hoja:last-child { page-break-after: auto; break-after: auto; }
+  .cuerpo { position: absolute; top: 40pt; left: 30pt; right: 30pt; bottom: 34pt; }
+  .barra { position: absolute; top: 0; left: 0; right: 0; height: 22pt; background: #111; color: #fff; font-weight: 600; font-size: 7.6pt; padding: 6.5pt 14pt 0; letter-spacing: .2pt; }
+  .barra::after { content: ""; position: absolute; right: 0; top: 0; width: 120pt; height: 22pt; background: repeating-linear-gradient(135deg, #111 0 6pt, #262626 6pt 12pt); }
+  .num { position: absolute; bottom: 14pt; font-size: 7pt; color: var(--gris); }
+  .hoja:nth-child(odd) .num { right: 18pt; } .hoja:nth-child(even) .num { left: 18pt; }
+  h1, h2, h3 { margin: 0; line-height: 1.2; }
+  h2 { font-size: 12.5pt; color: var(--navy); margin-bottom: 6pt; }
+  h3 { font-size: 9.2pt; color: var(--azul-2); margin: 10pt 0 3pt; }
+  p { margin: 0 0 6pt; }
+  ul, ol { margin: 0 0 6pt; padding-left: 13pt; } li { margin-bottom: 1.5pt; }
+  a { color: var(--azul); text-decoration: none; }
+  code, .mono { font-family: "DejaVu Sans Mono", monospace; font-size: 7pt; }
+  p code, li code, td code { background: var(--suave); padding: 0 2pt; border-radius: 2pt; color: var(--navy); }
+  pre { font-family: "DejaVu Sans Mono", monospace; font-size: 6.4pt; line-height: 1.38; background: #f7f9fc; border: .8pt solid var(--linea); border-left: 3pt solid var(--azul); border-radius: 3pt; padding: 6pt 8pt; margin: 0 0 7pt; white-space: pre-wrap; color: #1d2733; }
+  pre .c { color: #6b7a8c; } pre .k { color: #1D4F8F; font-weight: bold; } pre .s { color: #0b6666; }
+  pre.consola { background: #0f1722; color: #cfe3ff; border-left-color: #2fbf71; }
+  table { width: 100%; border-collapse: collapse; margin: 0 0 7pt; font-size: 7.4pt; }
+  th { text-align: left; background: var(--navy); color: #fff; font-weight: 600; padding: 3pt 5pt; }
+  td { padding: 3pt 5pt; border-bottom: .6pt solid var(--linea); vertical-align: top; }
+  tr:nth-child(even) td { background: #f8fafd; }
+  .nota { background: var(--suave); border-radius: 4pt; padding: 6pt 8pt; margin: 0 0 7pt; font-size: 7.6pt; border-left: 3pt solid var(--azul); }
+  .nota.alerta { background: #fff5e6; border-left-color: var(--amarillo); }
+  .materiales { background: #f7f9fc; border: .8pt solid var(--linea); border-radius: 4pt; padding: 6pt 9pt 2pt; margin-bottom: 8pt; }
+  .materiales b { color: var(--navy); }
+  .figura { text-align: center; margin: 0 0 6pt; }
+  .figura img, .figura svg { max-width: 100%; }
+  .pie { font-size: 6.6pt; color: var(--gris); text-align: center; margin-top: 2pt; }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+  .captura { border: .8pt solid var(--linea); border-radius: 8pt; overflow: hidden; box-shadow: 0 2pt 6pt rgba(12,35,64,.12); }
+  .captura img { display: block; width: 100%; }
+
+  /* ---------- Portada ---------- */
+  .portada { background: #16191e; }
+  .portada::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(255,255,255,.035) 0 3pt, transparent 3pt 9pt); }
+  .portada .marco { position: absolute; top: 18pt; left: 18pt; right: 18pt; bottom: 70pt; background: #fff; }
+  .portada .logo-grande { position: absolute; top: 26pt; left: 50%; transform: translateX(-50%); width: 70pt; height: 70pt; }
+  .portada .titulo { position: absolute; top: 108pt; left: 0; right: 0; text-align: center; font-weight: 700; font-size: 15pt; color: var(--tinta); line-height: 1.25; border-top: 1.2pt solid #16191e; border-bottom: 1.2pt solid #16191e; padding: 7pt 0; }
+  .portada .titulo span { display: block; font-size: 8.6pt; font-weight: 500; color: var(--gris); margin-top: 3pt; }
+  .portada .ilustracion { position: absolute; top: 178pt; left: 0; right: 0; bottom: 0; background: #16191e; }
+  .portada .ilustracion svg { width: 100%; height: 100%; }
+  .portada .sello { position: absolute; right: 18pt; bottom: 22pt; background: var(--azul); color: #fff; border-radius: 6pt; padding: 6pt 10pt 6pt 8pt; font-weight: 700; font-size: 11pt; display: flex; align-items: center; gap: 6pt; }
+  .portada .sello img { width: 20pt; height: 20pt; }
+  .portada .curso { position: absolute; left: 18pt; bottom: 18pt; color: #b9c4d3; font-size: 7pt; line-height: 1.5; }
+  .portada .curso b { color: #fff; }
+
+  /* ---------- Separadores ---------- */
+  .separador { color: #fff; }
+  .separador .pix { position: absolute; top: 46pt; left: 34pt; }
+  .separador .pix rect { fill: #fff; }
+  .separador h1 { position: absolute; top: 250pt; left: 34pt; right: 34pt; font-size: 21pt; font-weight: 800; line-height: 1.15; }
+  .separador .bajada { position: absolute; top: 318pt; left: 34pt; right: 50pt; font-size: 8.6pt; color: rgba(255,255,255,.88); }
+  .separador .marca { position: absolute; left: 34pt; top: 410pt; background: #fff; color: var(--navy); border-radius: 5pt; padding: 4pt 9pt 4pt 6pt; font-weight: 700; font-size: 10pt; display: flex; gap: 5pt; align-items: center; }
+  .separador .marca img { width: 15pt; height: 15pt; }
+  .separador .qrs { position: absolute; left: 34pt; right: 34pt; bottom: 30pt; display: flex; justify-content: space-between; }
+  .separador .qr { text-align: center; width: 92pt; }
+  .separador .qr .et { font-size: 12pt; letter-spacing: 1.5pt; font-family: "DejaVu Sans Mono", monospace; margin-bottom: 4pt; opacity: .85; }
+  .separador .qr img { width: 62pt; height: 62pt; background: #fff; padding: 3pt; border-radius: 3pt; }
+  .separador .qr .url { font-size: 5.6pt; margin-top: 2pt; opacity: .85; word-break: break-all; }
+
+  /* ---------- Contenido ---------- */
+  .indice { list-style: none; padding: 0; margin: 0; }
+  .indice li { display: flex; align-items: baseline; gap: 4pt; margin-bottom: 7.5pt; font-size: 8.6pt; }
+  .indice li .relleno { flex: 1; border-bottom: .8pt dotted #9aa6b5; transform: translateY(-2pt); }
+  .indice li.sub { padding-left: 12pt; font-size: 7.8pt; color: var(--gris); margin-bottom: 5pt; }
+
+  /* ---------- Tarjetas del kit ---------- */
+  .kit { display: grid; grid-template-columns: 112pt 1fr; gap: 6pt 10pt; align-items: center; margin-bottom: 9pt; }
+  .kit svg { width: 112pt; height: 76pt; }
+  .kit b { display: block; font-size: 8.6pt; color: var(--navy); margin-bottom: 2pt; }
+  .kit p { font-size: 7.5pt; margin: 0; }
+  .kit .ficha { font-size: 6.6pt; color: var(--gris); margin-top: 2pt; }
+  .etiqueta { display: inline-block; font-size: 6pt; font-weight: 700; padding: 1pt 4pt; border-radius: 3pt; background: #e3f2ea; color: var(--verde); margin-left: 3pt; vertical-align: 1pt; }
+  .etiqueta.pend { background: #fff1dc; color: #7a5010; }
+
+  /* ---------- Descargas ---------- */
+  .descarga { display: grid; grid-template-columns: 58pt 1fr; gap: 9pt; align-items: center; margin-bottom: 8pt; }
+  .descarga img { width: 58pt; height: 58pt; }
+  .descarga.der { grid-template-columns: 1fr 58pt; text-align: right; }
+  .descarga b { color: var(--navy); }
+  .descarga .url { font-size: 6.4pt; color: var(--azul); word-break: break-all; }
+
+  .semaforo-reglas td:first-child { font-weight: 700; }
+  .punto { display: inline-block; width: 7pt; height: 7pt; border-radius: 50%; vertical-align: -.5pt; margin-right: 3pt; }
+  .contra { background: var(--navy); color: #fff; }
+  .contra .centro { position: absolute; top: 150pt; left: 40pt; right: 40pt; text-align: center; }
+  .contra .centro img.qr { width: 120pt; height: 120pt; background: #fff; padding: 6pt; border-radius: 6pt; }
+  .contra h2 { color: #fff; font-size: 15pt; margin: 14pt 0 6pt; }
+  .contra p { color: #c9d6ea; }
+</style>
+</head>
+<body>
+
+<!-- ============================== PORTADA ============================== -->
+<section class="hoja portada">
+  <div class="marco">
+    <img class="logo-grande" src="../../docs/assets/favicon.svg" alt="">
+    <div class="titulo">Monitoreo de calidad del agua<br>con ESP32 · Proyecto IoT<span>ThingSpeak · MariaDB · página web con semáforo</span></div>
+    <div class="ilustracion">
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <defs>
+          <linearGradient id="agua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E6BB5" stop-opacity=".55"/><stop offset="1" stop-color="#0C2340" stop-opacity=".9"/></linearGradient>
+        </defs>
+        <!-- vaso con agua -->
+        <path d="M250 70 h110 l-10 200 h-90 z" fill="none" stroke="#8fb2df" stroke-width="2"/>
+        <path d="M254 130 q26 -8 51 0 t51 0 l-7 140 h-88 z" fill="url(#agua)"/>
+        <!-- sondas dentro del agua -->
+        <rect x="270" y="40" width="10" height="190" rx="4" fill="#2b2f36" stroke="#5d6673"/>
+        <rect x="270" y="222" width="10" height="16" rx="3" fill="#c9d1db"/>
+        <rect x="295" y="55" width="8" height="180" rx="4" fill="#c8ced6"/>
+        <rect x="318" y="48" width="12" height="160" rx="5" fill="#e9edf2" stroke="#9aa6b5"/>
+        <circle cx="324" cy="214" r="9" fill="#e9edf2" stroke="#9aa6b5"/>
+        <!-- cables -->
+        <path d="M275 40 C 275 10, 210 20, 190 70" fill="none" stroke="#333a44" stroke-width="3"/>
+        <path d="M299 55 C 299 20, 220 30, 196 80" fill="none" stroke="#c0392b" stroke-width="2.4"/>
+        <path d="M324 48 C 324 5, 230 25, 202 90" fill="none" stroke="#2E6BB5" stroke-width="2.4"/>
+        <!-- placa ESP32 -->
+        <g transform="translate(40 60) rotate(-18 80 100)">
+          <rect x="0" y="0" width="150" height="230" rx="8" fill="#1d1f24" stroke="#3a3f48" stroke-width="2"/>
+          <rect x="28" y="16" width="94" height="92" rx="3" fill="#b9bfc8" stroke="#8a919b"/>
+          <text x="75" y="58" text-anchor="middle" font-size="11" font-family="DejaVu Sans Mono" fill="#4a515b">ESP32</text>
+          <text x="75" y="74" text-anchor="middle" font-size="8" font-family="DejaVu Sans Mono" fill="#4a515b">WROOM-32</text>
+          <path d="M34 22 h18 v10 h14 v-10 h14 v10 h14 v-10 h22" fill="none" stroke="#7d8590" stroke-width="2"/>
+          <rect x="55" y="205" width="40" height="22" rx="3" fill="#c7ccd3"/>
+          <rect x="42" y="150" width="22" height="22" fill="#111"/>
+          <circle cx="104" cy="186" r="5" fill="#f5c542"/>
+          <rect x="26" y="182" width="14" height="9" rx="2" fill="#555"/><rect x="110" y="196" width="14" height="9" rx="2" fill="#555"/>
+          <g fill="#d9b44a">
+            <circle cx="10" cy="20" r="3"/><circle cx="10" cy="31" r="3"/><circle cx="10" cy="42" r="3"/><circle cx="10" cy="53" r="3"/><circle cx="10" cy="64" r="3"/><circle cx="10" cy="75" r="3"/><circle cx="10" cy="86" r="3"/><circle cx="10" cy="97" r="3"/><circle cx="10" cy="108" r="3"/><circle cx="10" cy="119" r="3"/><circle cx="10" cy="130" r="3"/><circle cx="10" cy="141" r="3"/><circle cx="10" cy="152" r="3"/><circle cx="10" cy="163" r="3"/><circle cx="10" cy="174" r="3"/><circle cx="10" cy="185" r="3"/><circle cx="10" cy="196" r="3"/><circle cx="10" cy="207" r="3"/><circle cx="10" cy="218" r="3"/>
+            <circle cx="140" cy="20" r="3"/><circle cx="140" cy="31" r="3"/><circle cx="140" cy="42" r="3"/><circle cx="140" cy="53" r="3"/><circle cx="140" cy="64" r="3"/><circle cx="140" cy="75" r="3"/><circle cx="140" cy="86" r="3"/><circle cx="140" cy="97" r="3"/><circle cx="140" cy="108" r="3"/><circle cx="140" cy="119" r="3"/><circle cx="140" cy="130" r="3"/><circle cx="140" cy="141" r="3"/><circle cx="140" cy="152" r="3"/><circle cx="140" cy="163" r="3"/><circle cx="140" cy="174" r="3"/><circle cx="140" cy="185" r="3"/><circle cx="140" cy="196" r="3"/><circle cx="140" cy="207" r="3"/><circle cx="140" cy="218" r="3"/>
+          </g>
+        </g>
+        <!-- ondas WiFi -->
+        <g fill="none" stroke="#8fb2df" stroke-width="2.4" stroke-linecap="round">
+          <path d="M60 40 a26 26 0 0 1 36 0"/><path d="M50 30 a40 40 0 0 1 56 0"/><path d="M40 20 a54 54 0 0 1 76 0"/>
+        </g>
+        <circle cx="78" cy="52" r="4" fill="#8fb2df"/>
+      </svg>
+    </div>
+  </div>
+  <div class="curso"><b>TC1004B · Implementación del Internet de las Cosas</b><br>Grupo 502 · Tecnológico de Monterrey · Noviembre 2026</div>
+  <div class="sello"><img src="../../docs/assets/favicon.svg" alt="">Water Boys</div>
+</section>
+
+<!-- ============================== BIENVENIDA ============================== -->
+<section class="hoja">
+  <div class="cuerpo" style="top:60pt">
+    <p>¡Bienvenido! Este booklet explica, paso a paso, cómo armamos <b>Water Boys</b>: un monitor de calidad del agua hecho con un ESP32 que mide el agua cada 20 segundos, guarda las lecturas en la nube y en una base de datos propia, y las muestra en una página web con un semáforo fácil de entender.</p>
+    <p><b>El problema.</b> Saber si el agua de un tinaco, una pecera o un depósito está en buen estado normalmente requiere llevar una muestra a un laboratorio. Eso es caro y lento, así que casi nadie lo revisa seguido. Cuando el agua se enturbia, se calienta o cambia de pH, nadie se da cuenta a tiempo.</p>
+    <p><b>Nuestra solución.</b> Unas sondas dentro del agua miden pH, turbidez, conductividad y temperatura. El ESP32 manda cada lectura por WiFi a ThingSpeak y a una API en una laptop con MariaDB. La página web junta los cuatro valores en un semáforo: <b style="color:var(--verde)">verde</b> si los 4 están en rango, <b style="color:#9a6a12">amarillo</b> si están bien 3 o 2, y <b style="color:var(--rojo)">rojo</b> si solo 1 o ninguno. También guarda el historial y avisa cada vez que el semáforo cambia de color.</p>
+    <p>El libro sigue el formato del <i>NodeMCU Project Booklet</i> de la clase: primero presentamos las piezas del kit, después las conexiones, el programa del ESP32, la nube y la base de datos, y al final la página web. Cada sección trae la lista de materiales, el diagrama, el código y el resultado esperado, para que cualquiera pueda replicar el proyecto.</p>
+    <p>Todo el código, las guías de instalación y los manuales de los sensores están en nuestro repositorio de GitHub. Puedes llegar a él con el código QR de la siguiente página o de la contraportada.</p>
+    <div class="nota" style="margin-top:12pt">
+      <b>Equipo Water Boys</b><br>
+      Marco Antonio Hernández Roque · A01709802<br>
+      <span style="color:var(--gris)">Los nombres del resto del equipo se agregan en <code>booklet/fuente/booklet.html</code>.</span>
+    </div>
+    <p style="font-size:7.2pt;color:var(--gris)">Nota: los valores de la página son indicadores de calidad para monitoreo, no un análisis de laboratorio certificado.</p>
+    <p style="text-align:right;font-weight:700;margin-top:14pt">Equipo Water Boys</p>
+  </div>
+  <div class="num">2</div>
+</section>
+
+<!-- ============================== CONTENIDO ============================== -->
+<section class="hoja">
+  <div class="cuerpo" style="top:60pt">
+    <h2 style="text-align:center;margin-bottom:18pt">Contenido</h2>
+    <ul class="indice" id="indice"></ul>
+  </div>
+  <div class="num">3</div>
+</section>
+
+<!-- ============================== DESCARGAS ============================== -->
+<section class="hoja" data-toc="Descargas necesarias">
+  <div class="barra">Descargas necesarias</div>
+  <div class="cuerpo">
+    <p>Escanea cada código con la cámara del celular o abre la liga en la computadora. El repositorio trae todo lo nuestro; lo demás son programas gratuitos.</p>
+    <div class="descarga"><img src="img/qr_repo.svg" alt=""><div><b>Repositorio del proyecto (GitHub)</b><br>Código del ESP32, API, página, guías y manuales.<br><span class="url">github.com/Marcoflesh/IoT-interface-design-</span></div></div>
+    <div class="descarga der"><div><b>Página web en vivo</b><br>Funciona en GitHub Pages leyendo ThingSpeak.<br><span class="url">marcoflesh.github.io/IoT-interface-design-</span></div><img src="img/qr_pagina.svg" alt=""></div>
+    <div class="descarga"><img src="img/qr_arduino.svg" alt=""><div><b>Arduino IDE</b><br>Para compilar y subir el programa al ESP32.<br><span class="url">arduino.cc/en/software</span></div></div>
+    <div class="descarga der"><div><b>Soporte de ESP32 para Arduino</b><br>Instrucciones oficiales de Espressif (Gestor de tarjetas).<br><span class="url">docs.espressif.com/projects/arduino-esp32</span></div><img src="img/qr_esp32core.svg" alt=""></div>
+    <div class="descarga"><img src="img/qr_thingspeak.svg" alt=""><div><b>ThingSpeak</b><br>Cuenta gratuita y canal privado para las lecturas.<br><span class="url">thingspeak.mathworks.com</span></div></div>
+    <div class="descarga der"><div><b>Docker</b><br>Levanta la API, la página y el puente en la laptop.<br><span class="url">docs.docker.com/engine/install</span></div><img src="img/qr_docker.svg" alt=""></div>
+    <p style="font-size:7.2pt;color:var(--gris)">Librerías de Arduino (desde el Gestor de librerías): <b>OneWire</b> y <b>DallasTemperature</b>. Las librerías WiFi, HTTPClient y WiFiClientSecure ya vienen con el soporte de ESP32.</p>
+  </div>
+  <div class="num">4</div>
+</section>
+
+<!-- ============================== 01 KIT ============================== -->
+<section class="hoja separador" style="background:var(--azul)" data-sep="01" data-toc="Presentación del kit">
+  <svg class="pix" data-num="01" width="200" height="150"></svg>
+  <h1>Presentación<br>del kit</h1>
+  <p class="bajada">Las piezas que usamos: el microcontrolador, los cinco sensores y los componentes que los unen.</p>
+  <div class="marca"><img src="../../docs/assets/favicon.svg" alt="">Water Boys</div>
+  <div class="qrs">
+    <div class="qr"><div class="et">REPO</div><img src="img/qr_repo.svg" alt=""><div class="url">github.com/Marcoflesh</div></div>
+    <div class="qr"><div class="et">PÁGINA</div><img src="img/qr_pagina.svg" alt=""><div class="url">marcoflesh.github.io</div></div>
+    <div class="qr"><div class="et">MANUALES</div><img src="img/qr_hardware.svg" alt=""><div class="url">repo /hardware</div></div>
+  </div>
+</section>
+
+<section class="hoja">
+  <div class="barra">Presentación del kit</div>
+  <div class="cuerpo">
+    <div class="kit">
+      <svg viewBox="0 0 160 100"><rect x="15" y="22" width="130" height="56" rx="5" fill="#1d1f24"/><rect x="22" y="30" width="52" height="40" rx="2" fill="#b9bfc8"/><text x="48" y="54" font-size="9" text-anchor="middle" font-family="DejaVu Sans Mono" fill="#4a515b">ESP32</text><rect x="128" y="40" width="20" height="20" rx="2" fill="#c7ccd3"/><rect x="88" y="40" width="14" height="14" fill="#111"/><g fill="#d9b44a"><circle cx="24" cy="25" r="1.8"/><circle cx="31" cy="25" r="1.8"/><circle cx="38" cy="25" r="1.8"/><circle cx="45" cy="25" r="1.8"/><circle cx="52" cy="25" r="1.8"/><circle cx="59" cy="25" r="1.8"/><circle cx="66" cy="25" r="1.8"/><circle cx="73" cy="25" r="1.8"/><circle cx="80" cy="25" r="1.8"/><circle cx="87" cy="25" r="1.8"/><circle cx="94" cy="25" r="1.8"/><circle cx="101" cy="25" r="1.8"/><circle cx="108" cy="25" r="1.8"/><circle cx="115" cy="25" r="1.8"/><circle cx="122" cy="25" r="1.8"/><circle cx="24" cy="75" r="1.8"/><circle cx="31" cy="75" r="1.8"/><circle cx="38" cy="75" r="1.8"/><circle cx="45" cy="75" r="1.8"/><circle cx="52" cy="75" r="1.8"/><circle cx="59" cy="75" r="1.8"/><circle cx="66" cy="75" r="1.8"/><circle cx="73" cy="75" r="1.8"/><circle cx="80" cy="75" r="1.8"/><circle cx="87" cy="75" r="1.8"/><circle cx="94" cy="75" r="1.8"/><circle cx="101" cy="75" r="1.8"/><circle cx="108" cy="75" r="1.8"/><circle cx="115" cy="75" r="1.8"/><circle cx="122" cy="75" r="1.8"/></g></svg>
+      <div><b>ESP32-WROOM-32 (DevKit de 38 pines) <span class="etiqueta">En uso</span></b><p>El cerebro del proyecto. Tiene WiFi y Bluetooth integrados, dos núcleos a 240 MHz y entradas analógicas de 12 bits para leer los sensores. Se programa desde Arduino IDE y se alimenta por USB.</p><p class="ficha">Lógica de 3.3 V · usar solo ADC1 (GPIO 32–39) con el WiFi encendido.</p></div>
+    </div>
+    <div class="kit">
+      <svg viewBox="0 0 160 100"><rect x="18" y="14" width="12" height="70" rx="5" fill="#2b2f36"/><rect x="18" y="78" width="12" height="10" rx="3" fill="#c9d1db"/><path d="M24 14 C 24 0, 70 0, 78 30" fill="none" stroke="#333a44" stroke-width="3"/><rect x="74" y="30" width="70" height="44" rx="3" fill="#1f5fbf"/><rect x="80" y="36" width="12" height="12" rx="2" fill="#f2f2f2"/><rect x="124" y="38" width="16" height="30" rx="2" fill="#f3f3f3"/><circle cx="104" cy="60" r="5" fill="#e8e8e8"/><text x="100" y="45" font-size="6" fill="#fff" font-family="DejaVu Sans">TDS</text></svg>
+      <div><b>Keyestudio TDS Meter V1.0 <span class="etiqueta">En uso</span></b><p>Mide los sólidos disueltos del agua a partir de su conductividad eléctrica. La sonda es impermeable y la placa entrega un voltaje analógico que el ESP32 convierte a µS/cm con compensación por temperatura.</p><p class="ficha">3.3–5.5 V · salida 0–2.3 V · GPIO 36.</p></div>
+    </div>
+    <div class="kit">
+      <svg viewBox="0 0 160 100"><rect x="18" y="38" width="62" height="16" rx="7" fill="#d2d8e0" stroke="#9aa6b5"/><path d="M80 46 C 100 46, 110 20, 140 26" fill="none" stroke="#1b1e23" stroke-width="5"/><g stroke-width="2" fill="none"><path d="M140 26 l12 -6" stroke="#c0392b"/><path d="M140 26 l13 0" stroke="#f1c40f"/><path d="M140 26 l12 6" stroke="#222"/></g></svg>
+      <div><b>DS18B20 a prueba de agua <span class="etiqueta">En uso</span></b><p>Sensor digital de temperatura en una funda de acero inoxidable. Usa un solo cable de datos (protocolo 1-Wire) y necesita una resistencia de 4.7 kΩ entre datos y 3.3 V.</p><p class="ficha">−55 a +125 °C · ±0.5 °C entre −10 y 85 °C · GPIO 4.</p></div>
+    </div>
+    <div class="kit">
+      <svg viewBox="0 0 160 100"><rect x="20" y="10" width="14" height="66" rx="6" fill="#e9edf2" stroke="#9aa6b5"/><circle cx="27" cy="80" r="8" fill="#dfe7ee" stroke="#9aa6b5"/><path d="M27 10 C 27 -2, 60 0, 70 26" fill="none" stroke="#333a44" stroke-width="3"/><rect x="66" y="26" width="20" height="12" rx="2" fill="#c7ccd3"/><rect x="86" y="22" width="60" height="52" rx="3" fill="#1f5fbf"/><circle cx="105" cy="45" r="7" fill="#2b6fd6" stroke="#f2f2f2"/><rect x="122" y="32" width="10" height="10" fill="#1d3f87" stroke="#e4e4e4"/><g fill="#d9b44a"><circle cx="138" cy="56" r="1.8"/><circle cx="138" cy="62" r="1.8"/><circle cx="138" cy="68" r="1.8"/></g></svg>
+      <div><b>Sensor de pH PH-4502C <span class="etiqueta pend">Por conectar</span></b><p>Electrodo de vidrio con conector BNC y una placa que amplifica su señal. Entrega un voltaje que cambia con el pH; se calibra con el potenciómetro usando soluciones buffer de pH 4, 7 y 10.</p><p class="ficha">Placa a 5 V · salida analógica Po (necesita divisor a 3.3 V).</p></div>
+    </div>
+  </div>
+  <div class="num">6</div>
+</section>
+
+<section class="hoja">
+  <div class="barra">Presentación del kit</div>
+  <div class="cuerpo">
+    <div class="kit">
+      <svg viewBox="0 0 160 100"><path d="M40 20 h80 v24 h-20 v-10 h-40 v10 h-20 z" fill="#f4f6f8" stroke="#9aa6b5"/><rect x="40" y="44" width="80" height="30" rx="4" fill="#f4f6f8" stroke="#9aa6b5"/><rect x="62" y="34" width="36" height="12" fill="#cfe1f7" opacity=".6"/><g stroke-width="2"><path d="M70 74 v18" stroke="#c0392b"/><path d="M80 74 v18" stroke="#222"/><path d="M90 74 v18" stroke="#f1c40f"/></g></svg>
+      <div><b>Amphenol TSW-10 (turbidez) <span class="etiqueta pend">Por llegar</span></b><p>Sensor óptico: un LED infrarrojo y un fototransistor miden cuánta luz atraviesa el agua. Mientras más turbia, menos luz llega. En la página lo mostramos en porcentaje: 0 % es agua limpia.</p><p class="ficha">5 V CD · máx. 30 mA · salida analógica (necesita divisor a 3.3 V).</p></div>
+    </div>
+    <div class="kit">
+      <svg viewBox="0 0 160 100"><circle cx="34" cy="50" r="20" fill="#1b1e23"/><circle cx="34" cy="50" r="13" fill="#3b4048"/><path d="M54 50 C 70 50, 70 30, 84 30" fill="none" stroke="#1b1e23" stroke-width="4"/><rect x="84" y="20" width="62" height="56" rx="3" fill="#1d6b3a"/><rect x="92" y="28" width="22" height="14" rx="2" fill="#e6e6e6"/><rect x="120" y="54" width="18" height="12" fill="#111"/><g fill="#d9b44a"><circle cx="96" cy="68" r="1.8"/><circle cx="102" cy="68" r="1.8"/><circle cx="108" cy="68" r="1.8"/><circle cx="114" cy="68" r="1.8"/></g></svg>
+      <div><b>HC-SR04T / JSN-SR04T (ultrasónico) <span class="etiqueta">En uso</span></b><p>Versión a prueba de agua del sensor ultrasónico. Mide la distancia hasta la superficie del agua con un pulso de sonido. Por ahora la distancia solo se ve en el monitor serie; no se guarda.</p><p class="ficha">5 V · Trig GPIO 16 · Echo GPIO 17 (el eco sale a 5 V: divisor a 3.3 V).</p></div>
+    </div>
+    <h3>Componentes de apoyo</h3>
+    <table>
+      <tr><th>Pieza</th><th>Para qué sirve</th></tr>
+      <tr><td>Resistencia 4.7 kΩ</td><td>Pull-up del bus 1-Wire del DS18B20 (datos a 3.3 V).</td></tr>
+      <tr><td>Resistencias 1 kΩ y 2 kΩ</td><td>Divisores de voltaje para bajar señales de 5 V a 3.3 V (Echo, pH, turbidez).</td></tr>
+      <tr><td>Protoboard o PCB del equipo</td><td>Unir todo sin soldar mientras se prueba; después la PCB.</td></tr>
+      <tr><td>Cables Dupont macho-hembra</td><td>Conexiones entre las placas de los sensores y el ESP32.</td></tr>
+      <tr><td>Cable USB micro-B / USB-C de datos</td><td>Programar y alimentar el ESP32 (debe ser de datos, no solo de carga).</td></tr>
+      <tr><td>Fuente de 5 V (cargador USB)</td><td>Alimentación cuando el monitor ya no está conectado a la laptop.</td></tr>
+      <tr><td>Soluciones buffer pH 4, 7 y 10</td><td>Calibrar el sensor de pH.</td></tr>
+      <tr><td>Laptop en la misma red WiFi</td><td>Corre Docker: API, MariaDB, página local y puente.</td></tr>
+    </table>
+    <div class="nota">Los manuales y hojas de datos de cada pieza están en la carpeta <code>hardware/manuales</code> del repositorio.</div>
+  </div>
+  <div class="num">7</div>
+</section>
+
+<!-- ============================== 02 CONEXIONES ============================== -->
+<section class="hoja separador" style="background:var(--teal)" data-sep="02" data-toc="Conexiones">
+  <svg class="pix" data-num="02" width="200" height="150"></svg>
+  <h1>Conexiones<br>del circuito</h1>
+  <p class="bajada">Qué pin del ESP32 va con cada sensor, cómo se alimentan y qué cuidar para no dañar la placa.</p>
+  <div class="marca"><img src="../../docs/assets/favicon.svg" alt="">Water Boys</div>
+  <div class="qrs">
+    <div class="qr"><div class="et">REPO</div><img src="img/qr_repo.svg" alt=""><div class="url">github.com/Marcoflesh</div></div>
+    <div class="qr"><div class="et">HARDWARE</div><img src="img/qr_hardware.svg" alt=""><div class="url">repo /hardware</div></div>
+    <div class="qr"><div class="et">FIRMWARE</div><img src="img/qr_firmware.svg" alt=""><div class="url">repo /esp32</div></div>
+  </div>
+</section>
+
+<section class="hoja">
+  <div class="barra">Conexiones</div>
+  <div class="cuerpo">
+    <div class="materiales"><b>Materiales necesarios:</b>
+      <ul><li>ESP32-WROOM-32 DevKit · protoboard · cables Dupont</li><li>Sensor TDS Keyestudio · DS18B20 · HC-SR04T (y pH-4502C y TSW-10 cuando estén)</li><li>Resistencias de 4.7 kΩ, 1 kΩ y 2 kΩ</li></ul>
+    </div>
+    <h3>Tabla de pines</h3>
+    <table>
+      <tr><th>Sensor</th><th>Pin del sensor</th><th>ESP32</th><th>Alimentación</th></tr>
+      <tr><td>TDS Keyestudio</td><td>A (señal)</td><td><b>GPIO 36</b> (VP, ADC1)</td><td>3V3 y GND</td></tr>
+      <tr><td>DS18B20</td><td>DQ (amarillo)</td><td><b>GPIO 4</b> + 4.7 kΩ a 3V3</td><td>3V3 (rojo) y GND (negro)</td></tr>
+      <tr><td>HC-SR04T</td><td>Trig</td><td><b>GPIO 16</b></td><td rowspan="2">5V (VIN) y GND</td></tr>
+      <tr><td></td><td>Echo</td><td><b>GPIO 17</b> con divisor 1 k / 2 k</td></tr>
+      <tr><td>pH-4502C</td><td>Po</td><td>GPIO 34 (ADC1) con divisor <span class="etiqueta pend">Propuesta</span></td><td>5V y GND</td></tr>
+      <tr><td>TSW-10</td><td>Salida</td><td>GPIO 39 (VN, ADC1) con divisor <span class="etiqueta pend">Propuesta</span></td><td>5V y GND</td></tr>
+    </table>
+    <h3>Tres reglas para no fallar</h3>
+    <ol>
+      <li><b>Solo ADC1 con WiFi.</b> El ESP32 apaga el ADC2 (GPIO 0, 2, 4, 12–15, 25–27) mientras usa WiFi. Por eso todas las señales analógicas van en GPIO 32–39.</li>
+      <li><b>Nada de 5 V en un pin.</b> El ESP32 trabaja a 3.3 V. El Echo del ultrasónico y las salidas de pH y turbidez pueden llegar a 5 V: pasan por un divisor (1 kΩ arriba, 2 kΩ abajo) que las deja en unos 3.3 V.</li>
+      <li><b>Tierra común.</b> Todos los GND (ESP32 y sensores) van juntos; sin eso las lecturas analógicas brincan.</li>
+    </ol>
+    <div class="nota alerta">Los pines del pH y del TSW-10 son nuestra propuesta mientras se termina la PCB. El firmware actual todavía manda esas dos variables como <code>null</code>; al conectarlos solo hay que leer su pin y quitar el <code>null</code>.</div>
+  </div>
+  <div class="num">9</div>
+</section>
+
+<section class="hoja">
+  <div class="barra">Conexiones</div>
+  <div class="cuerpo">
+    <p>Con la tabla anterior, el circuito queda así. Las etiquetas <b>3V3</b>, <b>5V</b> y <b>GND</b> indican a qué riel va cada terminal; las líneas punteadas son las conexiones propuestas.</p>
+    <div class="figura">
+      <svg viewBox="0 0 380 460" width="376pt" font-family="Fira Sans, DejaVu Sans" id="diagrama"></svg>
+      <div class="pie">Figura 2.1 · Diagrama de conexiones del ESP32 con los sensores (elaboración propia).</div>
+    </div>
+  </div>
+  <div class="num">10</div>
+</section>
+
+<!-- ============================== 03 FIRMWARE ============================== -->
+<section class="hoja separador" style="background:var(--pizarra)" data-sep="03" data-toc="Programa del ESP32">
+  <svg class="pix" data-num="03" width="200" height="150"></svg>
+  <h1>Programa<br>del ESP32</h1>
+  <p class="bajada">Instalar Arduino IDE, preparar las llaves en secretos.h y subir el firmware calidad_agua.ino.</p>
+  <div class="marca"><img src="../../docs/assets/favicon.svg" alt="">Water Boys</div>
+  <div class="qrs">
+    <div class="qr"><div class="et">ARDUINO</div><img src="img/qr_arduino.svg" alt=""><div class="url">arduino.cc/en/software</div></div>
+    <div class="qr"><div class="et">ESP32</div><img src="img/qr_esp32core.svg" alt=""><div class="url">docs.espressif.com</div></div>
+    <div class="qr"><div class="et">CÓDIGO</div><img src="img/qr_firmware.svg" alt=""><div class="url">repo /esp32</div></div>
+  </div>
+</section>
+
+<section class="hoja">
+  <div class="barra">Programa del ESP32</div>
+  <div class="cuerpo">
+    <p>Antes de escribir el programa hay que enseñarle a Arduino IDE a trabajar con el ESP32. Solo se hace una vez.</p>
+    <ol>
+      <li>Instala <b>Arduino IDE 2</b> desde arduino.cc.</li>
+      <li>Abre <b>Archivo → Preferencias</b> y en <i>URLs adicionales de gestor de tarjetas</i> pega:<br><code>https://espressif.github.io/arduino-esp32/package_esp32_index.json</code></li>
+      <li>En <b>Herramientas → Placa → Gestor de tarjetas</b> busca <b>esp32</b> (de Espressif Systems) e instálalo.</li>
+      <li>En <b>Herramientas → Gestionar librerías</b> instala <b>OneWire</b> y <b>DallasTemperature</b>.</li>
+      <li>Conecta el ESP32 por USB y elige <b>Placa: ESP32 Dev Module</b> y el <b>Puerto</b> que aparece (Linux: <code>/dev/ttyUSB0</code>; Windows: <code>COM3</code> o similar).</li>
+    </ol>
+    <h3>Las llaves van aparte: secretos.h</h3>
+    <p>El WiFi y las llaves no se escriben en el programa ni se suben a GitHub. Copia <code>esp32/secretos.example.h</code> como <code>secretos.h</code> dentro de la carpeta <code>esp32/calidad_agua/</code> y llénalo:</p>
+<pre><span class="c">// secretos.h (está en .gitignore: nunca se sube)</span>
+<span class="k">const char*</span> WIFI_SSID     = <span class="s">"Tec-IoT"</span>;
+<span class="k">const char*</span> WIFI_PASSWORD = <span class="s">"********"</span>;
+<span class="k">const bool</span>  WIFI_EMPRESARIAL = <span class="k">false</span>;   <span class="c">// true si la red pide usuario</span>
+<span class="k">const char*</span> WIFI_USUARIO     = <span class="s">""</span>;
+
+<span class="k">const char*</span> TS_WRITE_KEY = <span class="s">"WRITE_API_KEY_DEL_CANAL"</span>;
+<span class="c">// IP de la laptop con Docker, en la MISMA red que el ESP32</span>
+<span class="k">const char*</span> API_URL = <span class="s">"http://IP-DE-LA-LAPTOP:8080/api/lecturas"</span>;
+<span class="k">const char*</span> API_KEY = <span class="s">"LA_MISMA_ESP32_API_KEY_DEL_.env"</span>;</pre>
+    <div class="nota">Antes del programa completo pueden subir <code>esp32/prueba_red/prueba_red.ino</code>: solo se conecta al WiFi y toca la API. Si responde <b>400</b>, la llave es correcta y la laptop se alcanza.</div>
+  </div>
+  <div class="num">12</div>
+</section>
+
+<section class="hoja">
+  <div class="barra">Programa del ESP32</div>
+  <div class="cuerpo">
+    <p>El programa completo está en <code>esp32/calidad_agua/calidad_agua.ino</code>. Estas son sus partes principales. Primero, los pines y los tiempos:</p>
+<pre><span class="k">#define</span> TDS_PIN   36    <span class="c">// ADC1 (VP): funciona con WiFi encendido</span>
+<span class="k">#define</span> TEMP_PIN  4     <span class="c">// DS18B20 (1-Wire)</span>
+<span class="k">#define</span> TRIG_PIN  16
+<span class="k">#define</span> ECHO_PIN  17    <span class="c">// bajar a 3.3 V con divisor</span>
+
+<span class="k">#define</span> SCOUNT 30              <span class="c">// muestras de TDS para la mediana</span>
+<span class="k">#define</span> READ_INTERVAL  1000    <span class="c">// lee sensores cada segundo</span>
+<span class="k">#define</span> SEND_INTERVAL  20000   <span class="c">// envía cada 20 s</span></pre>
+    <p>El <code>loop()</code> nunca se detiene: toma una muestra de TDS cada 40 ms, lee todos los sensores cada segundo y envía cada 20 s. El DS18B20 se pide sin esperar (<i>no bloqueante</i>), así su conversión de hasta 750 ms no congela el resto.</p>
+<pre><span class="k">void</span> loop() {
+  muestrearTDS();
+  <span class="k">if</span> (millis() - lastRead &gt;= READ_INTERVAL) {
+    lastRead = millis();
+    temperatura   = leerTemperatura();
+    conductividad = leerConductividad(temperatura);
+    distancia     = leerDistancia();
+  }
+  <span class="k">if</span> (millis() - lastSend &gt;= SEND_INTERVAL) {
+    lastSend = millis();
+    enviarDatos();   <span class="c">// primero ThingSpeak, luego la API</span>
+  }
+}</pre>
+    <p>La conductividad sale de la mediana de 30 lecturas en milivolts, compensada a 25 °C con la temperatura del DS18B20:</p>
+<pre><span class="k">float</span> voltaje = getMedianNum(copia, SCOUNT) / 1000.0;
+<span class="k">float</span> coef = 1.0 + 0.02 * (tempC - 25.0);   <span class="c">// compensación</span>
+<span class="k">float</span> v = voltaje / coef;
+<span class="k">return</span> 133.42*v*v*v - 255.86*v*v + 857.39*v;  <span class="c">// µS/cm</span></pre>
+  </div>
+  <div class="num">13</div>
+</section>
+
+<section class="hoja">
+  <div class="barra">Programa del ESP32</div>
+  <div class="cuerpo">
+    <p>Cada envío hace dos cosas. Primero publica en ThingSpeak (campo 3 conductividad, campo 4 temperatura) y guarda el número de entrada que le regresa. Luego manda la misma lectura a la API de la laptop en JSON, con la llave en el encabezado <code>X-API-Key</code> y ese número de entrada, para que la base de datos no la guarde dos veces.</p>
+<pre><span class="k">String</span> json = <span class="s">"{\"dispositivo\":\"esp32-1\""</span>;
+json += <span class="s">",\"ph\":null,\"turbidez\":null"</span>;   <span class="c">// aún sin conectar</span>
+json += <span class="s">",\"conductividad\":"</span> + numeroJSON(conductividad, 1);
+json += <span class="s">",\"temperatura\":"</span> + numeroJSON(temperatura, 2);
+<span class="k">if</span> (entradaTS &gt; 0) json += <span class="s">",\"ts_entry_id\":"</span> + String(entradaTS);
+json += <span class="s">"}"</span>;
+
+HTTPClient http;
+http.begin(API_URL);
+http.addHeader(<span class="s">"Content-Type"</span>, <span class="s">"application/json"</span>);
+http.addHeader(<span class="s">"X-API-Key"</span>, API_KEY);
+<span class="k">int</span> codigo = http.POST(json);   <span class="c">// 201 = guardado en MariaDB</span></pre>
+    <p>Si un sensor falla, el programa manda <code>null</code> en lugar de un número viejo o un cero; así la página lo marca como “sin dato” y no da un semáforo falso.</p>
+    <h3>Subirlo y revisar el monitor serie</h3>
+    <p>Presiona <b>Subir</b> (flecha →). Si se queda en <i>Connecting…</i>, mantén presionado el botón <b>BOOT</b> del ESP32 hasta que empiece a escribir. Después abre <b>Herramientas → Monitor serie</b> a <b>115200 baudios</b>. Debe verse algo así (ejemplo):</p>
+<pre class="consola">Calidad del agua · esp32-1 · firmware v1.2.0
+Conectando a Tec-IoT.....
+Conectado. IP: 10.25.14.87 · señal -61 dBm
+Temp: 23.44 C | Cond: 612 uS/cm (TDS 306 ppm) | Distancia: 18.2 cm
+ThingSpeak -&gt; entrada 1532
+API -&gt; 201 guardado en MariaDB</pre>
+    <div class="nota">Si la API responde <b>-1</b>, el ESP32 no llega a la laptop: revisen <code>API_URL</code>, que Docker esté arriba, el firewall y que ambos estén en la misma red.</div>
+  </div>
+  <div class="num">14</div>
+</section>
+
+<!-- ============================== 04 NUBE ============================== -->
+<section class="hoja separador" style="background:var(--azul-2)" data-sep="04" data-toc="Nube y base de datos">
+  <svg class="pix" data-num="04" width="200" height="150"></svg>
+  <h1>Nube y<br>base de datos</h1>
+  <p class="bajada">ThingSpeak para la página pública y MariaDB en la laptop para guardar todo el historial, sin lecturas repetidas.</p>
+  <div class="marca"><img src="../../docs/assets/favicon.svg" alt="">Water Boys</div>
+  <div class="qrs">
+    <div class="qr"><div class="et">THINGSPEAK</div><img src="img/qr_thingspeak.svg" alt=""><div class="url">thingspeak.mathworks.com</div></div>
+    <div class="qr"><div class="et">DOCKER</div><img src="img/qr_docker.svg" alt=""><div class="url">docs.docker.com</div></div>
+    <div class="qr"><div class="et">GUÍAS</div><img src="img/qr_guias.svg" alt=""><div class="url">repo /guias</div></div>
+  </div>
+</section>
+
+<section class="hoja">
+  <div class="barra">Nube y base de datos</div>
+  <div class="cuerpo">
+    <p>Las lecturas siguen dos caminos al mismo tiempo. Así la página funciona desde cualquier lugar (GitHub Pages + ThingSpeak) y además tenemos una base de datos propia que podemos consultar con SQL.</p>
+    <div class="figura">
+      <svg viewBox="0 0 376 250" width="376pt" font-family="Fira Sans, DejaVu Sans" font-size="8.5">
+        <defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#3A4F7A"/></marker></defs>
+        <g stroke="#3A4F7A" stroke-width="1.4" fill="none" marker-end="url(#fl)">
+          <path d="M92 60 H150"/><path d="M60 82 V150 H150"/><path d="M226 60 H286"/><path d="M226 172 H286"/><path d="M206 82 V112 H259 V198" stroke-dasharray="4 3"/><path d="M282 211 H328 V198" stroke-dasharray="4 3"/>
+        </g>
+        <rect x="8" y="34" width="84" height="48" rx="6" fill="#0C2340"/><text x="50" y="55" fill="#fff" text-anchor="middle" font-weight="700">ESP32</text><text x="50" y="69" fill="#b9c8de" text-anchor="middle" font-size="7">esp32-1 · cada 20 s</text>
+        <rect x="150" y="34" width="76" height="48" rx="6" fill="#2E6BB5"/><text x="188" y="55" fill="#fff" text-anchor="middle" font-weight="700">ThingSpeak</text><text x="188" y="69" fill="#e2ecf8" text-anchor="middle" font-size="7">canal privado</text>
+        <rect x="286" y="34" width="84" height="48" rx="6" fill="#eef3f9" stroke="#2E6BB5"/><text x="328" y="55" fill="#0C2340" text-anchor="middle" font-weight="700">Página</text><text x="328" y="69" fill="#3A4F7A" text-anchor="middle" font-size="7">GitHub Pages</text>
+        <rect x="140" y="130" width="150" height="100" rx="8" fill="none" stroke="#9aa6b5" stroke-dasharray="3 3"/><text x="215" y="243" fill="#5b6675" text-anchor="middle" font-size="7">Laptop con Docker (misma red WiFi)</text>
+        <rect x="150" y="148" width="76" height="48" rx="6" fill="#0b6666"/><text x="188" y="168" fill="#fff" text-anchor="middle" font-weight="700">nginx + API</text><text x="188" y="182" fill="#d8efeb" text-anchor="middle" font-size="7">:8080 · Node</text>
+        <rect x="236" y="200" width="46" height="22" rx="4" fill="#3A4F7A"/><text x="259" y="214" fill="#fff" text-anchor="middle" font-size="7">puente</text>
+        <rect x="286" y="148" width="84" height="48" rx="6" fill="#123e46"/><text x="328" y="168" fill="#fff" text-anchor="middle" font-weight="700">MariaDB</text><text x="328" y="182" fill="#d8efeb" text-anchor="middle" font-size="7">tabla lecturas</text>
+        <g font-size="6.6" fill="#3A4F7A">
+          <text x="96" y="54">HTTPS · Write Key</text>
+          <text x="66" y="144">HTTP POST · X-API-Key</text>
+          <text x="230" y="54">Read Key</text>
+          <text x="212" y="107">copia cada 60 s</text>
+        </g>
+      </svg>
+      <div class="pie">Figura 4.1 · Arquitectura: el ESP32 publica en ThingSpeak y en la API; el puente copia a MariaDB lo que solo llegó a ThingSpeak.</div>
+    </div>
+    <h3>Canal de ThingSpeak</h3>
+    <table>
+      <tr><th>Campo</th><th>Variable</th><th>Unidad</th></tr>
+      <tr><td>field1</td><td>pH</td><td>—</td></tr>
+      <tr><td>field2</td><td>Turbidez</td><td>% (0 = limpia)</td></tr>
+      <tr><td>field3</td><td>Conductividad</td><td>µS/cm</td></tr>
+      <tr><td>field4</td><td>Temperatura</td><td>°C</td></tr>
+    </table>
+    <p>Crea el canal en <b>Channels → New Channel</b> con esos cuatro campos y déjalo privado. De la pestaña <b>API Keys</b> se usan la <b>Write Key</b> (solo en el ESP32) y la <b>Read Key</b> (página y puente).</p>
+  </div>
+  <div class="num">16</div>
+</section>
+
+<section class="hoja">
+  <div class="barra">Nube y base de datos</div>
+  <div class="cuerpo">
+    <h3 style="margin-top:0">Levantar todo en la laptop</h3>
+    <p>La API, la página local y el puente corren en Docker. En Fedora usamos la MariaDB ya instalada; en Windows, MariaDB también corre en Docker. Las guías completas están en la carpeta <code>guias/</code>.</p>
+<pre><span class="c"># 1. Descargar el proyecto</span>
+git clone https://github.com/Marcoflesh/IoT-interface-design-.git
+cd IoT-interface-design-
+
+<span class="c"># 2. Llenar contraseñas y llaves (el .env nunca se sube)</span>
+cp .env.example .env
+
+<span class="c"># 3a. Fedora: crear la base y el usuario, y arrancar</span>
+./scripts/fedora/preparar-mariadb.sh
+docker compose -f docker-compose.fedora.yml --profile thingspeak up -d --build
+./scripts/fedora/probar-conexion.sh
+
+<span class="c"># 3b. Windows (Docker Desktop, MariaDB en Docker)</span>
+docker compose --profile thingspeak up -d --build</pre>
+    <p>Después, <code>http://localhost:8080</code> abre la página local y <code>http://localhost:8080/api/salud</code> debe responder <code>"ok": true</code>.</p>
+    <h3>La tabla de lecturas</h3>
+    <table>
+      <tr><th>Columna</th><th>Qué guarda</th></tr>
+      <tr><td><code>fecha</code></td><td>Momento de la lectura (UTC)</td></tr>
+      <tr><td><code>dispositivo</code></td><td>Siempre <code>esp32-1</code> (la API rechaza otros)</td></tr>
+      <tr><td><code>ph</code>, <code>turbidez</code></td><td>pH y turbidez en %; <code>NULL</code> si no hay sensor</td></tr>
+      <tr><td><code>conductividad</code>, <code>temperatura</code></td><td>µS/cm y °C</td></tr>
+      <tr><td><code>ts_canal</code>, <code>ts_entry_id</code></td><td>Entrada de ThingSpeak que le corresponde</td></tr>
+      <tr><td><code>origen</code></td><td><code>api</code> (directo del ESP32) o <code>thingspeak</code> (puente)</td></tr>
+    </table>
+    <div class="nota"><b>Sin duplicados.</b> La pareja (<code>ts_canal</code>, <code>ts_entry_id</code>) es única. Si una lectura llega por la API y luego el puente la encuentra en ThingSpeak, se combina en la misma fila en lugar de crear otra.</div>
+<pre><span class="c">-- Últimas 10 lecturas, desde la terminal o DBeaver</span>
+<span class="k">SELECT</span> fecha, ph, turbidez, conductividad, temperatura, origen
+<span class="k">FROM</span> lecturas <span class="k">ORDER BY</span> fecha <span class="k">DESC LIMIT</span> 10;</pre>
+  </div>
+  <div class="num">17</div>
+</section>
+
+<!-- ============================== 05 PÁGINA ============================== -->
+<section class="hoja separador" style="background:var(--cian)" data-sep="05" data-toc="Página web">
+  <svg class="pix" data-num="05" width="200" height="150"></svg>
+  <h1>Página web<br>con semáforo</h1>
+  <p class="bajada">Cuatro pantallas: Inicio, Historial, Alertas y Ajustes. Funciona en el celular y en la computadora.</p>
+  <div class="marca"><img src="../../docs/assets/favicon.svg" alt="">Water Boys</div>
+  <div class="qrs">
+    <div class="qr"><div class="et">PÁGINA</div><img src="img/qr_pagina.svg" alt=""><div class="url">marcoflesh.github.io</div></div>
+    <div class="qr"><div class="et">REPO</div><img src="img/qr_repo.svg" alt=""><div class="url">github.com/Marcoflesh</div></div>
+    <div class="qr"><div class="et">GUÍAS</div><img src="img/qr_guias.svg" alt=""><div class="url">repo /guias</div></div>
+  </div>
+</section>
+
+<section class="hoja">
+  <div class="barra">Página web</div>
+  <div class="cuerpo">
+    <p>La página es HTML, CSS y JavaScript sin frameworks, con Chart.js para las gráficas. Lee las lecturas de ThingSpeak (en GitHub Pages) o de la API con MariaDB (en la laptop) y se actualiza sola cada 20 segundos.</p>
+    <div class="dos">
+      <div><div class="captura"><img src="img/movil_inicio.png" alt=""></div><div class="pie"><b>Inicio.</b> Semáforo, cuántos parámetros están en rango y una tarjeta por variable con su valor, barra y rango aceptable.</div></div>
+      <div><div class="captura"><img src="img/movil_historial.png" alt=""></div><div class="pie"><b>Historial.</b> Elige variable y cantidad de lecturas; muestra actual, mínimo, máximo, promedio y la gráfica.</div></div>
+    </div>
+    <p style="margin-top:8pt">La barra inferior (en celular) o superior (en computadora) cambia de pantalla. Cada tarjeta de Inicio tiene <b>Ver historial</b>, que abre la gráfica de esa variable; el globo rojo de <b>Alertas</b> cuenta los cambios nuevos.</p>
+    <div class="pie">Capturas con datos de ejemplo.</div>
+  </div>
+  <div class="num">19</div>
+</section>
+
+<section class="hoja">
+  <div class="barra">Página web</div>
+  <div class="cuerpo">
+    <div class="dos">
+      <div><div class="captura"><img src="img/movil_alertas.png" alt=""></div><div class="pie"><b>Alertas.</b> Porcentaje de tiempo en cada color y la lista de cambios del semáforo, con filtros por rojo, amarillo y recuperaciones.</div></div>
+      <div><div class="captura"><img src="img/movil_ajustes.png" alt=""></div><div class="pie"><b>Ajustes.</b> Fuente de datos (ThingSpeak o MariaDB), cada cuánto actualizar, botón para probar la conexión y umbrales editables.</div></div>
+    </div>
+    <h3>Cómo interactúa el usuario</h3>
+    <ul>
+      <li><b>Actualizar ahora</b> pide las lecturas sin esperar los 20 s.</li>
+      <li>En Historial, los botones <b>pH · Turbidez · Conductividad · Temperatura</b> y <b>20 · 50 · 100</b> cambian la gráfica; los puntos fuera de rango salen en rojo.</li>
+      <li>En Ajustes, <b>Probar conexión</b> dice si la fuente responde y <b>Restaurar valores</b> regresa los umbrales originales. Todo se guarda en el navegador.</li>
+    </ul>
+  </div>
+  <div class="num">20</div>
+</section>
+
+<section class="hoja">
+  <div class="barra">Página web</div>
+  <div class="cuerpo">
+    <h3 style="margin-top:0">Reglas del semáforo</h3>
+    <table class="semaforo-reglas">
+      <tr><th>Color</th><th>Cuándo</th><th>Mensaje</th></tr>
+      <tr><td><span class="punto" style="background:var(--verde)"></span>Verde</td><td>Los 4 parámetros en rango</td><td>Agua en buen estado</td></tr>
+      <tr><td><span class="punto" style="background:var(--amarillo)"></span>Amarillo</td><td>3 o 2 de 4 en rango</td><td>Precaución</td></tr>
+      <tr><td><span class="punto" style="background:var(--rojo)"></span>Rojo</td><td>1 o 0 de 4 en rango</td><td>No apta</td></tr>
+      <tr><td><span class="punto" style="background:#8a96a3"></span>Gris</td><td>Falta algún dato o la última lectura tiene más de 3 min</td><td>Sin datos</td></tr>
+    </table>
+    <h3>Rangos aceptables (editables en Ajustes)</h3>
+    <table>
+      <tr><th>Variable</th><th>Mínimo</th><th>Máximo</th><th>Crítico</th></tr>
+      <tr><td>pH</td><td>6.5</td><td>8.5</td><td>&lt; 6.0 o &gt; 9.0</td></tr>
+      <tr><td>Turbidez (%)</td><td>0</td><td>10</td><td>&gt; 15</td></tr>
+      <tr><td>Conductividad (µS/cm)</td><td>50</td><td>1500</td><td>&gt; 3000</td></tr>
+      <tr><td>Temperatura (°C)</td><td>10</td><td>40</td><td>&lt; 5 o &gt; 45</td></tr>
+    </table>
+    <p>Opcionalmente, en Ajustes se puede activar <b>“Poner rojo si una sola variable pasa su límite crítico”</b>.</p>
+    <div class="figura" style="margin-top:6pt"><div class="captura"><img src="img/escritorio_historial.png" alt=""></div><div class="pie">Figura 5.1 · Historial en computadora: la temperatura pasó de 40 °C y esos puntos aparecen en rojo (datos de ejemplo).</div></div>
+  </div>
+  <div class="num">21</div>
+</section>
+
+<!-- ============================== REFERENCIAS ============================== -->
+<section class="hoja" data-toc="Referencias">
+  <div class="barra">Referencias</div>
+  <div class="cuerpo" style="font-size:7.5pt">
+    <h3 style="margin-top:0">Libros de la clase</h3>
+    <ul>
+      <li>Batrinu, C. (2017). <i>ESP8266 Home Automation Projects</i>. Packt Publishing. ISBN 978-1-78728-262-9. (Servidor MQTT, termostato y seguridad de los datos.)</li>
+      <li>Schwartz, M. (2017). <i>ESP8266 Internet of Things Cookbook</i>. Packt Publishing. ISBN 978-1-78728-810-2. (Monitoreo de datos en la nube y servicios web.)</li>
+      <li>Thakur, M. R. (s. f.). <i>NodeMCU ESP8266 Communication Methods and Protocols: Programming with Arduino IDE</i>. circuits4you. (WiFi en modo estación, HTTP GET/POST y JSON.)</li>
+      <li>Robotistan. (s. f.). <i>Getting Started with NodeMCU IoT Project Kit</i> [booklet]. Formato que sigue este documento.</li>
+    </ul>
+    <h3>Hojas de datos y manuales</h3>
+    <ul>
+      <li>Espressif Systems. <i>ESP32-WROOM-32 Datasheet</i>. espressif.com</li>
+      <li>Analog Devices (Maxim). <i>DS18B20 Programmable Resolution 1-Wire Digital Thermometer</i>. analog.com</li>
+      <li>Keyestudio. <i>KS0429 TDS Meter V1.0</i>. wiki.keyestudio.com</li>
+      <li>Amphenol Advanced Sensors. <i>TSW-10 Turbidity Sensor</i>. amphenol-sensors.com</li>
+      <li>JSN-SR04T / HC-SR04T Waterproof Ultrasonic Module, manual V3.0.</li>
+      <li>PH-4502C pH Sensor Module: guías de Cirkit Designer y raw.org (no hay hoja oficial del fabricante).</li>
+    </ul>
+    <h3>Software</h3>
+    <ul>
+      <li>Espressif. <i>Arduino-ESP32 documentation</i>. docs.espressif.com</li>
+      <li>MathWorks. <i>ThingSpeak documentation</i>. thingspeak.mathworks.com</li>
+      <li>MariaDB Foundation · Docker Inc. · Chart.js · Express (Node.js).</li>
+    </ul>
+    <p style="color:var(--gris)">Las ligas completas de cada manual están en <code>hardware/manuales/README.md</code> del repositorio.</p>
+    <h3>Para replicar el proyecto (lista rápida)</h3>
+    <ol>
+      <li>Conseguir las piezas de la sección 01 y armar el circuito de la sección 02.</li>
+      <li>Crear el canal de ThingSpeak con los 4 campos y copiar sus llaves.</li>
+      <li>Clonar el repositorio, llenar <code>.env</code> y levantar Docker (sección 04).</li>
+      <li>Llenar <code>secretos.h</code>, probar con <code>prueba_red.ino</code> y subir <code>calidad_agua.ino</code>.</li>
+      <li>Abrir la página y revisar que el semáforo cambie de gris a un color.</li>
+    </ol>
+  </div>
+  <div class="num">22</div>
+</section>
+
+<!-- ============================== CONTRAPORTADA ============================== -->
+<section class="hoja contra">
+  <div class="centro">
+    <img class="qr" src="img/qr_repo.svg" alt="">
+    <h2>Todo el proyecto en GitHub</h2>
+    <p>github.com/Marcoflesh/IoT-interface-design-</p>
+    <p style="margin-top:16pt">Firmware · API · página · guías · manuales · booklet</p>
+  </div>
+  <div style="position:absolute;bottom:30pt;left:0;right:0;text-align:center;color:#c9d6ea;font-size:7.5pt">
+    <img src="../../docs/assets/favicon.svg" alt="" style="width:26pt;height:26pt;vertical-align:middle;margin-right:6pt"><b style="color:#fff;font-size:11pt;vertical-align:middle">Water Boys</b><br><br>
+    TC1004B · Implementación del Internet de las Cosas · Grupo 502 · Tec de Monterrey
+  </div>
+</section>
+
+<script>
+/* Números de pixel de los separadores (estilo del booklet de referencia). */
+var DIGITOS = {
+  "0": ["11111","10001","10001","10001","10001","10001","11111"],
+  "1": ["00100","01100","00100","00100","00100","00100","01110"],
+  "2": ["11111","00001","00001","11111","10000","10000","11111"],
+  "3": ["11111","00001","00001","01111","00001","00001","11111"],
+  "4": ["10001","10001","10001","11111","00001","00001","00001"],
+  "5": ["11111","10000","10000","11111","00001","00001","11111"],
+  "6": ["11111","10000","10000","11111","10001","10001","11111"]
+};
+document.querySelectorAll("svg.pix").forEach(function (svg) {
+  var texto = svg.getAttribute("data-num"), t = 19, g = 3, html = "";
+  for (var d = 0; d < texto.length; d++) {
+    var filas = DIGITOS[texto[d]], x0 = d * (5 * t + 14);
+    for (var f = 0; f < 7; f++) for (var c = 0; c < 5; c++) if (filas[f][c] === "1")
+      html += '<rect x="' + (x0 + c * t) + '" y="' + (f * t) + '" width="' + (t - g) + '" height="' + (t - g) + '" rx="2"/>';
+  }
+  svg.setAttribute("viewBox", "0 0 " + (texto.length * (5 * t + 14)) + " " + (7 * t));
+  svg.setAttribute("width", "190pt"); svg.setAttribute("height", "130pt");
+  svg.innerHTML = html;
+});
+
+/* Números de página e índice automáticos. */
+var hojas = document.querySelectorAll(".hoja");
+hojas.forEach(function (h, i) { var n = h.querySelector(".num"); if (n) n.textContent = i + 1; });
+var indice = document.getElementById("indice");
+hojas.forEach(function (h, i) {
+  var titulo = h.getAttribute("data-toc"); if (!titulo) return;
+  var sep = h.getAttribute("data-sep");
+  var li = document.createElement("li");
+  li.innerHTML = (sep ? "<b>" + sep + "&nbsp;&nbsp;" + titulo + "</b>" : titulo) + '<span class="relleno"></span><span>' + (i + 1) + "</span>";
+  indice.appendChild(li);
+});
+
+/* Diagrama de conexiones (figura 2.1). */
+(function () {
+  var izq = ["3V3","EN","VP 36","VN 39","34","35","32","33","25","26","27","14","12","GND","13","SD2","SD3","CMD","5V"];
+  var der = ["GND","23","22","TX","RX","21","GND","19","18","5","17","16","4","0","2","15","SD1","SD0","CLK"];
+  var usadosI = {"3V3":"#c0392b","VP 36":"#2E6BB5","VN 39":"#8e44ad","34":"#0b6666","GND":"#222","5V":"#e67e22"};
+  var usadosD = {"GND":"#222","17":"#16a085","16":"#d35400","4":"#c9a227"};
+  var X0 = 145, X1 = 235, Y0 = 72, P = 19;
+  function y(i) { return Y0 + i * P; }
+  var s = "";
+  s += '<defs><pattern id="rayas" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="6" fill="#2a2f37"/></pattern></defs>';
+  s += '<rect x="' + X0 + '" y="10" width="' + (X1 - X0) + '" height="' + (y(18) + 34 - 10) + '" rx="7" fill="#1d1f24"/>';
+  s += '<rect x="' + (X0 + 18) + '" y="16" width="54" height="40" rx="2" fill="#b9bfc8"/><text x="' + (X0 + 45) + '" y="40" text-anchor="middle" font-size="8" font-family="DejaVu Sans Mono" fill="#4a515b">ESP32</text>';
+  s += '<rect x="' + (X0 + 30) + '" y="' + (y(18) + 18) + '" width="30" height="14" rx="2" fill="#c7ccd3"/><text x="' + (X0 + 45) + '" y="' + (y(18) + 28) + '" text-anchor="middle" font-size="6" fill="#333">USB</text>';
+  izq.forEach(function (n, i) {
+    var col = usadosI[n];
+    s += '<circle cx="' + (X0 + 7) + '" cy="' + y(i) + '" r="3.2" fill="' + (col ? "#f5c542" : "#8a7a4a") + '"/>';
+    s += '<text x="' + (X0 + 13) + '" y="' + (y(i) + 2.5) + '" font-size="6.4" fill="' + (col ? "#fff" : "#8b94a1") + '"' + (col ? ' font-weight="700"' : "") + '>' + n + '</text>';
+  });
+  der.forEach(function (n, i) {
+    var col = usadosD[n];
+    s += '<circle cx="' + (X1 - 7) + '" cy="' + y(i) + '" r="3.2" fill="' + (col ? "#f5c542" : "#8a7a4a") + '"/>';
+    s += '<text x="' + (X1 - 13) + '" y="' + (y(i) + 2.5) + '" text-anchor="end" font-size="6.4" fill="' + (col ? "#fff" : "#8b94a1") + '"' + (col ? ' font-weight="700"' : "") + '>' + n + '</text>';
+  });
+  function riel(x, yy, t, anc) { var c = t === "GND" ? "#222" : t === "5V" ? "#e67e22" : "#c0392b"; return '<text x="' + x + '" y="' + (yy + 2.5) + '" font-size="6.2" font-weight="700" fill="' + c + '"' + (anc ? ' text-anchor="' + anc + '"' : "") + '>' + t + '</text>'; }
+  function caja(x, yy, w, h, titulo, color, pines, ladoDer) {
+    var t = '<rect x="' + x + '" y="' + yy + '" width="' + w + '" height="' + h + '" rx="5" fill="' + color + '"/>';
+    t += '<text x="' + (x + w / 2) + '" y="' + (yy + 13) + '" text-anchor="middle" font-size="7.6" font-weight="700" fill="#fff">' + titulo + '</text>';
+    pines.forEach(function (p, k) {
+      var py = yy + 25 + k * 13, px = ladoDer ? x : x + w;
+      t += '<circle cx="' + px + '" cy="' + py + '" r="2.4" fill="#f5c542"/>';
+      t += '<text x="' + (ladoDer ? x + 6 : x + w - 6) + '" y="' + (py + 2.3) + '" font-size="6.3" fill="#fff"' + (ladoDer ? "" : ' text-anchor="end"') + '>' + p[0] + '</text>';
+      if (p[1]) t += riel(ladoDer ? x - 5 : x + w + 5, py, p[1], ladoDer ? "end" : null);
+    });
+    return t;
+  }
+  function cable(p, color, punteado) { return '<path d="' + p + '" fill="none" stroke="' + color + '" stroke-width="1.8"' + (punteado ? ' stroke-dasharray="4 2.5"' : "") + ' stroke-linejoin="round"/>'; }
+  function resistencia(x, yy, vertical, et) {
+    var t = vertical
+      ? '<rect x="' + (x - 3.5) + '" y="' + (yy - 9) + '" width="7" height="18" rx="2" fill="#e8d3a8" stroke="#8a6d3b" stroke-width=".7"/>'
+      : '<rect x="' + (x - 9) + '" y="' + (yy - 3.5) + '" width="18" height="7" rx="2" fill="#e8d3a8" stroke="#8a6d3b" stroke-width=".7"/>';
+    return t + '<text x="' + (vertical ? x + 6 : x) + '" y="' + (vertical ? yy + 2 : yy - 6) + '" font-size="5.8" fill="#5b6675"' + (vertical ? "" : ' text-anchor="middle"') + '>' + et + '</text>';
+  }
+  // rieles del ESP32
+  s += riel(X0 - 5, y(0), "3V3", "end") + riel(X0 - 5, y(13), "GND", "end") + riel(X0 - 5, y(18), "5V", "end") + riel(X1 + 5, y(0), "GND") + riel(X1 + 5, y(6), "GND");
+  // TDS (izquierda arriba): A → VP 36
+  s += caja(8, 22, 78, 60, "TDS Keyestudio", "#1f5fbf", [["A", null], ["+", "3V3"], ["−", "GND"]]);
+  s += cable("M86 47 H112 V" + y(2) + " H" + (X0 + 4), "#2E6BB5");
+  // TSW-10 (izquierda medio): salida → divisor → VN 39
+  s += caja(8, 112, 78, 60, "TSW-10", "#6b7c93", [["OUT", null], ["VCC", "5V"], ["GND", "GND"]]);
+  s += cable("M86 137 H120 V" + y(3) + " H" + (X0 + 4), "#8e44ad", true);
+  s += resistencia(103, 137, false, "1k/2k");
+  // pH (izquierda abajo): Po → divisor → 34
+  s += caja(8, 202, 78, 60, "pH-4502C", "#1d3f87", [["Po", null], ["V+", "5V"], ["G", "GND"]]);
+  s += cable("M86 227 H128 V" + y(4) + " H" + (X0 + 4), "#0b6666", true);
+  s += resistencia(103, 227, false, "1k/2k");
+  // DS18B20 (derecha): DQ → GPIO 4, pull-up 4.7k a 3V3
+  s += caja(294, 280, 78, 60, "DS18B20", "#3A4F7A", [["DQ", null], ["VDD", "3V3"], ["GND", "GND"]], true);
+  s += cable("M" + (X1 - 4) + " " + y(12) + " H270 V305 H294", "#c9a227");
+  s += cable("M270 305 V352", "#c9a227") + resistencia(270, 366, true, "4.7k") + '<text x="270" y="388" text-anchor="middle" font-size="6.2" font-weight="700" fill="#c0392b">3V3</text>';
+  s += cable("M270 375 V381", "#c0392b");
+  // HC-SR04T (derecha arriba): Trig → 16, Echo → divisor → 17
+  s += caja(294, 170, 78, 73, "HC-SR04T", "#1d6b3a", [["Trig", null], ["Echo", null], ["VCC", "5V"], ["GND", "GND"]], true);
+  s += cable("M" + (X1 - 4) + " " + y(11) + " H262 V195 H294", "#d35400");
+  s += cable("M" + (X1 - 4) + " " + y(10) + " H252 V208 H294", "#16a085");
+  s += resistencia(278, 208, false, "1k/2k");
+  // leyenda
+  s += '<g font-size="6.6" fill="#3a4350"><line x1="8" y1="300" x2="26" y2="300" stroke="#3a4350" stroke-width="1.6"/><text x="30" y="302.5">Conexión del firmware actual</text>';
+  s += '<line x1="8" y1="314" x2="26" y2="314" stroke="#3a4350" stroke-width="1.6" stroke-dasharray="4 2.5"/><text x="30" y="316.5">Propuesta (pH y turbidez)</text>';
+  s += '<rect x="11" y="324" width="12" height="6" rx="2" fill="#e8d3a8" stroke="#8a6d3b" stroke-width=".7"/><text x="30" y="329.5">Resistencia / divisor 5 V → 3.3 V</text>';
+  s += '<text x="8" y="346">Todas las GND van juntas.</text><text x="8" y="358">5V = pin 5V/VIN del ESP32.</text></g>';
+  document.getElementById("diagrama").innerHTML = s;
+})();
+</script>
+</body>
+</html>

@@ -39,7 +39,7 @@ explicar_error_root() {
     La de MariaDB es la que pide "Contraseña de root de MariaDB" (la misma que usas en DBeaver para root).
   · Pruébala sola:  mariadb -u root -p -e "SELECT 1"
   · Si funciona, ponla en el .env como  DB_ROOT_PASSWORD=tu-clave  y vuelve a correr el script.
-  · Si no la recuerdas, revisa "Olvidé la contraseña de root" en FEDORA.md.
+  · Si no la recuerdas, revisa "Olvidé la contraseña de root" en guias/FEDORA.md.
 TXT
       ;;
     *2002*|*"Can't connect"*)

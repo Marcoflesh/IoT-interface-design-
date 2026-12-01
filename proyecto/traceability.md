@@ -68,3 +68,7 @@
 | R53 | Usuario | Subir los ajustes del front end (marca Water Boys) | `docs/` + título de `index.html` raíz; redirección intacta | ✅ Hecho (Chrome) |
 | R54 | Usuario | Turbidez en %: rango 0 a 10 %, sin crítico mínimo, crítico > 15 % | `semaforo.js`, `validar.js` (0 a 100), migración 007, `ver-mariadb`, docs | ✅ Hecho (MariaDB real + Chrome) |
 | R55 | Usuario | Temperatura: máximo 40 °C, crítico 45 °C | `semaforo.js`, `ver-mariadb`, docs; navegadores con Ajustes viejos se actualizan | ✅ Hecho |
+| R56 | Usuario (entregable final) | Booklet del proyecto con el formato del NodeMCU Booklet, con liga a GitHub y dentro del repo | `booklet/Booklet_Water_Boys.pdf` + `booklet/fuente/` | ✅ Hecho (PDF revisado hoja por hoja). Faltan nombres del equipo |
+| R57 | Usuario | Manuales de sensores y procesador en el repo | `hardware/manuales/README.md` (ligas oficiales), `hardware/README.md` (materiales y pines) | ✅ Hecho con ligas (descarga bloqueada en el entorno) |
+| R58 | Usuario | Organizar el repo sin romper GitHub Pages | `guias/`, `docker/`, `hardware/`, `presentacion/`, README nuevo; `index.html`, `.nojekyll`, `docs/` intactos | ✅ Hecho (compose config, pruebas, ligas) |
+| R59 | Usuario | Archivos de la PCB y presentación | `hardware/pcb/`, `presentacion/` | ⏳ El usuario los manda después |

@@ -1,6 +1,6 @@
 # Handoff · Web IoT · Monitoreo de calidad del agua (TC1004B)
 
-**Fecha:** 2026-11-24 · **Último prompt:** semáforo de 4 parámetros con temperatura, sin demo, canal privado nuevo y base limpia
+**Fecha:** 2026-11-30 · **Último prompt:** booklet del proyecto (formato NodeMCU Booklet), manuales de sensores y repo organizado sin romper GitHub Pages
 
 ## Repositorio
 - https://github.com/Marcoflesh/IoT-interface-design- · rama `main`.
@@ -192,8 +192,21 @@ Ninguna se manda por chat ni se sube a GitHub (`.env` y `secretos.h` están en `
 - Verificado: semáforo 12/12, API 21/21 con MariaDB real (incluye migración 007 dos veces), migración con el cliente `mariadb`, `ver-mariadb.sh`, Chrome con Ajustes viejos.
 - En ThingSpeak conviene renombrar Field 2 a "Turbidez (%)" (solo es la etiqueta).
 
+## Booklet y repo organizado (2026-11-30)
+- **Booklet:** `booklet/Booklet_Water_Boys.pdf` (23 hojas de 436.5 × 612 pt, mismo formato que el *NodeMCU Project Booklet*: portada oscura, descargas con QR, separadores de color con números de pixel, barra negra por sección, materiales, conexiones, código y resultado). Secciones: Descargas · 01 Kit · 02 Conexiones (tabla y diagrama propio) · 03 Programa del ESP32 · 04 Nube y base de datos · 05 Página web · Referencias · contraportada con QR al repo.
+- Fuentes en `booklet/fuente/`: `booklet.html`, `capturas.py` (capturas de la página con una API falsa y datos de ejemplo), `construir.py` (QR con segno + PDF con Chrome). Ilustraciones y diagramas hechos a mano en SVG (sin fotos de internet).
+- Equipo en el booklet: solo Marco; faltan los nombres del resto (editar `booklet.html` y correr `construir.py`).
+- Pines de pH (GPIO 34) y TSW-10 (GPIO 39), ambos con divisor, quedaron como **propuesta** hasta tener la PCB.
+- **Repo:** guías a `guias/` (FEDORA, WINDOWS, PUESTA_EN_MARCHA y la nueva GENERAL con los pasos que antes estaban en el README); `Dockerfile`, `nginx.conf` y `nginx.fedora.conf` a `docker/` (compose usa `context: .` + `dockerfile: docker/Dockerfile`; volúmenes a `./docker/...`); nuevas `hardware/` (materiales y pines), `hardware/manuales/` (ligas oficiales), `hardware/pcb/` y `presentacion/` (pendientes); README nuevo con badges, diagrama mermaid, estructura y tabla de programas.
+- **GitHub Pages intacto:** `index.html`, `.nojekyll` y `docs/` sin cambios.
+- Los manuales no se pudieron descargar desde el entorno (proxy 403): quedan como ligas. Los libros de la clase no se suben (derechos de autor); se citan.
+- Tras el `git pull`, el contenedor web debe recrearse porque cambió la ruta de la configuración de nginx: `docker compose -f docker-compose.fedora.yml --profile thingspeak up -d`.
+- Verificado: `docker compose config` de los dos compose, semáforo 12/12, `bash -n` de los scripts, 0 ligas rotas en los .md.
+
 ## Pendiente del equipo
 - Responder el banco de preguntas (divisores, fórmulas, pines) para el firmware real.
 - FEDORA.md Paso 10 (quitar el simulador) y luego conectar el ESP32 real con `esp32/README.md`.
 - Activar GitHub Pages.
-- Wireframes y presentación (entregable de la actividad).
+- Wireframes y presentación (entregable de la actividad): la presentación va en `presentacion/`.
+- Archivos de la PCB en `hardware/pcb/`.
+- Nombres del equipo en el booklet.

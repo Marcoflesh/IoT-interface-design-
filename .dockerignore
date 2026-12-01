@@ -6,3 +6,7 @@ tests
 api
 node_modules
 .env
+booklet
+hardware
+presentacion
+guias

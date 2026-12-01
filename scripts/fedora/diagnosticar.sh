@@ -15,13 +15,13 @@ COMPOSE=(docker compose -f docker-compose.fedora.yml)
 echo "== 1. Docker"
 if ! command -v docker >/dev/null; then
   mal "Docker no está instalado."
-  info "Sigue FEDORA.md, Paso 1."
+  info "Sigue guias/FEDORA.md, Paso 1."
   exit 1
 fi
 VERSION=$(docker --version 2>&1)
 if [[ "$VERSION" == *podman* || "$VERSION" == *Podman* ]]; then
   mal "El comando 'docker' es Podman ($VERSION)."
-  info "Instala Docker Engine (FEDORA.md, Paso 1); con Podman la red 'host' y compose se comportan distinto."
+  info "Instala Docker Engine (guias/FEDORA.md, Paso 1); con Podman la red 'host' y compose se comportan distinto."
 fi
 if ! SALIDA=$(docker info 2>&1); then
   if [[ "$SALIDA" == *"permission denied"* ]]; then
@@ -122,7 +122,7 @@ CODIGO=$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 http://127.0.0.1:80
 case "$CODIGO" in
   200) ok "La página responde en http://localhost:8080" ;;
   403) mal "La página da 403: SELinux no deja a nginx leer la carpeta docs/."
-       info "sudo chcon -Rt container_file_t docs nginx.fedora.conf  y  ${COMPOSE[*]} restart web" ;;
+       info "sudo chcon -Rt container_file_t docs docker/nginx.fedora.conf  y  ${COMPOSE[*]} restart web" ;;
   000) mal "No hay respuesta en http://127.0.0.1:8080/." ;;
   *)   mal "La página respondió $CODIGO." ;;
 esac

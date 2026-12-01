@@ -7,7 +7,7 @@ $Base = "http://localhost:$Puerto"
 Write-Host '== 1. Docker'
 if (-not (Get-Command docker -ErrorAction SilentlyContinue)) {
   Write-Mal 'No encuentro el comando docker.'
-  Write-Info 'Instala Docker Desktop (WINDOWS.md, Paso 1) y ábrelo.'
+  Write-Info 'Instala Docker Desktop (guias/WINDOWS.md, Paso 1) y ábrelo.'
   exit 1
 }
 if (-not (Test-Docker)) {
@@ -63,7 +63,7 @@ $usuario = Get-EnvValor 'DB_USER' 'agua'; $clave = Get-EnvValor 'DB_PASSWORD'; $
 $ultima = Invoke-MariaDB "SELECT CONCAT(id, ' · ', fecha, ' UTC · ', IFNULL(conductividad, '-'), ' uS/cm · ', IFNULL(temperatura, '-'), ' C · ', origen) FROM lecturas ORDER BY fecha DESC, id DESC LIMIT 1;" $usuario $clave $base
 if ($LASTEXITCODE -eq 0 -and $ultima) { Write-Ok "Última lectura de esp32-1: $ultima" }
 elseif ($LASTEXITCODE -eq 0) { Write-Ok 'MariaDB responde; todavía no hay lecturas del ESP32.' }
-else { Write-Mal "No pude entrar a MariaDB como '$usuario'."; Write-Info 'Revisa DB_PASSWORD (si la cambiaste después del primer arranque, ver WINDOWS.md, Problemas).' }
+else { Write-Mal "No pude entrar a MariaDB como '$usuario'."; Write-Info 'Revisa DB_PASSWORD (si la cambiaste después del primer arranque, ver guias/WINDOWS.md, Problemas).' }
 $puerto = Get-EnvValor 'DB_PUERTO_LOCAL' '3306'
 Write-Info "DBeaver: localhost, puerto $puerto, base $base, usuario $usuario"
 

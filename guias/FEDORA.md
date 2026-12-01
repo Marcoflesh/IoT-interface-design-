@@ -235,7 +235,7 @@ Revisa también:
 - Si el simulador publicó en tu canal de ThingSpeak, esas lecturas siguen ahí y GitHub Pages las muestra como reales. Bórralas en ThingSpeak: **Channel Settings → Clear Channel** (borra todo el canal, no se puede deshacer).
 - Si en algún navegador marcaste "Usar esta simulación en toda la página", la página vuelve sola a ThingSpeak.
 
-Si después de esto la base queda vacía, es que el ESP32 real todavía no ha mandado nada: revisa [esp32/README.md](esp32/README.md) y corre `prueba_red.ino`.
+Si después de esto la base queda vacía, es que el ESP32 real todavía no ha mandado nada: revisa [esp32/README.md](../esp32/README.md) y corre `prueba_red.ino`.
 
 ## Paso 11 · Conectar ThingSpeak con MariaDB (puente)
 
@@ -451,11 +451,11 @@ Actualiza la contraseña de root en DBeaver y en `DB_ROOT_PASSWORD` del `.env`.
 | `permission denied ... docker.sock` | Tu usuario no está en el grupo docker | `sudo usermod -aG docker $USER` y cierra sesión |
 | Docker no arranca: `failed to find iptables` | Fedora usa nftables | `sudo alternatives --set iptables /usr/bin/iptables-nft && sudo systemctl restart docker` |
 | `docker compose: command not found` | Falta el plugin | `sudo dnf install docker-compose-plugin` |
-| La página da **403** o sale en blanco | SELinux bloquea la carpeta | El compose ya usa `:z`; si persiste: `sudo chcon -Rt container_file_t docs nginx.fedora.conf` |
+| La página da **403** o sale en blanco | SELinux bloquea la carpeta | El compose ya usa `:z`; si persiste: `sudo chcon -Rt container_file_t docs docker/nginx.fedora.conf` |
 | Logs de la API: `La migración … necesita permisos de administrador` | Hay una migración nueva en `api/migraciones` | `bash scripts/fedora/preparar-mariadb.sh` (la aplica como root) y `docker compose -f docker-compose.fedora.yml restart api` |
 | `/api/salud` dice `ok:false` / logs: `Access denied for user 'agua'` | Contraseña distinta entre `.env` y MariaDB | Corre otra vez `bash scripts/fedora/preparar-mariadb.sh` y `docker compose -f docker-compose.fedora.yml up -d --force-recreate api` |
 | Logs: `ECONNREFUSED 127.0.0.1:3306` | MariaDB apagado o sin TCP | `sudo systemctl start mariadb`; revisa que no haya `skip-networking` en `/etc/my.cnf.d/` |
-| `address already in use` en 8080 | Otro programa usa el puerto | `sudo ss -tlnp \| grep 8080` y ciérralo, o cambia `listen 8080` en `nginx.fedora.conf` (y en el ESP32) |
+| `address already in use` en 8080 | Otro programa usa el puerto | `sudo ss -tlnp \| grep 8080` y ciérralo, o cambia `listen 8080` en `docker/nginx.fedora.conf` (y en el ESP32) |
 | Celular/ESP32 no llegan a `http://IP:8080` | Firewall o red | `sudo firewall-cmd --list-ports` debe incluir `8080/tcp`. Las redes del Tec suelen aislar dispositivos: usen el **hotspot de un celular** para laptop y ESP32 |
 | ESP32: `API HTTP: 401` | Llaves distintas | `API_KEY` en `secretos.h` = `ESP32_API_KEY` en `.env` (y recrear la API si cambiaste el `.env`) |
 | ESP32: `API HTTP: 400` | Dato inválido | Lee el mensaje en el monitor serie; usen `NAN` para sensores caídos, nunca texto |
