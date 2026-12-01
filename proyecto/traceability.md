@@ -75,3 +75,4 @@
 | R60 | Usuario | pH y turbidez ya conectados: proyecto completo | Firmware v1.3.0 (GPIO 34 y 39, calibración, field1/field2, API), esp32/README, hardware/README, booklet | ✅ Hecho (sintaxis revisada). Falta confirmar pines y calibrar |
 | R61 | Usuario | Portada sin "Proyecto IoT", sin subtítulo ni texto inferior; página 4 sin la nota de librerías | `booklet/fuente/booklet.html` → PDF | ✅ Hecho |
 | R62 | Usuario | Integrantes del equipo en el README | README (Equipo) y booklet página 2 | ✅ Hecho |
+| R63 | Usuario | Quitar los emojis del README | README (enlaces, estructura, semáforo, aviso de llaves) | ✅ Hecho |

@@ -217,6 +217,9 @@ Ninguna se manda por chat ni se sube a GitHub (`.env` y `secretos.h` están en `
 ## Equipo (2026-11-30)
 - Daniel Cortizo Merelles (A01715091), Isauro Alejandro Garza Elizondo (A01715088), Marco Antonio Hernández Roque (A01709802), Gerardo Silva Esqueda (A01714794). En el README (sección Equipo) y en la página 2 del booklet.
 
+## README sin emojis (2026-11-30)
+- Se quitaron todos los emojis del README; el árbol de carpetas se realineó y la tabla del semáforo quedó con los nombres de color en texto.
+
 ## Pendiente del equipo
 - Responder el banco de preguntas (divisores, fórmulas, pines) para el firmware real.
 - FEDORA.md Paso 10 (quitar el simulador) y luego conectar el ESP32 real con `esp32/README.md`.
