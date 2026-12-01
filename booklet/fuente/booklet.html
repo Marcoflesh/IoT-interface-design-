@@ -58,7 +58,7 @@
   .portada::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(255,255,255,.035) 0 3pt, transparent 3pt 9pt); }
   .portada .marco { position: absolute; top: 18pt; left: 18pt; right: 18pt; bottom: 70pt; background: #fff; }
   .portada .logo-grande { position: absolute; top: 26pt; left: 50%; transform: translateX(-50%); width: 70pt; height: 70pt; }
-  .portada .titulo { position: absolute; top: 108pt; left: 0; right: 0; text-align: center; font-weight: 700; font-size: 15pt; color: var(--tinta); line-height: 1.25; border-top: 1.2pt solid #16191e; border-bottom: 1.2pt solid #16191e; padding: 7pt 0; }
+  .portada .titulo { position: absolute; top: 108pt; left: 0; right: 0; text-align: center; font-weight: 700; font-size: 15pt; color: var(--tinta); line-height: 1.25; border-top: 1.2pt solid #16191e; border-bottom: 1.2pt solid #16191e; padding: 7pt 0; height: 58pt; display: flex; flex-direction: column; justify-content: center; }
   .portada .titulo span { display: block; font-size: 8.6pt; font-weight: 500; color: var(--gris); margin-top: 3pt; }
   .portada .ilustracion { position: absolute; top: 178pt; left: 0; right: 0; bottom: 0; background: #16191e; }
   .portada .ilustracion svg { width: 100%; height: 100%; }
@@ -118,7 +118,7 @@
 <section class="hoja portada">
   <div class="marco">
     <img class="logo-grande" src="../../docs/assets/favicon.svg" alt="">
-    <div class="titulo">Monitoreo de calidad del agua<br>con ESP32 · Proyecto IoT<span>ThingSpeak · MariaDB · página web con semáforo</span></div>
+    <div class="titulo">Monitoreo de calidad del agua<br>con ESP32</div>
     <div class="ilustracion">
       <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
         <defs>
@@ -161,7 +161,6 @@
       </svg>
     </div>
   </div>
-  <div class="curso"><b>TC1004B · Implementación del Internet de las Cosas</b><br>Grupo 502 · Tecnológico de Monterrey · Noviembre 2026</div>
   <div class="sello"><img src="../../docs/assets/favicon.svg" alt="">Water Boys</div>
 </section>
 
@@ -204,7 +203,6 @@
     <div class="descarga der"><div><b>Soporte de ESP32 para Arduino</b><br>Instrucciones oficiales de Espressif (Gestor de tarjetas).<br><span class="url">docs.espressif.com/projects/arduino-esp32</span></div><img src="img/qr_esp32core.svg" alt=""></div>
     <div class="descarga"><img src="img/qr_thingspeak.svg" alt=""><div><b>ThingSpeak</b><br>Cuenta gratuita y canal privado para las lecturas.<br><span class="url">thingspeak.mathworks.com</span></div></div>
     <div class="descarga der"><div><b>Docker</b><br>Levanta la API, la página y el puente en la laptop.<br><span class="url">docs.docker.com/engine/install</span></div><img src="img/qr_docker.svg" alt=""></div>
-    <p style="font-size:7.2pt;color:var(--gris)">Librerías de Arduino (desde el Gestor de librerías): <b>OneWire</b> y <b>DallasTemperature</b>. Las librerías WiFi, HTTPClient y WiFiClientSecure ya vienen con el soporte de ESP32.</p>
   </div>
   <div class="num">4</div>
 </section>
