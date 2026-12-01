@@ -73,3 +73,4 @@
 | R58 | Usuario | Organizar el repo sin romper GitHub Pages | `guias/`, `docker/`, `hardware/`, `presentacion/`, README nuevo; `index.html`, `.nojekyll`, `docs/` intactos | ✅ Hecho (compose config, pruebas, ligas) |
 | R59 | Usuario | Archivos de la PCB y presentación | `hardware/pcb/`, `presentacion/` | ⏳ El usuario los manda después |
 | R60 | Usuario | pH y turbidez ya conectados: proyecto completo | Firmware v1.3.0 (GPIO 34 y 39, calibración, field1/field2, API), esp32/README, hardware/README, booklet | ✅ Hecho (sintaxis revisada). Falta confirmar pines y calibrar |
+| R61 | Usuario | Portada sin "Proyecto IoT", sin subtítulo ni texto inferior; página 4 sin la nota de librerías | `booklet/fuente/booklet.html` → PDF | ✅ Hecho |

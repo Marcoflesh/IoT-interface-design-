@@ -210,6 +210,10 @@ Ninguna se manda por chat ni se sube a GitHub (`.env` y `secretos.h` están en `
 - Docs: `esp32/README.md` (pines, JSON, sección "Calibrar pH y turbidez"), `hardware/README.md` (todo en uso), README, booklet (tarjetas "En uso", tabla de pines y diagrama sin "propuesta", código y monitor serie nuevos, página nueva de calibración; 24 hojas).
 - Sin cambios en API, base, puente ni página: ya aceptaban pH y turbidez en %.
 
+## Ajustes del booklet (2026-11-30)
+- Portada: título solo "Monitoreo de calidad del agua con ESP32" (sin "Proyecto IoT" ni subtítulo), centrado en su recuadro; se quitó el texto del curso abajo a la izquierda.
+- Página 4 (Descargas): se quitó la nota de librerías OneWire y DallasTemperature (siguen en la sección 03).
+
 ## Pendiente del equipo
 - Responder el banco de preguntas (divisores, fórmulas, pines) para el firmware real.
 - FEDORA.md Paso 10 (quitar el simulador) y luego conectar el ESP32 real con `esp32/README.md`.
