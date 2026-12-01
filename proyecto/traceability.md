@@ -1,6 +1,6 @@
 # Traceability · Web IoT · Calidad del agua
 
-**Actualizado:** 2026-11-24 (ESP32 virtual retirado)
+**Actualizado:** 2026-11-30 (booklet, manuales y repo organizado)
 
 ## Pantallas
 | # | Pantalla | Propósito | Navegación |
