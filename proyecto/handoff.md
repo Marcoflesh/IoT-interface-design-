@@ -1,6 +1,6 @@
 # Handoff · Web IoT · Monitoreo de calidad del agua (TC1004B)
 
-**Fecha:** 2026-11-30 · **Último prompt:** booklet del proyecto (formato NodeMCU Booklet), manuales de sensores y repo organizado sin romper GitHub Pages
+**Fecha:** 2026-11-30 · **Último prompt:** ya están conectados el sensor de pH y el de turbidez: firmware y documentos completos
 
 ## Repositorio
 - https://github.com/Marcoflesh/IoT-interface-design- · rama `main`.
@@ -203,10 +203,18 @@ Ninguna se manda por chat ni se sube a GitHub (`.env` y `secretos.h` están en `
 - Tras el `git pull`, el contenedor web debe recrearse porque cambió la ruta de la configuración de nginx: `docker compose -f docker-compose.fedora.yml --profile thingspeak up -d`.
 - Verificado: `docker compose config` de los dos compose, semáforo 12/12, `bash -n` de los scripts, 0 ligas rotas en los .md.
 
+## pH y turbidez conectados · firmware v1.3.0 (2026-11-30)
+- Marco: el PH-4502C y el TSW-10 ya están. No dijo los pines: se usaron los propuestos, **pH en GPIO 34** y **TSW-10 en GPIO 39**, ambos con divisor 1 kΩ / 2 kΩ (`DIVISOR_PH`/`DIVISOR_TURB` = 1.5). Falta que confirme pines y divisor.
+- `calidad_agua.ino` v1.3.0: muestrea los tres analógicos cada 40 ms (mediana de 30), `leerPH()` = 7 + (PH_V7 − V)/PH_PENDIENTE (NAN si V < 0.05 o fuera de 0–14), `leerTurbidez()` = (V_LIMPIA − V)/(V_LIMPIA − V_OPACA) × 100 limitada a 0–100 (NAN si V < 0.02). Constantes de calibración al inicio (2.50 V, 0.18 V/pH, 4.10 V, 0.20 V: valores típicos, hay que medirlos). Manda field1 y field2 a ThingSpeak y `ph`/`turbidez` a la API. El monitor serie imprime el voltaje de cada sensor para calibrar.
+- Revisado con g++ y encabezados de Arduino simulados (sintaxis); no compilado con el core real del ESP32.
+- Docs: `esp32/README.md` (pines, JSON, sección "Calibrar pH y turbidez"), `hardware/README.md` (todo en uso), README, booklet (tarjetas "En uso", tabla de pines y diagrama sin "propuesta", código y monitor serie nuevos, página nueva de calibración; 24 hojas).
+- Sin cambios en API, base, puente ni página: ya aceptaban pH y turbidez en %.
+
 ## Pendiente del equipo
 - Responder el banco de preguntas (divisores, fórmulas, pines) para el firmware real.
 - FEDORA.md Paso 10 (quitar el simulador) y luego conectar el ESP32 real con `esp32/README.md`.
 - Activar GitHub Pages.
 - Wireframes y presentación (entregable de la actividad): la presentación va en `presentacion/`.
-- Archivos de la PCB en `hardware/pcb/`.
+- Archivos de la PCB en `hardware/pcb/` y confirmar pines (pH 34, turbidez 39) y divisores.
+- Calibrar pH (buffers 7 y 4) y turbidez (agua limpia y sensor tapado) y poner los valores en `calidad_agua.ino`.
 - Nombres del equipo en el booklet.

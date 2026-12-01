@@ -1,6 +1,6 @@
 # Traceability · Web IoT · Calidad del agua
 
-**Actualizado:** 2026-11-30 (booklet, manuales y repo organizado)
+**Actualizado:** 2026-11-30 (pH y turbidez conectados)
 
 ## Pantallas
 | # | Pantalla | Propósito | Navegación |
@@ -72,3 +72,4 @@
 | R57 | Usuario | Manuales de sensores y procesador en el repo | `hardware/manuales/README.md` (ligas oficiales), `hardware/README.md` (materiales y pines) | ✅ Hecho con ligas (descarga bloqueada en el entorno) |
 | R58 | Usuario | Organizar el repo sin romper GitHub Pages | `guias/`, `docker/`, `hardware/`, `presentacion/`, README nuevo; `index.html`, `.nojekyll`, `docs/` intactos | ✅ Hecho (compose config, pruebas, ligas) |
 | R59 | Usuario | Archivos de la PCB y presentación | `hardware/pcb/`, `presentacion/` | ⏳ El usuario los manda después |
+| R60 | Usuario | pH y turbidez ya conectados: proyecto completo | Firmware v1.3.0 (GPIO 34 y 39, calibración, field1/field2, API), esp32/README, hardware/README, booklet | ✅ Hecho (sintaxis revisada). Falta confirmar pines y calibrar |

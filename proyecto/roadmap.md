@@ -43,7 +43,7 @@
 - [ ] Decidir camino A (ESP32 → ThingSpeak + API) o B (ESP32 → ThingSpeak + puente).
 - [x] Elegir la red de la demo: Tec-IoT.
 - [ ] Compilar `esp32/prueba_red/prueba_red.ino` y correrlo en Tec-IoT.
-- [ ] Comprar e instalar el TSW-10; mientras tanto, decidir si el semáforo evalúa solo pH y conductividad.
+- [x] Comprar e instalar el TSW-10 y conectar el PH-4502C (firmware v1.3.0).
 - [x] Un solo dispositivo `esp32-1`; ThingSpeak y API sin duplicados (migración 006).
 - [x] Quitar la distancia de la base (el HC-SR04T solo se imprime en el monitor serie).
 - [x] Semáforo de 4 parámetros con temperatura; sin modo demo.
@@ -71,5 +71,6 @@
 - [x] Manuales y referencias de sensores (`hardware/manuales/`).
 - [x] Repo organizado: `guias/`, `docker/`, `hardware/`, `presentacion/`, README nuevo; GitHub Pages sin cambios.
 - [ ] Nombres del equipo en el booklet (`booklet/fuente/booklet.html` → `construir.py`).
-- [ ] Archivos de la PCB en `hardware/pcb/` y confirmar pines de pH y TSW-10.
+- [ ] Archivos de la PCB en `hardware/pcb/` y confirmar pines de pH (34) y TSW-10 (39).
+- [ ] Calibrar pH y turbidez y poner las constantes en `calidad_agua.ino`.
 - [ ] Presentación final en `presentacion/`.
