@@ -81,3 +81,4 @@
 | R66 | Usuario | Comandos de Docker para compose up | Respuesta en el chat | ✅ Hecho |
 | R67 | Usuario | Subir archivos de la PCB y la presentación final; qué falta para los 4 puntos | `hardware/pcb/` (KiCad + vista + mapa de conectores), `presentacion/` (pptx + pdf), booklet página de PCB, README | ✅ Hecho. ⚠️ PCB y firmware no coinciden en Trig/Echo y TSW-10 |
 | R68 | Usuario | El prototipo está en protoboard; pH calibrado (código pendiente); valores de R6–R8 desconocidos | `hardware/pcb/README.md`, `hardware/README.md`, booklet página de PCB: la PCB es el diseño siguiente, R6–R8 por definir | ✅ Hecho. ⏳ Firmware con pH |
+| R69 | Usuario | Dejar solo el firmware nuevo con pH y decir qué falta para los 4 puntos | `calidad_agua.ino` v1.8.1 (pH GPIO 35, ThingSpeak primero + `ts_entry_id`), esp32/README, hardware, PCB README, booklet (26 hojas) | ✅ Hecho. Falta: video |

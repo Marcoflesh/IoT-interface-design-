@@ -40,13 +40,13 @@ Los archivos `.kicad_prl` y `.lck` son locales de cada computadora y no se suben
 | R6 / R7 | por definir | Divisor de la salida del TSW-10 hacia GPIO 34 |
 | R8 | por definir | Limitador de la luz de fondo del LCD |
 
-## Diferencias con el prototipo en protoboard (firmware v1.7.1)
+## Diferencias con el prototipo en protoboard (firmware v1.8.1)
 
 | Señal | PCB | Firmware (`calidad_agua.ino`) |
 |---|---|---|
 | Trig del HC-SR04T | GPIO 4 | `TRIG_PIN 16` |
 | Echo del HC-SR04T | GPIO 16 (con divisor) | `ECHO_PIN 17` |
 | TSW-10 | Alimentado a 5 V, salida con divisor R6/R7 | Comentario: alimentado a 3.3 V, sin divisor |
-| pH | GPIO 35 con divisor 10 k / 15 k | No se lee (`"ph": null`) |
+| pH | GPIO 35 con divisor 10 k / 15 k (×0.6) | GPIO 35 con divisor 10 k / 20 k (`PH_FACTOR_DIVISOR 1.5`) |
 
-Mientras el prototipo siga en protoboard, el firmware y el booklet usan los pines de la protoboard. Si se pasa a esta placa, hay que cambiar en el firmware `TRIG_PIN` a 4 y `ECHO_PIN` a 16, y recalibrar `TURB_CLARA_MV` con el divisor puesto.
+Mientras el prototipo siga en protoboard, el firmware y el booklet usan los pines de la protoboard. Si se pasa a esta placa, hay que cambiar en el firmware `TRIG_PIN` a 4 y `ECHO_PIN` a 16, poner `PH_FACTOR_DIVISOR` en 1.667 (o cambiar R5 a 20 kΩ) y recalibrar `TURB_CLARA_MV` con el divisor puesto.

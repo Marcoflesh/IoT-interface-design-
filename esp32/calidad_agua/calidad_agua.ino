@@ -2,12 +2,12 @@
  * Calidad del agua · ESP32 (esp32-1)
  *
  * Firmware del equipo Water Boys:
- *   - TDS Keyestudio (GPIO 36) → conductividad en µS/cm con compensación por temperatura.
+ *   - PH-4502C (GPIO 35, divisor 10k/20k) → pH con calibración de dos puntos (buffers 6.86 y 4.01).
  *   - TSW-10 a 3.3 V (GPIO 34) → turbidez en % (0 = como el agua de referencia).
+ *   - TDS Keyestudio (GPIO 36) → conductividad en µS/cm con compensación por temperatura.
  *   - DS18B20 (GPIO 21) → temperatura en °C.
  *   - HC-SR04T (Trig 16, Echo 17) → detecta si hay agua (≤ 30 cm); sin agua no se envía nada.
- *   - LCD 16x2 en modo 4 bits → muestra las lecturas en tres pantallas.
- *   - pH: sin sensor en este firmware, se manda null.
+ *   - LCD 16x2 en modo 4 bits → muestra las lecturas en cuatro pantallas.
  *
  * Cada 20 s publica primero en ThingSpeak y luego manda la misma lectura a la API
  * con el número de entrada de ThingSpeak (ts_entry_id), para que MariaDB no la guarde dos veces.
@@ -25,11 +25,12 @@
 // ---------- CONFIGURACIÓN ----------
 
 const char* DISPOSITIVO = "esp32-1";   // así aparece en MariaDB
-const char* FIRMWARE    = "v1.7.1";    // súbanla cuando cambien el código
+const char* FIRMWARE    = "v1.8.1";    // súbanla cuando cambien el código
 
 // Pines
 #define TDS_PIN   36    // ADC1 (VP): sigue funcionando con el WiFi encendido
 #define TURB_PIN  34    // ADC1, solo entrada. TSW-10 alimentado a 3.3 V
+#define PH_PIN    35    // ADC1, solo entrada. Módulo 4502C (5 V) con divisor 10k/20k
 #define TEMP_PIN  21
 #define TRIG_PIN  16
 #define ECHO_PIN  17    // el echo del HC-SR04T sale a 5 V: bájenlo a 3.3 V en la PCB
@@ -42,14 +43,24 @@ const char* FIRMWARE    = "v1.7.1";    // súbanla cuando cambien el código
 #define LCD_D6  14
 #define LCD_D7  13
 
-#define SCOUNT 30       // muestras (TDS y turbidez) para la mediana
+#define SCOUNT 30       // muestras (TDS, turbidez y pH) para la mediana
 
 // Calibración de turbidez: voltaje (mV) del sensor en agua CLARA (garrafón).
 // REEMPLAZA con tu medición: es el Vclear de la fórmula.
-#define TURB_CLARA_MV 3000
+#define TURB_CLARA_MV 1770
+
+
+// Calibración de pH (dos puntos). Los voltajes son los del MÓDULO (ya sin el divisor).
+// REEMPLAZA PH_V_ALTO y PH_V_BAJO con lo que mediste en cada buffer.
+#define PH_BUFFER_ALTO   6.86    // pH del buffer 1
+#define PH_BUFFER_BAJO   4.01    // pH del buffer 2
+#define PH_V_ALTO        2.52    // voltaje (V) del módulo en el buffer de 6.86
+#define PH_V_BAJO        3.00    // voltaje (V) del módulo en el buffer de 4.01
+#define PH_FACTOR_DIVISOR 1.5    // (10k + 20k) / 20k. Si no usan divisor: 1.0
 
 // Campos de ThingSpeak
-#define TS_FIELD_TURBIDEZ      2     // cambien si su canal usa otro campo
+#define TS_FIELD_PH            1     // cambien si su canal usa otro campo
+#define TS_FIELD_TURBIDEZ      2
 #define TS_FIELD_CONDUCTIVIDAD 3
 #define TS_FIELD_TEMPERATURA   4
 
@@ -73,6 +84,7 @@ LiquidCrystal lcd(LCD_RS, LCD_E, LCD_D4, LCD_D5, LCD_D6, LCD_D7);
 
 int tdsBuffer[SCOUNT];        // milivolts
 int turbBuffer[SCOUNT];       // milivolts
+int phBuffer[SCOUNT];         // milivolts (en el pin, después del divisor)
 int bufferIndex = 0;
 
 float temperatura   = NAN;    // °C
@@ -80,6 +92,8 @@ float conductividad = NAN;    // µS/cm
 float tds           = NAN;    // ppm (conductividad x 0.5)
 float turbidezMV    = NAN;    // mV de la salida del TSW-10 (Vout)
 float turbidez      = NAN;    // % de turbidez (0 = clara, 100 = opaca)
+float phVoltaje     = NAN;    // V en la salida del módulo de pH
+float ph            = NAN;    // pH (0 a 14)
 float distancia     = NAN;    // cm del sensor a la superficie
 
 unsigned long lastSample = 0;
@@ -112,10 +126,10 @@ void iniciarLCD() {
   lcdLinea(1, FIRMWARE);
 }
 
-// Alterna entre tres pantallas cada LCD_PAGE_INTERVAL ms.
+// Alterna entre cuatro pantallas cada LCD_PAGE_INTERVAL ms.
 void actualizarLCD() {
   char l1[17], l2[17];
-  int pagina = (millis() / LCD_PAGE_INTERVAL) % 3;
+  int pagina = (millis() / LCD_PAGE_INTERVAL) % 4;
 
   if (pagina == 0) {
     if (isnan(temperatura)) snprintf(l1, sizeof(l1), "Temp: --");
@@ -131,10 +145,18 @@ void actualizarLCD() {
       snprintf(l1, sizeof(l1), "Cond: %.0f uS/cm", conductividad);
       snprintf(l2, sizeof(l2), "TDS: %.0f ppm", tds);
     }
-  } else {
+  } else if (pagina == 2) {
     if (isnan(turbidez)) snprintf(l1, sizeof(l1), "Turb: --");
     else                 snprintf(l1, sizeof(l1), "Turb: %.1f %%", turbidez);
     snprintf(l2, sizeof(l2), "WiFi: %s", WiFi.status() == WL_CONNECTED ? "OK" : "sin red");
+  } else {
+    if (isnan(ph)) {
+      snprintf(l1, sizeof(l1), "pH: --");
+      snprintf(l2, sizeof(l2), "sin sensor");
+    } else {
+      snprintf(l1, sizeof(l1), "pH: %.2f", ph);
+      snprintf(l2, sizeof(l2), "V pH: %.3f V", phVoltaje);
+    }
   }
 
   lcdLinea(0, l1);
@@ -184,7 +206,7 @@ String numeroJSON(float v, int decimales) {
 // API de la laptop → MariaDB. Regresa el código HTTP (201 = guardado).
 int enviarAPI(long entradaTS) {
   String json = "{\"dispositivo\":\"" + String(DISPOSITIVO) + "\"";
-  json += ",\"ph\":null";
+  json += ",\"ph\":" + numeroJSON(ph, 2);
   json += ",\"turbidez\":" + numeroJSON(turbidez, 1);   // porcentaje
   json += ",\"conductividad\":" + numeroJSON(conductividad, 1);
   json += ",\"temperatura\":" + numeroJSON(temperatura, 2);
@@ -220,6 +242,7 @@ long enviarThingSpeak() {
 
   String url = "https://api.thingspeak.com/update?api_key=";
   url += TS_WRITE_KEY;
+  if (!isnan(ph))            url += "&field" + String(TS_FIELD_PH) + "=" + String(ph, 2);
   if (!isnan(turbidez))      url += "&field" + String(TS_FIELD_TURBIDEZ) + "=" + String(turbidez, 1);
   if (!isnan(conductividad)) url += "&field" + String(TS_FIELD_CONDUCTIVIDAD) + "=" + String(conductividad, 0);
   if (!isnan(temperatura))   url += "&field" + String(TS_FIELD_TEMPERATURA) + "=" + String(temperatura, 1);
@@ -273,11 +296,12 @@ float leerTemperatura() {
   return t;
 }
 
-// ---------- MUESTREO ANALÓGICO (TDS y TURBIDEZ) ----------
+// ---------- MUESTREO ANALÓGICO (TDS, TURBIDEZ y pH) ----------
 
 void iniciarAnalogicos() {
   pinMode(TDS_PIN, INPUT);
   pinMode(TURB_PIN, INPUT);
+  pinMode(PH_PIN, INPUT);
 }
 
 // Llamar seguido desde loop(); toma una muestra de cada sensor cada 40 ms.
@@ -287,6 +311,7 @@ void muestrearAnalogicos() {
     lastSample = millis();
     tdsBuffer[bufferIndex]  = analogReadMilliVolts(TDS_PIN);
     turbBuffer[bufferIndex] = analogReadMilliVolts(TURB_PIN);
+    phBuffer[bufferIndex]   = analogReadMilliVolts(PH_PIN);
     bufferIndex = (bufferIndex + 1) % SCOUNT;
   }
 }
@@ -338,6 +363,24 @@ float turbidezPorcentaje(float mv) {
   return p;
 }
 
+// ---------- SENSOR DE pH (módulo 4502C) ----------
+
+// Voltaje en la salida del módulo (mediana, compensando el divisor).
+float leerPHVoltaje() {
+  return getMedianNum(phBuffer, SCOUNT) / 1000.0 * PH_FACTOR_DIVISOR;
+}
+
+// Calibración de dos puntos (recta entre los dos buffers).
+// Con el sensor desconectado el voltaje cae casi a 0: se reporta NAN.
+float phDesdeVoltaje(float v) {
+  if (v < 0.3) return NAN;
+  float pendiente = (PH_BUFFER_BAJO - PH_BUFFER_ALTO) / (PH_V_BAJO - PH_V_ALTO);
+  float p = PH_BUFFER_ALTO + pendiente * (v - PH_V_ALTO);
+  if (p < 0.0)  p = 0.0;
+  if (p > 14.0) p = 14.0;
+  return p;
+}
+
 // ---------- SENSOR ULTRASÓNICO (HC-SR04T) ----------
 
 void iniciarUltrasonico() {
@@ -382,10 +425,12 @@ void loop() {
     tds           = conductividad * 0.5;
     turbidezMV    = leerTurbidezMV();
     turbidez      = turbidezPorcentaje(turbidezMV);
+    phVoltaje     = leerPHVoltaje();
+    ph            = phDesdeVoltaje(phVoltaje);
     distancia     = leerDistancia();
 
-    Serial.printf("Temp: %.2f C | Cond: %.0f uS/cm (TDS %.0f ppm) | Turb: %.1f %% (%.0f mV) | Distancia: %.1f cm | Agua: %s\n",
-                  temperatura, conductividad, tds, turbidez, turbidezMV, distancia, hayAgua() ? "si" : "no");
+    Serial.printf("Temp: %.2f C | Cond: %.0f uS/cm (TDS %.0f ppm) | Turb: %.1f %% (%.0f mV) | pH: %.2f (%.3f V) | Distancia: %.1f cm | Agua: %s\n",
+                  temperatura, conductividad, tds, turbidez, turbidezMV, ph, phVoltaje, distancia, hayAgua() ? "si" : "no");
 
     actualizarLCD();
   }

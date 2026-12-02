@@ -75,7 +75,8 @@
 - [x] Archivos de la PCB en `hardware/pcb/` (KiCad, vista y mapa de conectores; página en el booklet).
 - [x] Definir el montaje real: protoboard (la PCB queda como siguiente versión).
 - [ ] Valores de R6, R7, R8 de la PCB (por definir).
-- [ ] Medir `TURB_CLARA_MV` y ajustar `DISTANCIA_MAX_AGUA_CM`.
-- [ ] Integrar el firmware con pH calibrado (Marco lo manda) para que el semáforo deje de estar gris.
+- [x] Medir `TURB_CLARA_MV` (1770 mV).
+- [x] Firmware con pH calibrado v1.8.1 (semáforo con los 4 parámetros).
+- [ ] Subir el v1.8.1 al ESP32.
 - [x] Presentación final en `presentacion/` (pptx y pdf).
 - [ ] Video (lo hace el equipo).

@@ -233,12 +233,19 @@ Ninguna se manda por chat ni se sube a GitHub (`.env` y `secretos.h` están en `
 - Presentación final (12 diapositivas, teal) en `presentacion/` como .pptx y .pdf (convertido con LibreOffice).
 - README: ligas a PCB y presentación.
 
+## Firmware con pH · v1.8.1 (2026-12-02)
+- Marco mandó `Calidad_Agua.ino` v1.8.0 con el pH: PH-4502C en **GPIO 35**, divisor **10 k / 20 k** (`PH_FACTOR_DIVISOR 1.5`), calibración de dos puntos (buffers 6.86 → 2.52 V y 4.01 → 3.00 V), NAN si V < 0.3, limitado 0–14; `TURB_CLARA_MV 1770`; LCD con 4 pantallas (la 4ª pH y voltaje); ThingSpeak field1 pH.
+- Se subió tal cual con el mismo único cambio que en v1.7.1 (v1.8.1): ThingSpeak primero y `ts_entry_id` a la API (v1.8.0 volvía a mandar a la API primero sin entrada → duplicados con el puente). Sintaxis revisada con g++ y encabezados simulados.
+- Con pH ya hay 4 parámetros: el semáforo deja de estar en gris.
+- Docs: `esp32/README.md` (pines, JSON, calibración de turbidez y pH), `hardware/README.md`, `hardware/pcb/README.md` (pH: PCB 10 k/15 k vs protoboard 10 k/20 k), README, booklet (tarjeta pH "En uso", tabla, diagrama con pH, código, monitor serie, página nueva "Calibrar el pH" + detección de agua + LCD; 26 hojas).
+
 ## Pendiente del equipo
 - Responder el banco de preguntas (divisores, fórmulas, pines) para el firmware real.
 - FEDORA.md Paso 10 (quitar el simulador) y luego conectar el ESP32 real con `esp32/README.md`.
 - Activar GitHub Pages.
 - Wireframes y presentación (entregable de la actividad): la presentación va en `presentacion/`.
-- Mandar el firmware con la lectura de pH (ya calibrado) para integrarlo y quitar el semáforo gris.
+- Subir al ESP32 el `calidad_agua.ino` v1.8.1 del repo (no el v1.8.0) para que MariaDB no duplique lecturas.
+- Video del proyecto (y su liga en el README).
 - Valores de R6, R7 y R8 de la PCB (por definir).
 - (Opcional) Exportar desde KiCad el esquemático en PDF y los Gerbers a `hardware/pcb/`.
-- Medir `TURB_CLARA_MV` con agua de garrafón y ajustar `DISTANCIA_MAX_AGUA_CM` al recipiente.
+- Ajustar `DISTANCIA_MAX_AGUA_CM` al recipiente si hace falta.

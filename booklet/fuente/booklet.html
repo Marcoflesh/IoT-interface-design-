@@ -239,7 +239,7 @@
     </div>
     <div class="kit">
       <svg viewBox="0 0 160 100"><rect x="20" y="10" width="14" height="66" rx="6" fill="#e9edf2" stroke="#9aa6b5"/><circle cx="27" cy="80" r="8" fill="#dfe7ee" stroke="#9aa6b5"/><path d="M27 10 C 27 -2, 60 0, 70 26" fill="none" stroke="#333a44" stroke-width="3"/><rect x="66" y="26" width="20" height="12" rx="2" fill="#c7ccd3"/><rect x="86" y="22" width="60" height="52" rx="3" fill="#1f5fbf"/><circle cx="105" cy="45" r="7" fill="#2b6fd6" stroke="#f2f2f2"/><rect x="122" y="32" width="10" height="10" fill="#1d3f87" stroke="#e4e4e4"/><g fill="#d9b44a"><circle cx="138" cy="56" r="1.8"/><circle cx="138" cy="62" r="1.8"/><circle cx="138" cy="68" r="1.8"/></g></svg>
-      <div><b>Sensor de pH PH-4502C <span class="etiqueta pend">Sin leer aún</span></b><p>Electrodo de vidrio con conector BNC y una placa que amplifica su señal. Entrega un voltaje que cambia con el pH; se calibra con el potenciómetro usando soluciones buffer de pH 4, 7 y 10.</p><p class="ficha">Placa a 5 V · el firmware actual todavía no lo lee (manda pH como null).</p></div>
+      <div><b>Sensor de pH PH-4502C <span class="etiqueta">En uso</span></b><p>Electrodo de vidrio con conector BNC y una placa que amplifica su señal. Entrega un voltaje que cambia con el pH; lo calibramos con dos soluciones buffer (pH 6.86 y 4.01).</p><p class="ficha">Placa a 5 V · salida Po a GPIO 35 con divisor 10 kΩ / 20 kΩ.</p></div>
     </div>
   </div>
   <div class="num">6</div>
@@ -257,8 +257,8 @@
       <div><b>HC-SR04T / JSN-SR04T (ultrasónico) <span class="etiqueta">En uso</span></b><p>Versión a prueba de agua del sensor ultrasónico. Mide la distancia hasta la superficie del agua con un pulso de sonido. Si está a 30 cm o menos hay agua y se envían los datos; si no, el ESP32 no manda nada.</p><p class="ficha">5 V · Trig GPIO 16 · Echo GPIO 17 (el eco sale a 5 V: divisor a 3.3 V).</p></div>
     </div>
     <div class="kit">
-      <svg viewBox="0 0 160 100"><rect x="10" y="18" width="140" height="64" rx="3" fill="#1d6b3a"/><rect x="20" y="30" width="120" height="40" rx="2" fill="#1e3a8a" stroke="#0f1f4d"/><text x="80" y="47" text-anchor="middle" font-size="9" font-family="DejaVu Sans Mono" fill="#dbe7ff">Calidad del</text><text x="80" y="61" text-anchor="middle" font-size="9" font-family="DejaVu Sans Mono" fill="#dbe7ff">agua v1.7.1</text><g fill="#d9b44a"><circle cx="20" cy="24" r="1.6"/><circle cx="26" cy="24" r="1.6"/><circle cx="32" cy="24" r="1.6"/><circle cx="38" cy="24" r="1.6"/><circle cx="44" cy="24" r="1.6"/><circle cx="50" cy="24" r="1.6"/><circle cx="56" cy="24" r="1.6"/><circle cx="62" cy="24" r="1.6"/><circle cx="68" cy="24" r="1.6"/><circle cx="74" cy="24" r="1.6"/><circle cx="80" cy="24" r="1.6"/><circle cx="86" cy="24" r="1.6"/><circle cx="92" cy="24" r="1.6"/><circle cx="98" cy="24" r="1.6"/><circle cx="104" cy="24" r="1.6"/><circle cx="110" cy="24" r="1.6"/></g></svg>
-      <div><b>Pantalla LCD 16x2 <span class="etiqueta">En uso</span></b><p>Muestra las lecturas sin abrir la página: cada 3 s cambia entre temperatura y si hay agua, conductividad y TDS, y turbidez con el estado del WiFi.</p><p class="ficha">Modo 4 bits · RS 32 · E 33 · D4 26 · D5 27 · D6 14 · D7 13 · librería LiquidCrystal.</p></div>
+      <svg viewBox="0 0 160 100"><rect x="10" y="18" width="140" height="64" rx="3" fill="#1d6b3a"/><rect x="20" y="30" width="120" height="40" rx="2" fill="#1e3a8a" stroke="#0f1f4d"/><text x="80" y="47" text-anchor="middle" font-size="9" font-family="DejaVu Sans Mono" fill="#dbe7ff">Calidad del</text><text x="80" y="61" text-anchor="middle" font-size="9" font-family="DejaVu Sans Mono" fill="#dbe7ff">agua v1.8.1</text><g fill="#d9b44a"><circle cx="20" cy="24" r="1.6"/><circle cx="26" cy="24" r="1.6"/><circle cx="32" cy="24" r="1.6"/><circle cx="38" cy="24" r="1.6"/><circle cx="44" cy="24" r="1.6"/><circle cx="50" cy="24" r="1.6"/><circle cx="56" cy="24" r="1.6"/><circle cx="62" cy="24" r="1.6"/><circle cx="68" cy="24" r="1.6"/><circle cx="74" cy="24" r="1.6"/><circle cx="80" cy="24" r="1.6"/><circle cx="86" cy="24" r="1.6"/><circle cx="92" cy="24" r="1.6"/><circle cx="98" cy="24" r="1.6"/><circle cx="104" cy="24" r="1.6"/><circle cx="110" cy="24" r="1.6"/></g></svg>
+      <div><b>Pantalla LCD 16x2 <span class="etiqueta">En uso</span></b><p>Muestra las lecturas sin abrir la página: cada 3 s cambia entre temperatura y si hay agua, conductividad y TDS, turbidez con el estado del WiFi, y pH.</p><p class="ficha">Modo 4 bits · RS 32 · E 33 · D4 26 · D5 27 · D6 14 · D7 13 · librería LiquidCrystal.</p></div>
     </div>
     <h3>Componentes de apoyo</h3>
     <table>
@@ -292,13 +292,14 @@
   <div class="barra">Conexiones</div>
   <div class="cuerpo">
     <div class="materiales"><b>Materiales necesarios:</b>
-      <ul><li>ESP32-WROOM-32 DevKit · protoboard · cables Dupont</li><li>Sensor TDS Keyestudio · TSW-10 · DS18B20 · HC-SR04T · LCD 16x2</li><li>Resistencias de 4.7 kΩ, 1 kΩ y 2 kΩ</li></ul>
+      <ul><li>ESP32-WROOM-32 DevKit · protoboard · cables Dupont</li><li>Sensor TDS Keyestudio · TSW-10 · PH-4502C · DS18B20 · HC-SR04T · LCD 16x2</li><li>Resistencias de 4.7 kΩ, 1 kΩ, 2 kΩ, 10 kΩ y 20 kΩ</li></ul>
     </div>
     <h3>Tabla de pines</h3>
     <table>
       <tr><th>Sensor</th><th>Pin del sensor</th><th>ESP32</th><th>Alimentación</th></tr>
       <tr><td>TDS Keyestudio</td><td>A (señal)</td><td><b>GPIO 36</b> (VP, ADC1)</td><td>3V3 y GND</td></tr>
       <tr><td>TSW-10</td><td>Salida</td><td><b>GPIO 34</b> (ADC1), directo</td><td><b>3V3</b> y GND</td></tr>
+      <tr><td>PH-4502C</td><td>Po</td><td><b>GPIO 35</b> con divisor 10 k / 20 k</td><td>5V y GND</td></tr>
       <tr><td>DS18B20</td><td>DQ (amarillo)</td><td><b>GPIO 21</b> + 4.7 kΩ a 3V3</td><td>3V3 (rojo) y GND (negro)</td></tr>
       <tr><td>HC-SR04T</td><td>Trig</td><td><b>GPIO 16</b></td><td rowspan="2">5V (VIN) y GND</td></tr>
       <tr><td></td><td>Echo</td><td><b>GPIO 17</b> con divisor 1 k / 2 k</td></tr>
@@ -307,11 +308,11 @@
     </table>
     <h3>Tres reglas para no fallar</h3>
     <ol>
-      <li><b>Solo ADC1 con WiFi.</b> El ESP32 apaga el ADC2 (GPIO 0, 2, 4, 12–15, 25–27) mientras usa WiFi. Por eso el TDS y la turbidez van en GPIO 36 y 34; los pines de ADC2 se usan solo como digitales (LCD).</li>
-      <li><b>Nada de 5 V en un pin.</b> El ESP32 trabaja a 3.3 V. El Echo del ultrasónico sale a 5 V: pasa por un divisor (1 kΩ arriba, 2 kΩ abajo) que lo deja en unos 3.3 V. El TSW-10 se alimenta a 3.3 V para que su salida no pase de ahí.</li>
+      <li><b>Solo ADC1 con WiFi.</b> El ESP32 apaga el ADC2 (GPIO 0, 2, 4, 12–15, 25–27) mientras usa WiFi. Por eso el TDS, la turbidez y el pH van en GPIO 36, 34 y 35; los pines de ADC2 se usan solo como digitales (LCD).</li>
+      <li><b>Nada de 5 V en un pin.</b> El ESP32 trabaja a 3.3 V. El Echo del ultrasónico sale a 5 V: pasa por un divisor (1 kΩ arriba, 2 kΩ abajo) que lo deja en unos 3.3 V; la salida del pH, por uno de 10 kΩ / 20 kΩ. El TSW-10 se alimenta a 3.3 V para que su salida no pase de ahí.</li>
       <li><b>Tierra común.</b> Todos los GND (ESP32 y sensores) van juntos; sin eso las lecturas analógicas brincan.</li>
     </ol>
-    <div class="nota">El sensor de pH (PH-4502C) todavía no está en el firmware: la página recibe el pH como <code>null</code>. Cuando lo lean, su salida debe ir a un pin de GPIO 32 a 39 con divisor a 3.3 V.</div>
+    <div class="nota">El firmware multiplica el voltaje del pH por 1.5 (<code>PH_FACTOR_DIVISOR</code>) para recuperar el voltaje real del módulo antes de convertirlo a pH.</div>
   </div>
   <div class="num">9</div>
 </section>
@@ -343,7 +344,7 @@
       <tr><td>J5</td><td>HC-SR04T</td><td>Trig 4 · Echo 16</td><td>5 V, divisor 1 k / 2 k</td></tr>
       <tr><td>J8</td><td>LCD 16x2</td><td>32 · 33 · 26 · 27 · 14 · 13</td><td>Luz de fondo con R8</td></tr>
     </table>
-    <div class="nota alerta">En la placa el ultrasónico va en Trig 4 / Echo 16 y el TSW-10 se alimenta a 5 V con divisor; en la protoboard (y en el firmware v1.7.1) son Trig 16 / Echo 17 y el TSW-10 a 3.3 V. Al pasar el ESP32 a la PCB hay que cambiar <code>TRIG_PIN</code> y <code>ECHO_PIN</code> y volver a calibrar la turbidez. Los archivos están en <code>hardware/pcb/</code>.</div>
+    <div class="nota alerta">En la placa el ultrasónico va en Trig 4 / Echo 16 y el TSW-10 se alimenta a 5 V con divisor; en la protoboard (y en el firmware v1.8.1) son Trig 16 / Echo 17 y el TSW-10 a 3.3 V; el divisor del pH es 10 k / 15 k en la placa y 10 k / 20 k en la protoboard. Al pasar el ESP32 a la PCB hay que cambiar <code>TRIG_PIN</code> y <code>ECHO_PIN</code> y volver a calibrar la turbidez. Los archivos están en <code>hardware/pcb/</code>.</div>
   </div>
   <div class="num">11</div>
 </section>
@@ -395,15 +396,16 @@
     <p>El programa completo está en <code>esp32/calidad_agua/calidad_agua.ino</code>. Estas son sus partes principales. Primero, los pines y los tiempos:</p>
 <pre><span class="k">#define</span> TDS_PIN   36    <span class="c">// ADC1 (VP): funciona con WiFi encendido</span>
 <span class="k">#define</span> TURB_PIN  34    <span class="c">// ADC1. TSW-10 alimentado a 3.3 V</span>
+<span class="k">#define</span> PH_PIN    35    <span class="c">// ADC1. PH-4502C con divisor 10k/20k</span>
 <span class="k">#define</span> TEMP_PIN  21    <span class="c">// DS18B20 (1-Wire)</span>
 <span class="k">#define</span> TRIG_PIN  16
 <span class="k">#define</span> ECHO_PIN  17    <span class="c">// bajar a 3.3 V con divisor</span>
 <span class="c">// LCD 16x2: RS 32, E 33, D4 26, D5 27, D6 14, D7 13</span>
 
-<span class="k">#define</span> TURB_CLARA_MV 3000          <span class="c">// mV en agua clara</span>
+<span class="k">#define</span> TURB_CLARA_MV 1770          <span class="c">// mV en agua clara</span>
 <span class="k">#define</span> SEND_INTERVAL 20000         <span class="c">// envía cada 20 s</span>
 <span class="k">#define</span> DISTANCIA_MAX_AGUA_CM 30.0  <span class="c">// hay agua si ≤ 30 cm</span></pre>
-    <p>El <code>loop()</code> nunca se detiene: toma una muestra de TDS y turbidez cada 40 ms, lee todos los sensores y actualiza el LCD cada segundo, y envía cada 20 s. El DS18B20 se pide sin esperar (<i>no bloqueante</i>), así su conversión de hasta 750 ms no congela el resto.</p>
+    <p>El <code>loop()</code> nunca se detiene: toma una muestra de TDS, turbidez y pH cada 40 ms, lee todos los sensores y actualiza el LCD cada segundo, y envía cada 20 s. El DS18B20 se pide sin esperar (<i>no bloqueante</i>), así su conversión de hasta 750 ms no congela el resto.</p>
 <pre><span class="k">void</span> loop() {
   muestrearAnalogicos();
   <span class="k">if</span> (millis() - lastRead &gt;= READ_INTERVAL) {
@@ -412,6 +414,8 @@
     conductividad = leerConductividad(temperatura);
     turbidezMV    = leerTurbidezMV();
     turbidez      = turbidezPorcentaje(turbidezMV);
+    phVoltaje     = leerPHVoltaje();
+    ph            = phDesdeVoltaje(phVoltaje);
     distancia     = leerDistancia();
     actualizarLCD();
   }
@@ -432,9 +436,9 @@
 <section class="hoja">
   <div class="barra">Programa del ESP32</div>
   <div class="cuerpo">
-    <p>Antes de enviar, el programa revisa que haya agua (distancia de 30 cm o menos); si no, no manda nada. Después hace dos cosas. Primero publica en ThingSpeak (campo 2 turbidez, 3 conductividad, 4 temperatura) y guarda el número de entrada que le regresa. Luego manda la misma lectura a la API de la laptop en JSON, con la llave en el encabezado <code>X-API-Key</code> y ese número de entrada, para que la base de datos no la guarde dos veces.</p>
+    <p>Antes de enviar, el programa revisa que haya agua (distancia de 30 cm o menos); si no, no manda nada. Después hace dos cosas. Primero publica en ThingSpeak (campo 1 pH, 2 turbidez, 3 conductividad, 4 temperatura) y guarda el número de entrada que le regresa. Luego manda la misma lectura a la API de la laptop en JSON, con la llave en el encabezado <code>X-API-Key</code> y ese número de entrada, para que la base de datos no la guarde dos veces.</p>
 <pre><span class="k">String</span> json = <span class="s">"{\"dispositivo\":\"esp32-1\""</span>;
-json += <span class="s">",\"ph\":null"</span>;   <span class="c">// sin sensor de pH aún</span>
+json += <span class="s">",\"ph\":"</span> + numeroJSON(ph, 2);
 json += <span class="s">",\"turbidez\":"</span> + numeroJSON(turbidez, 1);
 json += <span class="s">",\"conductividad\":"</span> + numeroJSON(conductividad, 1);
 json += <span class="s">",\"temperatura\":"</span> + numeroJSON(temperatura, 2);
@@ -449,11 +453,12 @@ http.addHeader(<span class="s">"X-API-Key"</span>, API_KEY);
     <p>Si un sensor falla, el programa manda <code>null</code> en lugar de un número viejo o un cero; así la página lo marca como “sin dato” y no da un semáforo falso.</p>
     <h3>Subirlo y revisar el monitor serie</h3>
     <p>Presiona <b>Subir</b> (flecha →). Si se queda en <i>Connecting…</i>, mantén presionado el botón <b>BOOT</b> del ESP32 hasta que empiece a escribir. Después abre <b>Herramientas → Monitor serie</b> a <b>115200 baudios</b>. Debe verse algo así (ejemplo):</p>
-<pre class="consola">Calidad del agua · esp32-1 · firmware v1.7.1
+<pre class="consola">Calidad del agua · esp32-1 · firmware v1.8.1
 Conectando a Tec-IoT.....
 Conectado. IP: 10.25.14.87 · señal -61 dBm
 Temp: 23.44 C | Cond: 612 uS/cm (TDS 306 ppm)
-Turb: 2.4 % (2928 mV) | Distancia: 18.2 cm | Agua: si
+Turb: 2.4 % (1728 mV) | pH: 7.12 (2.477 V)
+Distancia: 18.2 cm | Agua: si
 ThingSpeak -&gt; entrada 1532
 API -&gt; 201 guardado en MariaDB</pre>
     <div class="nota">Si la API responde <b>-1</b>, el ESP32 no llega a la laptop: revisen <code>API_URL</code>, que Docker esté arriba, el firewall y que ambos estén en la misma red.</div>
@@ -471,22 +476,48 @@ API -&gt; 201 guardado en MariaDB</pre>
     </div>
     <ol>
       <li>Mete el TSW-10 en el agua de referencia y espera unos segundos.</li>
-      <li>Anota los milivolts que marca <b>Turb</b> en el monitor serie (por ejemplo <code>2928 mV</code>).</li>
+      <li>Anota los milivolts que marca <b>Turb</b> en el monitor serie (el equipo midió <code>1770 mV</code>).</li>
       <li>Pon ese número en <code>TURB_CLARA_MV</code> y sube el programa otra vez.</li>
     </ol>
-<pre><span class="k">#define</span> TURB_CLARA_MV 3000   <span class="c">// REEMPLAZA con tu medición</span>
+<pre><span class="k">#define</span> TURB_CLARA_MV 1770   <span class="c">// medido con agua de garrafón</span>
 
 turbidez % = 100 − (mV / TURB_CLARA_MV) × 100</pre>
     <p>El resultado se limita a 0–100 %: 0 % es tan clara como la referencia y 100 % es que no pasa luz.</p>
+  <div class="num">15</div>
+</section>
+
+<section class="hoja">
+  <div class="barra">Programa del ESP32</div>
+  <div class="cuerpo">
+    <h3 style="margin-top:0">Calibrar el pH</h3>
+    <p>El PH-4502C entrega más voltaje mientras más ácida es el agua. Se calibra con dos soluciones buffer y el programa traza una recta entre los dos puntos:</p>
+    <div class="materiales"><b>Materiales necesarios:</b>
+      <ul><li>Soluciones buffer de pH 6.86 y 4.01 · agua purificada para enjuagar</li><li>El ESP32 con el monitor serie abierto</li></ul>
+    </div>
+    <ol>
+      <li>Sonda en el buffer de 6.86, espera un minuto y anota el voltaje que marca <b>pH (… V)</b>.</li>
+      <li>Enjuaga la sonda, métela en el buffer de 4.01 y anota su voltaje.</li>
+      <li>Pon los dos voltajes en el programa y súbelo otra vez.</li>
+    </ol>
+<pre><span class="k">#define</span> PH_BUFFER_ALTO    6.86   <span class="c">// pH del buffer 1</span>
+<span class="k">#define</span> PH_BUFFER_BAJO    4.01   <span class="c">// pH del buffer 2</span>
+<span class="k">#define</span> PH_V_ALTO         2.52   <span class="c">// V del módulo en 6.86</span>
+<span class="k">#define</span> PH_V_BAJO         3.00   <span class="c">// V del módulo en 4.01</span>
+<span class="k">#define</span> PH_FACTOR_DIVISOR 1.5    <span class="c">// (10k + 20k) / 20k</span>
+
+pendiente = (4.01 − 6.86) / (V_bajo − V_alto)
+pH = 6.86 + pendiente × (V − V_alto)</pre>
+    <p>El resultado se limita a 0–14. Si el voltaje baja de 0.3 V el programa lo toma como sensor desconectado y manda <code>null</code>.</p>
     <h3>Detección de agua</h3>
     <p>El HC-SR04T va arriba del recipiente apuntando al agua. Si mide <b>30 cm o menos</b> (<code>DISTANCIA_MAX_AGUA_CM</code>) hay agua y se envían los datos; sin eco o más lejos, el ESP32 no envía y la página pasa a gris a los 3 minutos. Ajusten ese número a la altura de su recipiente.</p>
     <h3>Pantalla LCD</h3>
     <p>Cada 3 segundos cambia de pantalla:</p>
-<pre class="consola">Temp: 23.4 C        Cond: 612 uS/cm     Turb: 2.4 %
-Agua:si 18 cm       TDS: 306 ppm        WiFi: OK</pre>
+<pre class="consola">Temp: 23.4 C     Cond: 612 uS/cm  Turb: 2.4 %    pH: 7.12
+Agua:si 18 cm    TDS: 306 ppm     WiFi: OK       V pH: 2.477 V</pre>
     <div class="nota">Si el LCD prende pero no se ven letras, ajusten el potenciómetro de contraste (V0) del módulo.</div>
   </div>
-  <div class="num">15</div>
+  </div>
+  <div class="num">16</div>
 </section>
 
 <!-- ============================== 04 NUBE ============================== -->
@@ -681,7 +712,7 @@ docker compose --profile thingspeak up -d --build</pre>
       <li>Crear el canal de ThingSpeak con los 4 campos y copiar sus llaves.</li>
       <li>Clonar el repositorio, llenar <code>.env</code> y levantar Docker (sección 04).</li>
       <li>Llenar <code>secretos.h</code>, probar con <code>prueba_red.ino</code> y subir <code>calidad_agua.ino</code>.</li>
-      <li>Calibrar la turbidez con agua clara de referencia (sección 03).</li>
+      <li>Calibrar la turbidez con agua clara y el pH con dos buffers (sección 03).</li>
       <li>Abrir la página y revisar que el semáforo cambie de gris a un color.</li>
     </ol>
   </div>
@@ -741,7 +772,7 @@ hojas.forEach(function (h, i) {
 (function () {
   var izq = ["3V3","EN","VP 36","VN 39","34","35","32","33","25","26","27","14","12","GND","13","SD2","SD3","CMD","5V"];
   var der = ["GND","23","22","TX","RX","21","GND","19","18","5","17","16","4","0","2","15","SD1","SD0","CLK"];
-  var usadosI = {"3V3":"#c0392b","VP 36":"#2E6BB5","34":"#8e44ad","32":"#0b6666","33":"#0b6666","26":"#0b6666","27":"#0b6666","14":"#0b6666","13":"#0b6666","GND":"#222","5V":"#e67e22"};
+  var usadosI = {"3V3":"#c0392b","VP 36":"#2E6BB5","34":"#8e44ad","35":"#1d3f87","32":"#0b6666","33":"#0b6666","26":"#0b6666","27":"#0b6666","14":"#0b6666","13":"#0b6666","GND":"#222","5V":"#e67e22"};
   var usadosD = {"GND":"#222","21":"#c9a227","17":"#16a085","16":"#d35400"};
   var X0 = 145, X1 = 235, Y0 = 72, P = 19;
   function y(i) { return Y0 + i * P; }
@@ -782,16 +813,20 @@ hojas.forEach(function (h, i) {
   // rieles del ESP32
   s += riel(X0 - 5, y(0), "3V3", "end") + riel(X0 - 5, y(13), "GND", "end") + riel(X0 - 5, y(18), "5V", "end") + riel(X1 + 5, y(0), "GND") + riel(X1 + 5, y(6), "GND");
   // TDS (izquierda arriba): A → VP 36
-  s += caja(8, 22, 78, 60, "TDS Keyestudio", "#1f5fbf", [["A", null], ["+", "3V3"], ["−", "GND"]]);
-  s += cable("M86 47 H112 V" + y(2) + " H" + (X0 + 4), "#2E6BB5");
-  // TSW-10 (izquierda): salida directa → GPIO 34, alimentado a 3.3 V
-  s += caja(8, 112, 78, 60, "TSW-10", "#6b7c93", [["OUT", null], ["VCC", "3V3"], ["GND", "GND"]]);
-  s += cable("M86 137 H120 V" + y(4) + " H" + (X0 + 4), "#8e44ad");
+  s += caja(8, 10, 78, 60, "TDS Keyestudio", "#1f5fbf", [["A", null], ["+", "3V3"], ["−", "GND"]]);
+  s += cable("M86 35 H120 V" + y(2) + " H" + (X0 + 4), "#2E6BB5");
+  // TSW-10: salida directa → GPIO 34, alimentado a 3.3 V
+  s += caja(8, 78, 78, 60, "TSW-10", "#6b7c93", [["OUT", null], ["VCC", "3V3"], ["GND", "GND"]]);
+  s += cable("M86 103 H112 V" + y(4) + " H" + (X0 + 4), "#8e44ad");
+  // PH-4502C: Po → divisor 10k/20k → GPIO 35
+  s += caja(8, 146, 78, 60, "PH-4502C", "#1d3f87", [["Po", null], ["V+", "5V"], ["G", "GND"]]);
+  s += cable("M86 171 H132 V" + y(5) + " H" + (X0 + 4), "#1d3f87");
+  s += resistencia(101, 171, false, "10k/20k");
   // LCD 16x2 (izquierda abajo): RS 32, E 33, D4 26, D5 27, D6 14, D7 13
-  s += caja(8, 220, 78, 102, "LCD 16x2", "#1d6b3a", [["RS", null], ["E", null], ["D4", null], ["D5", null], ["D6", null], ["D7", null]]);
-  var lcd = [[245, 96, 6], [258, 104, 7], [271, 112, 9], [284, 120, 10], [297, 128, 11], [310, 92, 14]];
+  s += caja(8, 224, 78, 102, "LCD 16x2", "#1d6b3a", [["RS", null], ["E", null], ["D4", null], ["D5", null], ["D6", null], ["D7", null]]);
+  var lcd = [[249, 96, 6], [262, 104, 7], [275, 112, 9], [288, 120, 10], [301, 128, 11], [314, 92, 14]];
   lcd.forEach(function (c, k) { s += cable("M86 " + c[0] + " H" + c[1] + " V" + y(c[2]) + " H" + (X0 + 4), k % 2 ? "#0F7C8C" : "#0b6666"); });
-  s += '<text x="47" y="334" text-anchor="middle" font-size="5.8" fill="#5b6675">VDD, VSS, RW (GND) y V0</text><text x="47" y="341" text-anchor="middle" font-size="5.8" fill="#5b6675">según el módulo</text>';
+  s += '<text x="47" y="338" text-anchor="middle" font-size="5.8" fill="#5b6675">VDD, VSS, RW (GND) y V0</text><text x="47" y="345" text-anchor="middle" font-size="5.8" fill="#5b6675">según el módulo</text>';
   // DS18B20 (derecha arriba): DQ → GPIO 21, pull-up 4.7k a 3V3
   s += caja(294, 130, 78, 60, "DS18B20", "#3A4F7A", [["DQ", null], ["VDD", "3V3"], ["GND", "GND"]], true);
   s += cable("M" + (X1 - 4) + " " + y(5) + " H262 V155 H294", "#c9a227");
@@ -805,7 +840,7 @@ hojas.forEach(function (h, i) {
   // leyenda
   s += '<g font-size="6.6" fill="#3a4350"><line x1="8" y1="366" x2="26" y2="366" stroke="#3a4350" stroke-width="1.6"/><text x="30" y="368.5">Señal hacia el ESP32</text>';
   s += '<rect x="11" y="376" width="12" height="6" rx="2" fill="#e8d3a8" stroke="#8a6d3b" stroke-width=".7"/><text x="30" y="381.5">Resistencia / divisor</text>';
-  s += '<text x="8" y="398">Todas las GND van juntas.</text><text x="8" y="410">5V = pin 5V/VIN del ESP32.</text><text x="8" y="422">pH-4502C: sin conectar aún.</text></g>';
+  s += '<text x="8" y="398">Todas las GND van juntas.</text><text x="8" y="410">5V = pin 5V/VIN del ESP32.</text></g>';
   document.getElementById("diagrama").innerHTML = s;
 })();
 </script>
