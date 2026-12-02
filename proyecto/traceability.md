@@ -77,3 +77,6 @@
 | R62 | Usuario | Integrantes del equipo en el README | README (Equipo) y booklet página 2 | ✅ Hecho |
 | R63 | Usuario | Quitar los emojis del README | README (enlaces, estructura, semáforo, aviso de llaves) | ✅ Hecho |
 | R64 | Usuario | Cambiar lo necesario para el firmware nuevo del equipo (v1.7.0) | `calidad_agua.ino` v1.7.1 (ThingSpeak primero + `ts_entry_id`), esp32/README, hardware/README, guías, booklet (LCD, pines, diagrama, calibración) | ✅ Hecho. ⚠️ pH en null deja el semáforo gris: decisión pendiente |
+| R65 | Usuario | Prompt para Gemini de la presentación final | Respuesta en el chat | ✅ Hecho |
+| R66 | Usuario | Comandos de Docker para compose up | Respuesta en el chat | ✅ Hecho |
+| R67 | Usuario | Subir archivos de la PCB y la presentación final; qué falta para los 4 puntos | `hardware/pcb/` (KiCad + vista + mapa de conectores), `presentacion/` (pptx + pdf), booklet página de PCB, README | ✅ Hecho. ⚠️ PCB y firmware no coinciden en Trig/Echo y TSW-10 |

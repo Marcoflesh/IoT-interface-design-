@@ -4,3 +4,9 @@ node_modules/
 secretos.h
 .env
 respaldos/
+
+# KiCad: archivos locales de cada computadora
+*.lck
+*.kicad_prl
+fp-info-cache
+*-backups/

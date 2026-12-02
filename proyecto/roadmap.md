@@ -72,7 +72,9 @@
 - [x] Repo organizado: `guias/`, `docker/`, `hardware/`, `presentacion/`, README nuevo; GitHub Pages sin cambios.
 - [x] Nombres del equipo en el README y el booklet.
 - [x] Firmware del equipo v1.7.1 en el repo (LCD, detección de agua, turbidez en GPIO 34, DS18B20 en GPIO 21).
-- [ ] Archivos de la PCB en `hardware/pcb/`.
+- [x] Archivos de la PCB en `hardware/pcb/` (KiCad, vista y mapa de conectores; página en el booklet).
+- [ ] Alinear firmware y PCB (Trig/Echo, alimentación del TSW-10) y dar valores de R6, R7, R8.
 - [ ] Medir `TURB_CLARA_MV` y ajustar `DISTANCIA_MAX_AGUA_CM`.
 - [ ] Decidir el pH: leerlo en el firmware o semáforo de 3 parámetros (hoy queda gris).
-- [ ] Presentación final en `presentacion/`.
+- [x] Presentación final en `presentacion/` (pptx y pdf).
+- [ ] Video (lo hace el equipo).

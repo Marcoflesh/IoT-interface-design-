@@ -5,7 +5,7 @@ Piezas del monitor, cómo se conectan al ESP32 y dónde está la documentación 
 | Carpeta | Contenido |
 |---|---|
 | [`manuales/`](manuales/) | Hojas de datos y manuales oficiales de cada sensor y del ESP32 |
-| [`pcb/`](pcb/) | Esquemático y archivos de la PCB del equipo |
+| [`pcb/`](pcb/) | Proyecto de KiCad de la PCB (esquemático y placa), vista de la placa y mapa de conectores |
 
 ## Lista de materiales
 
@@ -43,5 +43,7 @@ Reglas:
 3. **Tierra común** entre el ESP32 y todos los sensores.
 
 El firmware ([`esp32/calidad_agua`](../esp32/calidad_agua/)) lee TDS, turbidez, temperatura y distancia, y muestra todo en el LCD. La calibración de la turbidez está en [`esp32/README.md`](../esp32/README.md#calibrar-la-turbidez).
+
+La PCB usa otros pines para el HC-SR04T (Trig 4, Echo 16) y lleva el pH en GPIO 35: ver [diferencias con el firmware](pcb/README.md#diferencias-con-el-firmware-v171).
 
 El diagrama de conexiones completo está en el [booklet](../booklet/Booklet_Water_Boys.pdf), sección 02.

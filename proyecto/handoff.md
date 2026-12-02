@@ -226,11 +226,19 @@ Ninguna se manda por chat ni se sube a GitHub (`.env` y `secretos.h` están en `
 - Docs: `esp32/README.md` (pines, qué hace, JSON, librerías, calibración de turbidez), `hardware/README.md` (LCD, pines, pH sin leer), guías (librería LiquidCrystal), README (árbol), booklet (tarjetas con LCD y pH "Sin leer aún", tabla de pines, diagrama nuevo con LCD y sin pH, código, monitor serie, página de calibración de turbidez + detección de agua + LCD).
 - **Problema abierto:** con pH en `null` el semáforo de la página queda siempre gris ("falta alguna variable"). Opciones: leer el pH en el firmware o cambiar la regla para evaluar solo los parámetros disponibles. Decisión del equipo.
 
+## PCB y presentación final (2026-12-01)
+- PCB de KiCad 10 (de Isauro) en `hardware/pcb/`: `.kicad_pro`, `.kicad_sch`, `.kicad_pcb`. No se suben `.kicad_prl` ni `.lck` (agregados a `.gitignore`). `dibujar_pcb.py` genera `pcb_vista.svg` sin KiCad (contorno, pistas B.Cu, pads, referencias).
+- Mapa sacado del archivo: J1/J2 tiras del ESP32; TDS GPIO 36 (J4), TSW-10 GPIO 34 (J7, 5 V, divisor R6/R7 sin valor), pH GPIO 35 (J6, divisor R4 10 k / R5 15 k → ×0.6), DS18B20 GPIO 21 (J3, R1 4.7 k), HC-SR04T **Trig GPIO 4 / Echo GPIO 16** (J5, divisor R2 1 k / R3 2 k; GPIO 17 etiquetado "nada"), LCD J8 (RS 32, E 33, D4 26, D5 27, D6 14, D7 13, V0 a GND, luz con R8 sin valor). Placa 76 × 81 mm, plano de GND abajo.
+- **Diferencias con el firmware v1.7.1:** Trig/Echo (PCB 4/16 vs firmware 16/17), TSW-10 a 5 V con divisor (firmware dice 3.3 V sin divisor), pH en GPIO 35 (firmware no lo lee). Documentado en `hardware/pcb/README.md`, `hardware/README.md` y una página nueva del booklet (sección 02, 25 hojas). Falta que el equipo diga cuál es el montaje real.
+- Presentación final (12 diapositivas, teal) en `presentacion/` como .pptx y .pdf (convertido con LibreOffice).
+- README: ligas a PCB y presentación.
+
 ## Pendiente del equipo
 - Responder el banco de preguntas (divisores, fórmulas, pines) para el firmware real.
 - FEDORA.md Paso 10 (quitar el simulador) y luego conectar el ESP32 real con `esp32/README.md`.
 - Activar GitHub Pages.
 - Wireframes y presentación (entregable de la actividad): la presentación va en `presentacion/`.
-- Archivos de la PCB en `hardware/pcb/`.
+- Confirmar si el montaje real es el de la PCB (Trig 4 / Echo 16, TSW-10 a 5 V) o el del firmware; valores de R6, R7 y R8.
+- (Opcional) Exportar desde KiCad el esquemático en PDF y los Gerbers a `hardware/pcb/`.
 - Medir `TURB_CLARA_MV` con agua de garrafón y ajustar `DISTANCIA_MAX_AGUA_CM` al recipiente.
 - Decidir qué hacer con el pH (leerlo o semáforo con 3 parámetros).

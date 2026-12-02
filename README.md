@@ -6,7 +6,7 @@
 
 Un ESP32 mide **pH, turbidez, conductividad y temperatura** cada 20 segundos, guarda las lecturas en **ThingSpeak** y en **MariaDB**, y una página web las resume en un **semáforo**.
 
-[**Página en vivo**](https://marcoflesh.github.io/IoT-interface-design-/) · [**Booklet (PDF)**](booklet/Booklet_Water_Boys.pdf) · [**Hardware y manuales**](hardware/) · [**Guías**](guias/)
+[**Página en vivo**](https://marcoflesh.github.io/IoT-interface-design-/) · [**Booklet (PDF)**](booklet/Booklet_Water_Boys.pdf) · [**Hardware y manuales**](hardware/) · [**PCB**](hardware/pcb/) · [**Presentación**](presentacion/) · [**Guías**](guias/)
 
 ![ESP32](https://img.shields.io/badge/ESP32-WROOM--32-0C2340) ![Arduino](https://img.shields.io/badge/Arduino_IDE-firmware-2E6BB5) ![ThingSpeak](https://img.shields.io/badge/ThingSpeak-canal_privado-1D4F8F) ![MariaDB](https://img.shields.io/badge/MariaDB-11.4-3A4F7A) ![Docker](https://img.shields.io/badge/Docker-compose-0F7C8C) ![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-docs%2F-0b6666)
 
@@ -57,7 +57,7 @@ Los rangos se pueden cambiar en **Ajustes** de la página.
 ```
 IoT-interface-design-/
 ├── booklet/          Booklet del proyecto (PDF) y sus fuentes
-├── hardware/         Lista de materiales, pines, manuales de sensores y PCB
+├── hardware/         Lista de materiales, pines, manuales de sensores y PCB (KiCad)
 ├── esp32/            Programas del ESP32
 │   ├── calidad_agua/ firmware principal (turbidez, TDS, DS18B20, HC-SR04T, LCD → ThingSpeak + API)
 │   └── prueba_red/   prueba de WiFi y de la API
@@ -67,7 +67,7 @@ IoT-interface-design-/
 ├── guias/            Paso a paso: Fedora, Windows, Docker general y puesta en marcha
 ├── scripts/          Scripts de Fedora (bash) y Windows (PowerShell)
 ├── tests/            Pruebas del semáforo
-├── presentacion/     Presentación final
+├── presentacion/     Presentación final (PDF y PowerPoint)
 ├── proyecto/         handoff, trazabilidad y roadmap
 ├── docker-compose.yml          MariaDB dentro de Docker (Windows, Mac, Linux)
 ├── docker-compose.fedora.yml   usa la MariaDB instalada en Fedora
