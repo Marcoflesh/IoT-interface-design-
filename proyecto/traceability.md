@@ -80,3 +80,4 @@
 | R65 | Usuario | Prompt para Gemini de la presentación final | Respuesta en el chat | ✅ Hecho |
 | R66 | Usuario | Comandos de Docker para compose up | Respuesta en el chat | ✅ Hecho |
 | R67 | Usuario | Subir archivos de la PCB y la presentación final; qué falta para los 4 puntos | `hardware/pcb/` (KiCad + vista + mapa de conectores), `presentacion/` (pptx + pdf), booklet página de PCB, README | ✅ Hecho. ⚠️ PCB y firmware no coinciden en Trig/Echo y TSW-10 |
+| R68 | Usuario | El prototipo está en protoboard; pH calibrado (código pendiente); valores de R6–R8 desconocidos | `hardware/pcb/README.md`, `hardware/README.md`, booklet página de PCB: la PCB es el diseño siguiente, R6–R8 por definir | ✅ Hecho. ⏳ Firmware con pH |

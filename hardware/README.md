@@ -44,6 +44,6 @@ Reglas:
 
 El firmware ([`esp32/calidad_agua`](../esp32/calidad_agua/)) lee TDS, turbidez, temperatura y distancia, y muestra todo en el LCD. La calibración de la turbidez está en [`esp32/README.md`](../esp32/README.md#calibrar-la-turbidez).
 
-La PCB usa otros pines para el HC-SR04T (Trig 4, Echo 16) y lleva el pH en GPIO 35: ver [diferencias con el firmware](pcb/README.md#diferencias-con-el-firmware-v171).
+El prototipo está armado en protoboard con estos pines. La PCB diseñada usa otros para el HC-SR04T (Trig 4, Echo 16) y lleva el pH en GPIO 35: ver [diferencias](pcb/README.md#diferencias-con-el-prototipo-en-protoboard-firmware-v171).
 
 El diagrama de conexiones completo está en el [booklet](../booklet/Booklet_Water_Boys.pdf), sección 02.

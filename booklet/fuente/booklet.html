@@ -332,18 +332,18 @@
   <div class="barra">Conexiones</div>
   <div class="cuerpo">
     <h3 style="margin-top:0">La PCB del equipo</h3>
-    <p>Para no depender de la protoboard diseñamos una placa en KiCad (76 × 81 mm). El ESP32 entra en dos tiras hembra y cada sensor tiene su conector; las pistas van por la cara de abajo con un plano de tierra.</p>
+    <p>El prototipo funciona en protoboard con los pines de la tabla anterior. Para la siguiente versión diseñamos una placa en KiCad (76 × 81 mm). El ESP32 entra en dos tiras hembra y cada sensor tiene su conector; las pistas van por la cara de abajo con un plano de tierra.</p>
     <div class="figura"><img src="../../hardware/pcb/pcb_vista.svg" alt="" style="width:62%"><div class="pie">Figura 2.2 · Vista de la PCB generada desde el archivo de KiCad (elaboración propia).</div></div>
     <table>
       <tr><th>Conector</th><th>Sensor</th><th>ESP32</th><th>Extras en la placa</th></tr>
       <tr><td>J4</td><td>TDS Keyestudio</td><td>GPIO 36</td><td>3V3</td></tr>
-      <tr><td>J7</td><td>TSW-10</td><td>GPIO 34</td><td>5 V, divisor R6/R7</td></tr>
+      <tr><td>J7</td><td>TSW-10</td><td>GPIO 34</td><td>5 V, divisor R6/R7 (por definir)</td></tr>
       <tr><td>J6</td><td>PH-4502C</td><td>GPIO 35</td><td>5 V, divisor 10 k / 15 k</td></tr>
       <tr><td>J3</td><td>DS18B20</td><td>GPIO 21</td><td>Pull-up 4.7 k</td></tr>
       <tr><td>J5</td><td>HC-SR04T</td><td>Trig 4 · Echo 16</td><td>5 V, divisor 1 k / 2 k</td></tr>
       <tr><td>J8</td><td>LCD 16x2</td><td>32 · 33 · 26 · 27 · 14 · 13</td><td>Luz de fondo con R8</td></tr>
     </table>
-    <div class="nota alerta">En la placa el ultrasónico va en Trig 4 / Echo 16 y el TSW-10 se alimenta a 5 V con divisor; el firmware v1.7.1 usa Trig 16 / Echo 17 y el TSW-10 a 3.3 V. Al montar el ESP32 en la PCB hay que cambiar <code>TRIG_PIN</code> y <code>ECHO_PIN</code> y volver a calibrar la turbidez. Los archivos están en <code>hardware/pcb/</code>.</div>
+    <div class="nota alerta">En la placa el ultrasónico va en Trig 4 / Echo 16 y el TSW-10 se alimenta a 5 V con divisor; en la protoboard (y en el firmware v1.7.1) son Trig 16 / Echo 17 y el TSW-10 a 3.3 V. Al pasar el ESP32 a la PCB hay que cambiar <code>TRIG_PIN</code> y <code>ECHO_PIN</code> y volver a calibrar la turbidez. Los archivos están en <code>hardware/pcb/</code>.</div>
   </div>
   <div class="num">11</div>
 </section>

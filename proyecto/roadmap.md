@@ -73,8 +73,9 @@
 - [x] Nombres del equipo en el README y el booklet.
 - [x] Firmware del equipo v1.7.1 en el repo (LCD, detección de agua, turbidez en GPIO 34, DS18B20 en GPIO 21).
 - [x] Archivos de la PCB en `hardware/pcb/` (KiCad, vista y mapa de conectores; página en el booklet).
-- [ ] Alinear firmware y PCB (Trig/Echo, alimentación del TSW-10) y dar valores de R6, R7, R8.
+- [x] Definir el montaje real: protoboard (la PCB queda como siguiente versión).
+- [ ] Valores de R6, R7, R8 de la PCB (por definir).
 - [ ] Medir `TURB_CLARA_MV` y ajustar `DISTANCIA_MAX_AGUA_CM`.
-- [ ] Decidir el pH: leerlo en el firmware o semáforo de 3 parámetros (hoy queda gris).
+- [ ] Integrar el firmware con pH calibrado (Marco lo manda) para que el semáforo deje de estar gris.
 - [x] Presentación final en `presentacion/` (pptx y pdf).
 - [ ] Video (lo hace el equipo).

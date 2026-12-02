@@ -1,6 +1,8 @@
 # PCB
 
-Placa del equipo hecha en KiCad 10: el ESP32 DevKit de 38 pines va montado en dos tiras hembra (J1 y J2) y cada sensor se conecta a su propio conector.
+Placa diseñada por el equipo en KiCad 10. **El prototipo que funciona está armado en protoboard** con los pines del firmware; la PCB es el diseño para la siguiente versión.
+
+En la placa, el ESP32 DevKit de 38 pines va montado en dos tiras hembra (J1 y J2) y cada sensor se conecta a su propio conector.
 
 ![Vista de la PCB](pcb_vista.svg)
 
@@ -35,10 +37,10 @@ Los archivos `.kicad_prl` y `.lck` son locales de cada computadora y no se suben
 | R1 | 4.7 kΩ | Pull-up del DS18B20 (DQ a 3.3 V) |
 | R2 / R3 | 1 kΩ / 2 kΩ | Divisor del Echo: 5 V → 3.3 V |
 | R4 / R5 | 10 kΩ / 15 kΩ | Divisor del pH: Po × 0.6 hacia GPIO 35 |
-| R6 / R7 | sin valor en el diseño | Divisor de la salida del TSW-10 hacia GPIO 34 |
-| R8 | sin valor en el diseño | Limitador de la luz de fondo del LCD |
+| R6 / R7 | por definir | Divisor de la salida del TSW-10 hacia GPIO 34 |
+| R8 | por definir | Limitador de la luz de fondo del LCD |
 
-## Diferencias con el firmware v1.7.1
+## Diferencias con el prototipo en protoboard (firmware v1.7.1)
 
 | Señal | PCB | Firmware (`calidad_agua.ino`) |
 |---|---|---|
@@ -47,4 +49,4 @@ Los archivos `.kicad_prl` y `.lck` son locales de cada computadora y no se suben
 | TSW-10 | Alimentado a 5 V, salida con divisor R6/R7 | Comentario: alimentado a 3.3 V, sin divisor |
 | pH | GPIO 35 con divisor 10 k / 15 k | No se lee (`"ph": null`) |
 
-Si el prototipo se arma con esta placa, hay que cambiar en el firmware `TRIG_PIN` a 4 y `ECHO_PIN` a 16, y recalibrar `TURB_CLARA_MV` con el divisor puesto.
+Mientras el prototipo siga en protoboard, el firmware y el booklet usan los pines de la protoboard. Si se pasa a esta placa, hay que cambiar en el firmware `TRIG_PIN` a 4 y `ECHO_PIN` a 16, y recalibrar `TURB_CLARA_MV` con el divisor puesto.
