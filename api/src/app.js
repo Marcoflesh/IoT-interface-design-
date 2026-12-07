@@ -1,9 +1,3 @@
-// API del monitoreo de calidad del agua.
-//   POST /api/lecturas      el ESP32 guarda una lectura (requiere header X-API-Key)
-//   GET  /api/lecturas      la página lee las últimas N (?limit=100&dispositivo=esp32-1)
-//   GET  /api/dispositivos  estado de cada ESP32
-//   GET  /api/salud         estado de la API y de la conexión a MariaDB
-
 const crypto = require("node:crypto");
 const express = require("express");
 const { validarLectura, leerLimite, leerDispositivo } = require("./validar");
@@ -12,28 +6,23 @@ function hash(texto) {
   return crypto.createHash("sha256").update(String(texto)).digest();
 }
 
-// Compara llaves en tiempo constante (no revela cuántos caracteres coinciden).
 function llaveValida(recibida, esperada) {
   if (!recibida) return false;
   return crypto.timingSafeEqual(hash(recibida), hash(esperada));
 }
 
-// MariaDB devuelve DATETIME como "2026-11-20 16:05:03.120" (UTC). Lo pasamos a ISO 8601.
 function aISO(fecha) {
   return fecha ? fecha.replace(" ", "T") + "Z" : null;
 }
 
 const ERROR_BD = { error: "La API no puede conectarse a MariaDB." };
 
-// tsCanal: Channel ID de ThingSpeak. Si el ESP32 manda el ts_entry_id de la misma lectura,
-// se guarda con (canal, entry_id) y el puente ya no la vuelve a copiar.
 function crearApp(pool, apiKey, tsCanal = null) {
   const canal = /^\d+$/.test(String(tsCanal || "")) ? Number(tsCanal) : null;
   const app = express();
   app.disable("x-powered-by");
   app.use(express.json({ limit: "2kb" }));
 
-  // Lectura pública (solo GET), útil si la página se sirve desde otro puerto.
   app.use((req, res, next) => {
     if (req.method === "GET") res.set("Access-Control-Allow-Origin", "*");
     next();
@@ -92,7 +81,6 @@ function crearApp(pool, apiKey, tsCanal = null) {
     try {
       conexion = await pool.getConnection();
       await conexion.beginTransaction();
-      // Registra el dispositivo la primera vez y actualiza su última conexión.
       await conexion.query(
         "INSERT INTO dispositivos (id, descripcion, simulado, firmware, ultima_conexion, ultima_ip) " +
         "VALUES (?, 'ESP32 del equipo', 0, ?, UTC_TIMESTAMP(3), ?) " +
@@ -103,7 +91,6 @@ function crearApp(pool, apiKey, tsCanal = null) {
       const r = await conexion.query(
         "INSERT INTO lecturas (fecha, dispositivo, origen, ts_canal, ts_entry_id, ph, turbidez, conductividad, temperatura, " +
         "rssi, ph_v, turbidez_v, conductividad_v) VALUES (UTC_TIMESTAMP(3), ?, 'api', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) " +
-        // Si el puente ya la copió de ThingSpeak, se completa esa misma fila en vez de duplicarla.
         "ON DUPLICATE KEY UPDATE id = LAST_INSERT_ID(id), rssi = VALUES(rssi), ph_v = VALUES(ph_v), " +
         "turbidez_v = VALUES(turbidez_v), conductividad_v = VALUES(conductividad_v)",
         [l.dispositivo, l.ts_entry_id && canal ? canal : null, l.ts_entry_id && canal ? l.ts_entry_id : null,
@@ -121,7 +108,6 @@ function crearApp(pool, apiKey, tsCanal = null) {
 
   app.use("/api", (req, res) => res.status(404).json({ error: "Ruta no encontrada." }));
 
-  // JSON mal formado (por ejemplo, el ESP32 mandó nan en vez de null).
   app.use((err, req, res, next) => {
     if (err.type === "entity.parse.failed") return res.status(400).json({ error: "JSON inválido. Usa null para un sensor sin lectura." });
     if (err.type === "entity.too.large") return res.status(413).json({ error: "Cuerpo demasiado grande." });

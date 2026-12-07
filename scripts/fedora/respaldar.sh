@@ -1,15 +1,8 @@
 #!/usr/bin/env bash
-# Respaldo y restauración de la base de MariaDB local.
-#
-#   bash scripts/fedora/respaldar.sh                          → crea respaldos/<base>_AAAAMMDD_HHMMSS.sql.gz
-#   bash scripts/fedora/respaldar.sh --restaurar <archivo>    → restaura ese respaldo (pide confirmación)
-#
-# Guarda los últimos 14 respaldos. La carpeta respaldos/ está en .gitignore.
 set -euo pipefail
 
 cd "$(dirname "$0")/../.." || exit 1
 [ -f .env ] || { echo "Falta .env"; exit 1; }
-# shellcheck source=scripts/fedora/lib-mariadb.sh
 source scripts/fedora/lib-mariadb.sh
 DB_NAME=$(leer_env DB_NAME)
 DB_NAME=${DB_NAME:-calidad_agua}
@@ -32,7 +25,6 @@ ARCHIVO="respaldos/${DB_NAME}_$(date +%Y%m%d_%H%M%S).sql.gz"
 "${ROOT_DUMP[@]}" --single-transaction --routines --triggers --databases "$DB_NAME" | gzip > "$ARCHIVO"
 echo "✓ Respaldo: $ARCHIVO ($(du -h "$ARCHIVO" | cut -f1))"
 
-# Conservar solo los 14 más recientes
 mapfile -t VIEJOS < <(ls -1t respaldos/"${DB_NAME}"_*.sql.gz | tail -n +15)
 if [ "${#VIEJOS[@]}" -gt 0 ]; then
   rm -- "${VIEJOS[@]}"

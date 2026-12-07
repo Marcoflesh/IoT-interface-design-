@@ -1,14 +1,7 @@
-"""Dibuja una vista simple de la PCB (contorno, pistas, pads y referencias) en SVG.
-
-    python3 hardware/pcb/dibujar_pcb.py        → hardware/pcb/pcb_vista.svg
-
-Solo lee ESP32-PINOUT.kicad_pcb; no necesita KiCad instalado.
-"""
 import math, pathlib, re
 
 AQUI = pathlib.Path(__file__).resolve().parent
 texto = (AQUI / "ESP32-PINOUT.kicad_pcb").read_text(encoding="utf-8")
-
 
 def leer(s):
     tokens = re.findall(r'\(|\)|"(?:[^"\\]|\\.)*"|[^\s()]+', s)
@@ -22,15 +15,12 @@ def leer(s):
             actual.append(t.strip('"'))
     return actual[0]
 
-
 def hijos(nodo, nombre):
     return [h for h in nodo if isinstance(h, list) and h and h[0] == nombre]
-
 
 def uno(nodo, nombre):
     r = hijos(nodo, nombre)
     return r[0] if r else None
-
 
 arbol = leer(texto)
 COLORES = {"/3.3V": "#c0392b", "/5V": "#e67e22", "/GND": "#555", "/TDS": "#2E6BB5", "/TSW": "#8e44ad",

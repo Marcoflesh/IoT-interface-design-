@@ -1,12 +1,3 @@
-/*
- * datos.js
- * Dos fuentes de lecturas del ESP32, con la misma forma de salida:
- *   - ThingSpeak (canal privado: usa la Read API Key; funciona en GitHub Pages)
- *   - API propia con MariaDB (solo en localhost con Docker)
- *
- * Cada lectura: { id, fecha: Date, ph, turbidez, conductividad, temperatura }
- * Un valor que no llegó queda como null.
- */
 (function (raiz) {
   "use strict";
 
@@ -16,7 +7,6 @@
     return isFinite(n) ? n : null;
   }
 
-  // El límite incluye la lectura del cuerpo de la respuesta y libera el siguiente intento.
   async function consultar(url, leerRespuesta) {
     var control = new AbortController();
     var limite = setTimeout(function () { control.abort(); }, 12000);
@@ -30,8 +20,6 @@
       clearTimeout(limite);
     }
   }
-
-  // ---------- ThingSpeak ----------
 
   function urlThingSpeak(ts, resultados) {
     var url = "https://api.thingspeak.com/channels/" + encodeURIComponent(ts.channelId) +
@@ -71,14 +59,11 @@
       });
   }
 
-  // ---------- API propia (MariaDB) ----------
-
   function baseAPI(config) {
     return (config.api && config.api.url ? config.api.url : "").replace(/\/$/, "");
   }
 
   function leerAPI(config) {
-    // La base solo tiene un dispositivo (esp32-1): lo directo y lo copiado de ThingSpeak.
     return consultar(baseAPI(config) + "/api/lecturas?limit=" + config.resultados, function (r) {
       if (r.status === 404) throw new Error("No se encontró la API. Solo funciona en localhost con Docker (http://localhost:8080).");
       if (r.status === 503) throw new Error("La API no puede conectarse a MariaDB. Revisa: docker compose ps");

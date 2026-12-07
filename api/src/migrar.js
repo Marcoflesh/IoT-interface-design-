@@ -1,10 +1,8 @@
-// Migrador: aplica, en orden, los archivos api/migraciones/NNN_nombre.sql que falten.
-// Cada archivo se registra a sí mismo en schema_migraciones.
 const fs = require("node:fs");
 const path = require("node:path");
 
 const DIR = path.join(__dirname, "..", "migraciones");
-const SIN_PERMISO = new Set([1044, 1142, 1143, 1227]); // errores de acceso de MariaDB
+const SIN_PERMISO = new Set([1044, 1142, 1143, 1227]);
 
 function listarMigraciones(dir = DIR) {
   return fs.readdirSync(dir).filter((f) => /^\d{3}_[\w-]+\.sql$/.test(f)).sort();
@@ -25,7 +23,7 @@ async function versionesAplicadas(pool) {
     const filas = await pool.query("SELECT version FROM schema_migraciones");
     return new Set(filas.map((f) => f.version));
   } catch (e) {
-    if (e.errno === 1146) return new Set(); // la tabla aún no existe
+    if (e.errno === 1146) return new Set();
     throw e;
   }
 }

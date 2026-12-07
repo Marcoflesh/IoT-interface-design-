@@ -1,5 +1,3 @@
-// Pruebas del puente ThingSpeak → MariaDB con un ThingSpeak falso (servidor HTTP local).
-//   Unitarias: npm test · Con MariaDB: mismas variables TEST_DB_* que api.test.js
 const test = require("node:test");
 const assert = require("node:assert");
 const http = require("node:http");
@@ -15,7 +13,6 @@ function feed(id, minuto, campos = {}) {
   };
 }
 
-// ThingSpeak falso: devuelve las últimas `results` entradas, como el real.
 function servidorFalso(estado) {
   return new Promise((resolve) => {
     const s = http.createServer((req, res) => {
@@ -76,32 +73,27 @@ conDB("puente con MariaDB: historial, sin duplicados, nuevas y huecos", async ()
   await migrar(admin, { log: () => {} });
   await admin.query("DELETE FROM lecturas WHERE ts_canal = 123");
 
-  // Con el usuario de la app (sin permisos de borrar ni crear) si está disponible
   const pool = process.env.TEST_DB_APP_USER ? crearPool(process.env.TEST_DB_APP_USER, process.env.TEST_DB_APP_PASSWORD) : admin;
   const estado = { feeds: [], peticiones: [] };
   for (let i = 1; i <= 150; i++) estado.feeds.push(feed(i, i % 60));
-  estado.feeds[9].field1 = "25";                       // entrada 10 imposible: se descarta
+  estado.feeds[9].field1 = "25";
   const s = await servidorFalso(estado);
   const cfg = { ...configDesdeEntorno({}), base: `http://127.0.0.1:${s.address().port}`, canal: "123" };
 
   try {
-    // 1) Primera vez: 150 en el canal → pide 100, ve hueco y pide 8000
     let r = await sincronizar(pool, cfg);
     assert.deepStrictEqual([r.copiadas, r.descartadas, r.ultimo], [149, 1, 150]);
     assert.ok(estado.peticiones.some((q) => q.includes("results=8000")));
 
-    // 2) Sin nada nuevo: no copia nada ni duplica
     r = await sincronizar(pool, cfg);
     assert.strictEqual(r.copiadas, 0);
 
-    // 3) Llegan 3 nuevas
     estado.peticiones = [];
     for (let i = 151; i <= 153; i++) estado.feeds.push(feed(i, 30));
     r = await sincronizar(pool, cfg);
     assert.deepStrictEqual([r.copiadas, r.ultimo], [3, 153]);
     assert.ok(!estado.peticiones.some((q) => q.includes("results=8000")), "sin hueco no pide historial");
 
-    // 4) Laptop apagada mientras llegaron 300: recupera todas
     for (let i = 154; i <= 453; i++) estado.feeds.push(feed(i, i % 60));
     r = await sincronizar(pool, cfg);
     assert.strictEqual(r.copiadas, 300);

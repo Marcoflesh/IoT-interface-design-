@@ -1,9 +1,3 @@
--- Migración 002 · dispositivos, diagnóstico y calibraciones.
---   dispositivos   → qué ESP32 existen (real o simulado) y cuándo se conectaron
---   lecturas       → + intensidad WiFi y voltajes crudos de cada sensor
---   calibraciones  → historial de calibraciones por sensor
---   vistas         → resumen diario por dispositivo, estado de cada dispositivo
-
 CREATE TABLE IF NOT EXISTS dispositivos (
   id              VARCHAR(32)  NOT NULL PRIMARY KEY,
   descripcion     VARCHAR(120) NULL,
@@ -18,7 +12,6 @@ INSERT IGNORE INTO dispositivos (id, descripcion, simulado) VALUES
   ('esp32-1',   'ESP32 del equipo',           0),
   ('esp32-sim', 'ESP32 virtual (simulador)',  1);
 
--- Dispositivos que ya mandaron datos antes de esta migración.
 INSERT IGNORE INTO dispositivos (id, descripcion)
 SELECT DISTINCT dispositivo, 'Registrado por la migración 002' FROM lecturas;
 

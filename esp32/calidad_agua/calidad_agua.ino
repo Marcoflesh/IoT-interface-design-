@@ -1,19 +1,3 @@
-/*
- * Calidad del agua · ESP32 (esp32-1)
- *
- * Firmware del equipo Water Boys:
- *   - PH-4502C (GPIO 35, divisor 10k/20k) → pH con calibración de dos puntos (buffers 6.86 y 4.01).
- *   - TSW-10 a 3.3 V (GPIO 34) → turbidez en % (0 = como el agua de referencia).
- *   - TDS Keyestudio (GPIO 36) → conductividad en µS/cm con compensación por temperatura.
- *   - DS18B20 (GPIO 21) → temperatura en °C.
- *   - HC-SR04T (Trig 16, Echo 17) → detecta si hay agua (≤ 30 cm); sin agua no se envía nada.
- *   - LCD 16x2 en modo 4 bits → muestra las lecturas en cuatro pantallas.
- *
- * Cada 20 s publica primero en ThingSpeak y luego manda la misma lectura a la API
- * con el número de entrada de ThingSpeak (ts_entry_id), para que MariaDB no la guarde dos veces.
- * El WiFi y las llaves van en secretos.h (copien esp32/secretos.example.h; nunca se sube).
- */
-
 #include <WiFi.h>
 #include <WiFiClientSecure.h>
 #include <HTTPClient.h>
@@ -22,20 +6,16 @@
 #include <LiquidCrystal.h>
 #include "secretos.h"
 
-// ---------- CONFIGURACIÓN ----------
+const char* DISPOSITIVO = "esp32-1";
+const char* FIRMWARE    = "v1.8.1";
 
-const char* DISPOSITIVO = "esp32-1";   // así aparece en MariaDB
-const char* FIRMWARE    = "v1.8.1";    // súbanla cuando cambien el código
-
-// Pines
-#define TDS_PIN   36    // ADC1 (VP): sigue funcionando con el WiFi encendido
-#define TURB_PIN  34    // ADC1, solo entrada. TSW-10 alimentado a 3.3 V
-#define PH_PIN    35    // ADC1, solo entrada. Módulo 4502C (5 V) con divisor 10k/20k
+#define TDS_PIN   36
+#define TURB_PIN  34
+#define PH_PIN    35
 #define TEMP_PIN  21
 #define TRIG_PIN  16
-#define ECHO_PIN  17    // el echo del HC-SR04T sale a 5 V: bájenlo a 3.3 V en la PCB
+#define ECHO_PIN  17
 
-// Pines del LCD 16x2 (modo 4 bits)
 #define LCD_RS  32
 #define LCD_E   33
 #define LCD_D4  26
@@ -43,75 +23,56 @@ const char* FIRMWARE    = "v1.8.1";    // súbanla cuando cambien el código
 #define LCD_D6  14
 #define LCD_D7  13
 
-#define SCOUNT 30       // muestras (TDS, turbidez y pH) para la mediana
+#define SCOUNT 30
 
-// Calibración de turbidez: voltaje (mV) del sensor en agua CLARA (garrafón).
-// REEMPLAZA con tu medición: es el Vclear de la fórmula.
 #define TURB_CLARA_MV 1770
 
+#define PH_BUFFER_ALTO   6.86
+#define PH_BUFFER_BAJO   4.01
+#define PH_V_ALTO        2.52
+#define PH_V_BAJO        3.00
+#define PH_FACTOR_DIVISOR 1.5
 
-// Calibración de pH (dos puntos). Los voltajes son los del MÓDULO (ya sin el divisor).
-// REEMPLAZA PH_V_ALTO y PH_V_BAJO con lo que mediste en cada buffer.
-#define PH_BUFFER_ALTO   6.86    // pH del buffer 1
-#define PH_BUFFER_BAJO   4.01    // pH del buffer 2
-#define PH_V_ALTO        2.52    // voltaje (V) del módulo en el buffer de 6.86
-#define PH_V_BAJO        3.00    // voltaje (V) del módulo en el buffer de 4.01
-#define PH_FACTOR_DIVISOR 1.5    // (10k + 20k) / 20k. Si no usan divisor: 1.0
-
-// Campos de ThingSpeak
-#define TS_FIELD_PH            1     // cambien si su canal usa otro campo
+#define TS_FIELD_PH            1
 #define TS_FIELD_TURBIDEZ      2
 #define TS_FIELD_CONDUCTIVIDAD 3
 #define TS_FIELD_TEMPERATURA   4
 
-// Intervalos (ms)
 #define SAMPLE_INTERVAL      40
-#define READ_INTERVAL        1000    // el DS18B20 tarda hasta 750 ms en convertir
+#define READ_INTERVAL        1000
 #define SEND_INTERVAL        20000
-#define LCD_PAGE_INTERVAL    3000    // cada cuánto cambia la pantalla del LCD
+#define LCD_PAGE_INTERVAL    3000
 
-// Distancia (cm) del sensor a la superficie. Si la lectura es menor o igual
-// a este valor, se considera que hay agua y se envían los datos.
 #define DISTANCIA_MAX_AGUA_CM 30.0
-
-// ---------- VARIABLES GLOBALES ----------
 
 OneWire oneWire(TEMP_PIN);
 DallasTemperature tempSensor(&oneWire);
 
-// RS, E, D4, D5, D6, D7
 LiquidCrystal lcd(LCD_RS, LCD_E, LCD_D4, LCD_D5, LCD_D6, LCD_D7);
 
-int tdsBuffer[SCOUNT];        // milivolts
-int turbBuffer[SCOUNT];       // milivolts
-int phBuffer[SCOUNT];         // milivolts (en el pin, después del divisor)
+int tdsBuffer[SCOUNT];
+int turbBuffer[SCOUNT];
+int phBuffer[SCOUNT];
 int bufferIndex = 0;
 
-float temperatura   = NAN;    // °C
-float conductividad = NAN;    // µS/cm
-float tds           = NAN;    // ppm (conductividad x 0.5)
-float turbidezMV    = NAN;    // mV de la salida del TSW-10 (Vout)
-float turbidez      = NAN;    // % de turbidez (0 = clara, 100 = opaca)
-float phVoltaje     = NAN;    // V en la salida del módulo de pH
-float ph            = NAN;    // pH (0 a 14)
-float distancia     = NAN;    // cm del sensor a la superficie
+float temperatura   = NAN;
+float conductividad = NAN;
+float tds           = NAN;
+float turbidezMV    = NAN;
+float turbidez      = NAN;
+float phVoltaje     = NAN;
+float ph            = NAN;
+float distancia     = NAN;
 
 unsigned long lastSample = 0;
 unsigned long lastRead = 0;
 unsigned long lastSend = 0;
 
-// ---------- DETECCIÓN DE AGUA ----------
-
-// Hay agua si el sensor ultrasónico lee una distancia válida <= 30 cm.
-// Sin eco (NAN) se considera "sin agua".
 bool hayAgua() {
   if (isnan(distancia)) return false;
   return distancia <= DISTANCIA_MAX_AGUA_CM;
 }
 
-// ---------- PANTALLA LCD ----------
-
-// Escribe una línea completa (rellena con espacios, así no quedan restos).
 void lcdLinea(int fila, const char* texto) {
   char buf[17];
   snprintf(buf, sizeof(buf), "%-16s", texto);
@@ -126,7 +87,6 @@ void iniciarLCD() {
   lcdLinea(1, FIRMWARE);
 }
 
-// Alterna entre cuatro pantallas cada LCD_PAGE_INTERVAL ms.
 void actualizarLCD() {
   char l1[17], l2[17];
   int pagina = (millis() / LCD_PAGE_INTERVAL) % 4;
@@ -163,8 +123,6 @@ void actualizarLCD() {
   lcdLinea(1, l2);
 }
 
-// ---------- WIFI ----------
-
 void conectarWiFi() {
   if (WiFi.status() == WL_CONNECTED) return;
 
@@ -172,7 +130,6 @@ void conectarWiFi() {
   Serial.print(WIFI_SSID);
   WiFi.mode(WIFI_STA);
   if (WIFI_EMPRESARIAL) {
-    // Red con usuario + contraseña (PEAP). Tec-IoT solo pide contraseña: déjenlo en false.
     WiFi.begin(WIFI_SSID, WPA2_AUTH_PEAP, WIFI_USUARIO, WIFI_USUARIO, WIFI_PASSWORD);
   } else {
     WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
@@ -195,22 +152,18 @@ void conectarWiFi() {
   }
 }
 
-// ---------- ENVÍO ----------
-
-// Número para JSON: null si el sensor falló.
 String numeroJSON(float v, int decimales) {
   if (isnan(v)) return "null";
   return String(v, decimales);
 }
 
-// API de la laptop → MariaDB. Regresa el código HTTP (201 = guardado).
 int enviarAPI(long entradaTS) {
   String json = "{\"dispositivo\":\"" + String(DISPOSITIVO) + "\"";
   json += ",\"ph\":" + numeroJSON(ph, 2);
-  json += ",\"turbidez\":" + numeroJSON(turbidez, 1);   // porcentaje
+  json += ",\"turbidez\":" + numeroJSON(turbidez, 1);
   json += ",\"conductividad\":" + numeroJSON(conductividad, 1);
   json += ",\"temperatura\":" + numeroJSON(temperatura, 2);
-  if (entradaTS > 0) json += ",\"ts_entry_id\":" + String(entradaTS);   // evita duplicados con el puente
+  if (entradaTS > 0) json += ",\"ts_entry_id\":" + String(entradaTS);
   json += ",\"rssi\":" + String(WiFi.RSSI());
   json += ",\"firmware\":\"" + String(FIRMWARE) + "\"}";
 
@@ -229,14 +182,12 @@ int enviarAPI(long entradaTS) {
     Serial.println(" no llega a la laptop: revisen API_URL, Docker, firewall y que estén en la misma red");
   } else {
     Serial.print(" ");
-    Serial.println(http.getString());   // la API explica qué estuvo mal
+    Serial.println(http.getString());
   }
   http.end();
   return codigo;
 }
 
-// ThingSpeak → lo que lee la página en GitHub Pages. Se salta si no hay Write Key.
-// Regresa el número de entrada que asignó ThingSpeak (0 si no se publicó).
 long enviarThingSpeak() {
   if (strlen(TS_WRITE_KEY) < 10 || strncmp(TS_WRITE_KEY, "PEGAR", 5) == 0) return 0;
 
@@ -248,14 +199,14 @@ long enviarThingSpeak() {
   if (!isnan(temperatura))   url += "&field" + String(TS_FIELD_TEMPERATURA) + "=" + String(temperatura, 1);
 
   WiFiClientSecure cliente;
-  cliente.setInsecure();   // prototipo: HTTPS sin validar certificado
+  cliente.setInsecure();
   HTTPClient http;
   http.begin(cliente, url);
   int codigo = http.GET();
   long entrada = 0;
   Serial.print("ThingSpeak -> ");
   if (codigo == 200) {
-    entrada = http.getString().toInt();   // 0 = la rechazó por mandar muy seguido
+    entrada = http.getString().toInt();
     Serial.print("entrada ");
     Serial.println(entrada);
   } else {
@@ -265,7 +216,6 @@ long enviarThingSpeak() {
   return entrada;
 }
 
-// Solo envía si hay agua presente (distancia <= 30 cm).
 void enviarDatos() {
   if (!hayAgua()) {
     Serial.println("Sin agua detectada: no se envian datos");
@@ -273,30 +223,25 @@ void enviarDatos() {
   }
   conectarWiFi();
   if (WiFi.status() != WL_CONNECTED) return;
-  long entradaTS = enviarThingSpeak();   // primero ThingSpeak para saber su número de entrada
+  long entradaTS = enviarThingSpeak();
   enviarAPI(entradaTS);
 }
 
-// ---------- SENSOR DE TEMPERATURA (DS18B20) ----------
-
 void iniciarTemperatura() {
   tempSensor.begin();
-  tempSensor.setWaitForConversion(false);   // no frena el loop mientras convierte
+  tempSensor.setWaitForConversion(false);
   tempSensor.requestTemperatures();
 }
 
-// Lee la conversión anterior y pide la siguiente.
 float leerTemperatura() {
   float t = tempSensor.getTempCByIndex(0);
   tempSensor.requestTemperatures();
-  if (t == DEVICE_DISCONNECTED_C) {   // -127 = sensor desconectado
+  if (t == DEVICE_DISCONNECTED_C) {
     Serial.println("Error: DS18B20 no detectado");
     return NAN;
   }
   return t;
 }
-
-// ---------- MUESTREO ANALÓGICO (TDS, TURBIDEZ y pH) ----------
 
 void iniciarAnalogicos() {
   pinMode(TDS_PIN, INPUT);
@@ -304,8 +249,6 @@ void iniciarAnalogicos() {
   pinMode(PH_PIN, INPUT);
 }
 
-// Llamar seguido desde loop(); toma una muestra de cada sensor cada 40 ms.
-// analogReadMilliVolts usa la calibración de fábrica del ESP32.
 void muestrearAnalogicos() {
   if (millis() - lastSample >= SAMPLE_INTERVAL) {
     lastSample = millis();
@@ -334,44 +277,31 @@ int getMedianNum(int bArray[], int iFilterLen) {
   return (bTab[iFilterLen / 2] + bTab[iFilterLen / 2 - 1]) / 2;
 }
 
-// ---------- SENSOR TDS (Keyestudio TDS V1) ----------
-
-// Conductividad en µS/cm (curva del módulo). El TDS en ppm es la mitad.
 float leerConductividad(float tempC) {
   float voltaje = getMedianNum(tdsBuffer, SCOUNT) / 1000.0;
-  if (isnan(tempC)) tempC = 25.0;               // sin temperatura, se asume 25 °C
-  float coef = 1.0 + 0.02 * (tempC - 25.0);     // compensación por temperatura
+  if (isnan(tempC)) tempC = 25.0;
+  float coef = 1.0 + 0.02 * (tempC - 25.0);
   float v = voltaje / coef;
 
   return 133.42 * v * v * v - 255.86 * v * v + 857.39 * v;
 }
 
-// ---------- SENSOR DE TURBIDEZ (TSW-10, alimentado a 3.3 V) ----------
-
-// Vout en mV (mediana de las últimas muestras).
 float leerTurbidezMV() {
   return (float)getMedianNum(turbBuffer, SCOUNT);
 }
 
-// Turbidez (%) = 100 - (Vout / Vclear) * 100
-// 0 % = tan clara como tu referencia; 100 % = no pasa luz.
 float turbidezPorcentaje(float mv) {
   if (isnan(mv)) return NAN;
   float p = 100.0 - (mv / TURB_CLARA_MV) * 100.0;
-  if (p < 0.0)   p = 0.0;     // más clara que la referencia
+  if (p < 0.0)   p = 0.0;
   if (p > 100.0) p = 100.0;
   return p;
 }
 
-// ---------- SENSOR DE pH (módulo 4502C) ----------
-
-// Voltaje en la salida del módulo (mediana, compensando el divisor).
 float leerPHVoltaje() {
   return getMedianNum(phBuffer, SCOUNT) / 1000.0 * PH_FACTOR_DIVISOR;
 }
 
-// Calibración de dos puntos (recta entre los dos buffers).
-// Con el sensor desconectado el voltaje cae casi a 0: se reporta NAN.
 float phDesdeVoltaje(float v) {
   if (v < 0.3) return NAN;
   float pendiente = (PH_BUFFER_BAJO - PH_BUFFER_ALTO) / (PH_V_BAJO - PH_V_ALTO);
@@ -380,8 +310,6 @@ float phDesdeVoltaje(float v) {
   if (p > 14.0) p = 14.0;
   return p;
 }
-
-// ---------- SENSOR ULTRASÓNICO (HC-SR04T) ----------
 
 void iniciarUltrasonico() {
   pinMode(TRIG_PIN, OUTPUT);
@@ -395,12 +323,10 @@ float leerDistancia() {
   delayMicroseconds(10);
   digitalWrite(TRIG_PIN, LOW);
 
-  long duracion = pulseIn(ECHO_PIN, HIGH, 30000);  // timeout 30 ms
-  if (duracion == 0) return NAN;                   // sin eco
-  return duracion * 0.0343 / 2.0;                  // cm
+  long duracion = pulseIn(ECHO_PIN, HIGH, 30000);
+  if (duracion == 0) return NAN;
+  return duracion * 0.0343 / 2.0;
 }
-
-// ---------- SETUP / LOOP ----------
 
 void setup() {
   Serial.begin(115200);

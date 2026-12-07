@@ -1,14 +1,3 @@
-"""Arma el PDF del booklet a partir de booklet.html.
-
-1. Genera los códigos QR (img/qr_*.svg) con las ligas del proyecto.
-2. Abre booklet.html en Chrome sin ventana y lo imprime a ../Booklet_Water_Boys.pdf.
-
-    pip install segno playwright
-    python3 booklet/fuente/construir.py            # usa /usr/bin/google-chrome
-    python3 booklet/fuente/construir.py RUTA_A_CHROME
-
-Las capturas de la página se toman aparte con capturas.py.
-"""
 import pathlib, sys
 import segno
 from playwright.sync_api import sync_playwright

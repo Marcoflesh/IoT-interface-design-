@@ -239,6 +239,12 @@ Ninguna se manda por chat ni se sube a GitHub (`.env` y `secretos.h` están en `
 - Con pH ya hay 4 parámetros: el semáforo deja de estar en gris.
 - Docs: `esp32/README.md` (pines, JSON, calibración de turbidez y pH), `hardware/README.md`, `hardware/pcb/README.md` (pH: PCB 10 k/15 k vs protoboard 10 k/20 k), README, booklet (tarjeta pH "En uso", tabla, diagrama con pH, código, monitor serie, página nueva "Calibrar el pH" + detección de agua + LCD; 26 hojas).
 
+## Código sin comentarios (2026-12-07)
+- Pedido de Marco: quitar los comentarios de todos los archivos de código excepto `.env.example` y `esp32/secretos.example.h`.
+- 48 archivos: firmware (.ino), API y pruebas (.js), página (.js, .css, .html), migraciones (.sql), scripts (.sh, .ps1), Docker (Dockerfile, nginx .conf, compose .yml), Python (comentarios y docstrings) e `index.html`/`booklet.html`. Se hizo con analizadores por lenguaje (acorn para JS; léxicos propios con comillas, heredocs y here-strings para C, SQL, bash y PowerShell) para no tocar `#` ni `//` dentro de cadenas o URLs.
+- Sin tocar: `docs/js/vendor/chart.umd.min.js` (librería de terceros con su licencia), `.gitignore`, `.dockerignore`, `.gitattributes`, Markdown y KiCad. Los extractos de código dentro del booklet siguen con sus comentarios explicativos (son texto del documento).
+- Verificado: `node --check` de todos los .js, semáforo 12/12, API 21/21 con MariaDB real, migraciones 001–007 con el cliente `mariadb`, `bash -n` de los .sh, `py_compile`, `docker compose config` de los dos compose, firmware con g++ y encabezados simulados (mismos resultados que antes), página en Chrome sin errores de JS, regex de `configurar-pagina` sobre `config.js` (1, 1, 1), booklet se sigue generando. Los .ps1 se revisaron a mano (sin PowerShell en el entorno).
+
 ## Pendiente del equipo
 - Responder el banco de preguntas (divisores, fórmulas, pines) para el firmware real.
 - FEDORA.md Paso 10 (quitar el simulador) y luego conectar el ESP32 real con `esp32/README.md`.

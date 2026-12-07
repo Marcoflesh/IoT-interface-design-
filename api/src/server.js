@@ -1,10 +1,9 @@
-// Arranque de la API: conecta a MariaDB, asegura el esquema y escucha en el puerto 3000.
 const mariadb = require("mariadb");
 const { crearApp } = require("./app");
 const { migrar } = require("./migrar");
 
 const PUERTO = Number(process.env.PORT || 3000);
-const HOST = process.env.HOST || "0.0.0.0";   // 127.0.0.1 en Fedora (red del equipo)
+const HOST = process.env.HOST || "0.0.0.0";
 const API_KEY = process.env.ESP32_API_KEY || "";
 
 if (API_KEY.length < 16) {

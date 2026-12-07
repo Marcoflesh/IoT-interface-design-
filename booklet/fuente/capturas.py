@@ -1,11 +1,3 @@
-"""Toma las capturas de la página (docs/) que usa el booklet.
-
-Levanta un servidor local que sirve docs/ y una API falsa con lecturas de
-EJEMPLO (no son mediciones reales), abre la página en Chrome sin ventana y
-guarda las capturas en booklet/fuente/img/.
-
-    pip install playwright && python3 booklet/fuente/capturas.py
-"""
 import datetime, http.server, json, math, pathlib, socketserver, sys, threading
 from playwright.sync_api import sync_playwright
 
@@ -23,15 +15,14 @@ for i in range(N):
     turb = 3 + 1.5 * math.sin(i / 9)
     cond = 620 + 40 * math.sin(i / 11)
     temp = 23 + 1.2 * math.sin(i / 13)
-    if 40 <= i < 52:          # episodio de ejemplo: el agua se calienta y se enturbia
+    if 40 <= i < 52:
         temp = 41.5
         turb = 12.5
-    if 46 <= i < 49:          # y el pH sale de rango
+    if 46 <= i < 49:
         ph = 9.2
     LECTURAS.append({"id": i + 1, "fecha": t.strftime("%Y-%m-%dT%H:%M:%S.000Z"),
                      "dispositivo": "esp32-1", "ph": round(ph, 2), "turbidez": round(turb, 2),
                      "conductividad": round(cond), "temperatura": round(temp, 2), "rssi": -58})
-
 
 class Servidor(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *a, **k):
@@ -51,7 +42,6 @@ class Servidor(http.server.SimpleHTTPRequestHandler):
         self.send_header("Content-Type", "application/json")
         self.end_headers()
         self.wfile.write(cuerpo)
-
 
 socketserver.TCPServer.allow_reuse_address = True
 srv = socketserver.TCPServer(("127.0.0.1", 8769), Servidor)

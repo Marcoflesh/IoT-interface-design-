@@ -1,7 +1,4 @@
-﻿# Pone tu canal de ThingSpeak en la página publicada (docs\js\config.js) con los datos del .env.
-#   powershell -ExecutionPolicy Bypass -File scripts\windows\configurar-pagina.ps1   → Channel ID + Read API Key
-# Solo datos de LECTURA: la Write API Key nunca va en docs\ (es público).
-. "$PSScriptRoot\lib.ps1"
+﻿. "$PSScriptRoot\lib.ps1"
 
 $archivo = Join-Path $Raiz 'docs\js\config.js'
 $canal = Get-EnvValor 'THINGSPEAK_CHANNEL_ID'

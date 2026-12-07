@@ -1,15 +1,8 @@
-/*
- * app.js
- * Interfaz: navegación entre pantallas, semáforo, historial, alertas y ajustes.
- * Depende de: Chart (vendor), APP_CONFIG, Semaforo, Datos.
- */
 (function () {
   "use strict";
 
   var S = window.Semaforo;
   var CLAVE_LS = "calidadAgua.ajustes.v1";
-  // Sube cuando cambian los límites por defecto: los navegadores con Ajustes guardados de una versión
-  // anterior toman los nuevos de esos parámetros (2 = turbidez en % y temperatura hasta 40 °C).
   var VERSION_UMBRALES = 2;
   var CAMBIADOS_EN_V2 = ["turbidez", "temperatura"];
   var RUTAS = ["inicio", "historial", "alertas", "ajustes"];
@@ -28,8 +21,6 @@
     gris:     { etq: "Sin datos", desc: "Esperando lecturas de los sensores." }
   };
   var ICONOS = { verde: "✓", amarillo: "!", rojo: "✕", gris: "?" };
-
-  // ---------- Utilidades ----------
 
   function copiar(o) { return JSON.parse(JSON.stringify(o)); }
   function $(sel) { return document.querySelector(sel); }
@@ -59,9 +50,6 @@
     return rtf.format(Math.round(h / 24), "day");
   }
 
-  // ---------- Configuración (defecto + localStorage) ----------
-
-  // Sin modo demo: quien lo tenía guardado vuelve a ThingSpeak.
   var FUENTES = ["thingspeak", "api"];
 
   function configDefecto() {
@@ -75,22 +63,21 @@
     try {
       var guardada = JSON.parse(localStorage.getItem(CLAVE_LS) || "null");
       if (guardada) {
-        // "simulador" ya no existe: quien lo tenía guardado vuelve a la fuente por defecto.
         if (FUENTES.indexOf(guardada.fuente) >= 0) c.fuente = guardada.fuente;
         c.thingspeak = Object.assign(c.thingspeak, guardada.thingspeak || {});
         c.api = Object.assign(c.api || {}, guardada.api || {});
-        delete c.api.dispositivo;   // ya no hay filtro: solo existe esp32-1
+        delete c.api.dispositivo;
         c.intervaloSeg = guardada.intervaloSeg || c.intervaloSeg;
         c.criticoRojo = !!guardada.criticoRojo;
         if (guardada.umbrales) {
           var vieja = guardada.versionUmbrales !== VERSION_UMBRALES;
           S.CLAVES.forEach(function (k) {
-            if (vieja && CAMBIADOS_EN_V2.indexOf(k) >= 0) return;   // se quedan los nuevos por defecto
+            if (vieja && CAMBIADOS_EN_V2.indexOf(k) >= 0) return;
             c.umbrales[k] = Object.assign(c.umbrales[k], guardada.umbrales[k] || {});
           });
         }
       }
-    } catch (e) { /* almacenamiento no disponible: se usan los valores por defecto */ }
+    } catch (e) { }
     return c;
   }
 
@@ -103,8 +90,6 @@
       return true;
     } catch (e) { return false; }
   }
-
-  // ---------- Estado ----------
 
   var estado = {
     config: cargarConfig(),
@@ -134,8 +119,6 @@
     return "";
   }
 
-  // ---------- Carga de datos ----------
-
   function mismaFuente(a, b) {
     if (a.fuente !== b.fuente) return false;
     if (a.fuente === "api") return a.api.url === b.api.url;
@@ -152,7 +135,6 @@
     var c = estado.config;
     if (estado.solicitud === c) return;
     estado.solicitud = c;
-    // Al sondear en segundo plano, conservar la última conexión confirmada hasta recibir respuesta.
     if (estado.conexion !== "ok") estado.conexion = "pendiente";
     var btn = $("#btn-actualizar");
     btn.setAttribute("aria-busy", "true");
@@ -183,8 +165,6 @@
     var seg = Math.max(15, estado.config.intervaloSeg || 20);
     estado.temporizador = setInterval(function () { if (!document.hidden) actualizar(); }, seg * 1000);
   }
-
-  // ---------- Navegación ----------
 
   function leerRuta() {
     var partes = location.hash.replace(/^#/, "").split("/");
@@ -218,8 +198,6 @@
     }
   }
 
-  // ---------- Render general ----------
-
   function render() {
     renderNav();
     renderInicio();
@@ -235,8 +213,6 @@
       $("#conexion-texto").textContent = etiqueta;
     }
   }
-
-  // ---------- 1. Inicio ----------
 
   function construirTarjetas() {
     var cont = $("#variables");
@@ -286,17 +262,14 @@
     var vencida = l ? S.estaVencida(l.fecha, new Date(), c.minutosSinDatos) : true;
     var est = vencida ? "gris" : res.estado;
 
-    // Aviso de error
     var aviso = $("#aviso-error");
     aviso.hidden = !estado.error;
     aviso.textContent = estado.error || "";
 
-    // Línea de última lectura
     $("#ultima-lectura").textContent = l
       ? "Última lectura " + hace(l.fecha) + " · " + fHora.format(l.fecha) + (estado.canal ? " · " + estado.canal : "")
       : (estado.solicitud ? "Cargando lecturas…" : "Todavía no hay lecturas.");
 
-    // Semáforo
     var caja = $("#semaforo");
     caja.setAttribute("data-estado", est);
     var t = TEXTOS[est];
@@ -323,7 +296,6 @@
       });
     }
 
-    // Tarjetas
     S.CLAVES.forEach(function (k) {
       var card = document.querySelector('[data-var="' + k + '"]');
       var valor = l ? l[k] : null;
@@ -348,8 +320,6 @@
       card.setAttribute("aria-label", S.VARIABLES[k].nombre + ": " + conUnidad(k, valor) + ", " + chip.textContent + ", " + textoRango(k) + ". Ver historial.");
     });
   }
-
-  // ---------- 2. Historial ----------
 
   var pluginBanda = {
     id: "banda",
@@ -463,7 +433,6 @@
     $$("[data-rango]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-rango") === estado.rango)); });
     $("#hist-titulo").textContent = v.nombre + (v.unidad ? " (" + v.unidad + ")" : "") + " · " + textoRango(k);
 
-    // Estadísticas
     var validos = valores.filter(function (x) { return x !== null; });
     var enRango = validos.filter(function (x) { return !fueraDeRango(k, x); }).length;
     var stats = [
@@ -477,7 +446,6 @@
       return '<div class="estadistica"><p class="estadistica__etq">' + s[0] + '</p><p class="estadistica__val">' + s[1] + "</p></div>";
     }).join("");
 
-    // Gráfica
     if (!estado.grafica) crearGrafica();
     var g = estado.grafica;
     g.data.labels = datos.map(function (l) { return fCorta.format(l.fecha); });
@@ -493,7 +461,6 @@
     if (!vacio.hidden) vacio.textContent = "Aún no hay lecturas de " + v.nombre + ".";
     g.update(movimiento.matches ? "none" : undefined);
 
-    // Tabla (más reciente primero)
     $("#hist-tabla").innerHTML = datos.slice().reverse().map(function (l) {
       var r = clasificar(l);
       var celdas = S.CLAVES.map(function (c) {
@@ -506,8 +473,6 @@
 
   function chipEstado(e) { return { verde: "ok", amarillo: "fuera", rojo: "rojo", gris: "sin-dato" }[e]; }
   function nombreEstado(e) { return { verde: "Verde", amarillo: "Amarillo", rojo: "Rojo", gris: "Sin datos" }[e]; }
-
-  // ---------- 3. Alertas ----------
 
   function calcularEventos() {
     var eventos = [], previo = null;
@@ -524,7 +489,6 @@
   function renderAlertas() {
     var eventos = calcularEventos();
 
-    // Distribución de estados
     var conteo = { verde: 0, amarillo: 0, rojo: 0, gris: 0 };
     estado.lecturas.forEach(function (l) { conteo[clasificar(l).estado]++; });
     var total = estado.lecturas.length;
@@ -542,13 +506,11 @@
       return '<li><span class="punto bg-' + e + '"></span>' + nombreEstado(e) + " <strong>" + fmt(conteo[e] / total * 100, 0) + " %</strong></li>";
     }).join("");
 
-    // Insignia de navegación: cuántas veces pasó a amarillo o rojo
     var alertas = eventos.filter(function (e) { return e.a === "amarillo" || e.a === "rojo"; }).length;
     var badge = $("#badge-alertas");
     badge.hidden = alertas === 0;
     badge.textContent = alertas;
 
-    // Lista
     $$("[data-filtro]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-filtro") === estado.filtro)); });
     var visibles = eventos.filter(function (e) { return estado.filtro === "todas" || e.a === estado.filtro; });
     var lista = $("#lista-alertas");
@@ -578,8 +540,6 @@
         '<span class="evento__hora"><time datetime="' + e.lectura.fecha.toISOString() + '">' + fFecha.format(e.lectura.fecha) + "</time><br>" + hace(e.lectura.fecha) + "</span></li>";
     }).join("");
   }
-
-  // ---------- 4. Ajustes ----------
 
   function construirTablaUmbrales() {
     var pasos = { ph: "0.1", turbidez: "0.5", conductividad: "10" };
@@ -654,7 +614,6 @@
     $$("[data-thingspeak]").forEach(function (campo) { campo.hidden = fuente !== "thingspeak"; });
   }
 
-  // Una prueba se refiere al borrador actual, que puede diferir de la fuente guardada.
   var revisionPrueba = 0;
   function limpiarPrueba() {
     revisionPrueba++;
@@ -706,8 +665,6 @@
       if (recuperarLecturas) actualizar();
     }
   }
-
-  // ---------- Eventos ----------
 
   function conectarEventos() {
     window.addEventListener("hashchange", function () { mostrarRuta(true); });
@@ -770,8 +727,6 @@
       mensaje($("#ajustes-estado"), "Valores por defecto cargados. Presiona Guardar para aplicarlos.");
     });
   }
-
-  // ---------- Arranque ----------
 
   construirTarjetas();
   construirTablaUmbrales();

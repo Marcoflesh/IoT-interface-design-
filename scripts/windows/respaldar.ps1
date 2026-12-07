@@ -1,8 +1,4 @@
-﻿# Respaldo y restauración de la MariaDB del contenedor.
-#   powershell -ExecutionPolicy Bypass -File scripts\windows\respaldar.ps1
-#   powershell -ExecutionPolicy Bypass -File scripts\windows\respaldar.ps1 -Restaurar respaldos\<archivo>.sql.gz
-# Guarda los últimos 14 en la carpeta respaldos\ (está en .gitignore).
-param([string]$Restaurar = '')
+﻿param([string]$Restaurar = '')
 . "$PSScriptRoot\lib.ps1"
 
 $base = Get-EnvValor 'DB_NAME' 'calidad_agua'
@@ -22,7 +18,6 @@ if ($Restaurar) {
 
 New-Item -ItemType Directory -Force -Path (Join-Path $Raiz 'respaldos') | Out-Null
 $nombre = "${base}_$(Get-Date -Format 'yyyyMMdd_HHmmss').sql.gz"
-# El volcado se comprime dentro del contenedor y se copia tal cual (PowerShell 5.1 cambiaría la codificación con >).
 docker exec -e "MYSQL_PWD=$root" calidad-agua-db sh -c "mariadb-dump -u root --single-transaction --routines --triggers --databases $base | gzip > /tmp/$nombre"
 if ($LASTEXITCODE -ne 0) { Write-Mal 'Falló el respaldo (¿DB_ROOT_PASSWORD correcta?).'; exit 1 }
 docker cp "calidad-agua-db:/tmp/$nombre" (Join-Path $Raiz "respaldos\$nombre") | Out-Null

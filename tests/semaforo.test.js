@@ -1,5 +1,3 @@
-// Pruebas de la lógica del semáforo. Ejecutar: node --test tests/*.test.js
-// Regla: verde 4 de 4 en rango · amarillo 3 o 2 de 4 · rojo 1 o 0 de 4 · gris si falta una lectura.
 const test = require("node:test");
 const assert = require("node:assert");
 const S = require("../docs/js/semaforo.js");

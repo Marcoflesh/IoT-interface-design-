@@ -1,21 +1,10 @@
-# Variante para Fedora Linux usando la MariaDB YA INSTALADA en tu computadora
-# (la misma que ves en la terminal y en DBeaver). No levanta MariaDB en Docker.
-#
-#   docker compose -f docker-compose.fedora.yml up -d --build
-#
-# Ambos servicios usan la red del equipo (network_mode: host):
-#   - la API llega a MariaDB en 127.0.0.1:3306 sin abrir MariaDB a la red
-#   - nginx escucha en el puerto 8080 de la laptop (página + /api para el ESP32)
-# Los volúmenes llevan ":z" para que SELinux (activo en Fedora) permita leerlos.
-# Guía completa: guias/FEDORA.md
-
 services:
   api:
     build: ./api
     container_name: calidad-agua-api
     network_mode: host
     environment:
-      HOST: 127.0.0.1                  # la API solo escucha dentro de la laptop; el ESP32 entra por nginx
+      HOST: 127.0.0.1
       PORT: 3000
       DB_HOST: ${DB_HOST:-127.0.0.1}
       DB_PORT: ${DB_PORT:-3306}
@@ -23,7 +12,7 @@ services:
       DB_USER: ${DB_USER:-agua}
       DB_PASSWORD: ${DB_PASSWORD:?Falta DB_PASSWORD en .env}
       ESP32_API_KEY: ${ESP32_API_KEY:?Falta ESP32_API_KEY en .env}
-      THINGSPEAK_CHANNEL_ID: ${THINGSPEAK_CHANNEL_ID:-}   # enlaza cada lectura con su entrada de ThingSpeak (sin duplicados)
+      THINGSPEAK_CHANNEL_ID: ${THINGSPEAK_CHANNEL_ID:-}
     restart: unless-stopped
 
   web:
@@ -37,8 +26,6 @@ services:
       - api
     restart: unless-stopped
 
-  # Puente ThingSpeak → MariaDB (opcional):
-  #   docker compose -f docker-compose.fedora.yml --profile thingspeak up -d
   puente:
     build: ./api
     container_name: calidad-agua-puente

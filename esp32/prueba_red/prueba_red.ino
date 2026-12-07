@@ -1,19 +1,3 @@
-/*
- * prueba_red.ino
- * Sketch de diagnóstico: súbanlo ANTES del firmware real para saber si la red sirve.
- * No usa sensores. Abran el Monitor serie a 115200.
- *
- * Revisa, en orden:
- *   1) Que el ESP32 entre al WiFi (normal o con usuario, según secretos.h)
- *   2) Que tenga internet (ThingSpeak)
- *   3) Que vea a la laptop:     GET  http://IP:8080/api/salud      → 200
- *   4) Que la llave sea la buena: POST vacío a /api/lecturas → 400 (llave OK) o 401 (llave mal).
- *      No guarda ninguna lectura: en MariaDB solo entran las del firmware real (esp32-1).
- * Y lo repite cada 30 s, para que puedan arreglar el firewall o la IP y ver el cambio sin resubir.
- *
- * Copien ../secretos.h dentro de esta carpeta (prueba_red/secretos.h). Está en .gitignore.
- */
-
 #include <WiFi.h>
 #include <WiFiClientSecure.h>
 #include <HTTPClient.h>
@@ -30,7 +14,6 @@ bool conectarWiFi(unsigned long esperaMs = 20000) {
 
   WiFi.mode(WIFI_STA);
   if (WIFI_EMPRESARIAL) {
-    // PEAP + MSCHAPv2, sin certificado. Requiere el core de ESP32 2.0.3 o más nuevo.
     WiFi.begin(WIFI_SSID, WPA2_AUTH_PEAP, WIFI_USUARIO, WIFI_USUARIO, WIFI_PASSWORD);
   } else {
     WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
@@ -79,8 +62,6 @@ bool probarSalud() {
   return false;
 }
 
-// Manda un cuerpo vacío: la API revisa la llave antes que los datos, así que
-// 400 = llave correcta (y no se guarda nada) · 401 = llave incorrecta.
 void probarLlave() {
   HTTPClient http;
   http.begin(API_URL);

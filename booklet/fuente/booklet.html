@@ -3,12 +3,6 @@
 <head>
 <meta charset="utf-8">
 <title>Water Boys · Booklet del proyecto</title>
-<!--
-  Fuente del booklet. Formato tomado del "NodeMCU Project Booklet" de la clase:
-  hojas de 436.5 × 612 pt, portada oscura, separadores de color con números de
-  pixel, barra negra con el nombre de la sección, materiales, conexiones,
-  código y resultado. Para armar el PDF: python3 booklet/fuente/construir.py
--->
 <style>
   @page { size: 436.5pt 612pt; margin: 0; }
   :root {
@@ -53,7 +47,6 @@
   .captura { border: .8pt solid var(--linea); border-radius: 8pt; overflow: hidden; box-shadow: 0 2pt 6pt rgba(12,35,64,.12); }
   .captura img { display: block; width: 100%; }
 
-  /* ---------- Portada ---------- */
   .portada { background: #16191e; }
   .portada::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(255,255,255,.035) 0 3pt, transparent 3pt 9pt); }
   .portada .marco { position: absolute; top: 18pt; left: 18pt; right: 18pt; bottom: 70pt; background: #fff; }
@@ -67,7 +60,6 @@
   .portada .curso { position: absolute; left: 18pt; bottom: 18pt; color: #b9c4d3; font-size: 7pt; line-height: 1.5; }
   .portada .curso b { color: #fff; }
 
-  /* ---------- Separadores ---------- */
   .separador { color: #fff; }
   .separador .pix { position: absolute; top: 46pt; left: 34pt; }
   .separador .pix rect { fill: #fff; }
@@ -81,13 +73,11 @@
   .separador .qr img { width: 62pt; height: 62pt; background: #fff; padding: 3pt; border-radius: 3pt; }
   .separador .qr .url { font-size: 5.6pt; margin-top: 2pt; opacity: .85; word-break: break-all; }
 
-  /* ---------- Contenido ---------- */
   .indice { list-style: none; padding: 0; margin: 0; }
   .indice li { display: flex; align-items: baseline; gap: 4pt; margin-bottom: 7.5pt; font-size: 8.6pt; }
   .indice li .relleno { flex: 1; border-bottom: .8pt dotted #9aa6b5; transform: translateY(-2pt); }
   .indice li.sub { padding-left: 12pt; font-size: 7.8pt; color: var(--gris); margin-bottom: 5pt; }
 
-  /* ---------- Tarjetas del kit ---------- */
   .kit { display: grid; grid-template-columns: 112pt 1fr; gap: 6pt 10pt; align-items: center; margin-bottom: 9pt; }
   .kit svg { width: 112pt; height: 76pt; }
   .kit b { display: block; font-size: 8.6pt; color: var(--navy); margin-bottom: 2pt; }
@@ -96,7 +86,6 @@
   .etiqueta { display: inline-block; font-size: 6pt; font-weight: 700; padding: 1pt 4pt; border-radius: 3pt; background: #e3f2ea; color: var(--verde); margin-left: 3pt; vertical-align: 1pt; }
   .etiqueta.pend { background: #fff1dc; color: #7a5010; }
 
-  /* ---------- Descargas ---------- */
   .descarga { display: grid; grid-template-columns: 58pt 1fr; gap: 9pt; align-items: center; margin-bottom: 8pt; }
   .descarga img { width: 58pt; height: 58pt; }
   .descarga.der { grid-template-columns: 1fr 58pt; text-align: right; }
@@ -114,7 +103,6 @@
 </head>
 <body>
 
-<!-- ============================== PORTADA ============================== -->
 <section class="hoja portada">
   <div class="marco">
     <img class="logo-grande" src="../../docs/assets/favicon.svg" alt="">
@@ -124,20 +112,16 @@
         <defs>
           <linearGradient id="agua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E6BB5" stop-opacity=".55"/><stop offset="1" stop-color="#0C2340" stop-opacity=".9"/></linearGradient>
         </defs>
-        <!-- vaso con agua -->
         <path d="M250 70 h110 l-10 200 h-90 z" fill="none" stroke="#8fb2df" stroke-width="2"/>
         <path d="M254 130 q26 -8 51 0 t51 0 l-7 140 h-88 z" fill="url(#agua)"/>
-        <!-- sondas dentro del agua -->
         <rect x="270" y="40" width="10" height="190" rx="4" fill="#2b2f36" stroke="#5d6673"/>
         <rect x="270" y="222" width="10" height="16" rx="3" fill="#c9d1db"/>
         <rect x="295" y="55" width="8" height="180" rx="4" fill="#c8ced6"/>
         <rect x="318" y="48" width="12" height="160" rx="5" fill="#e9edf2" stroke="#9aa6b5"/>
         <circle cx="324" cy="214" r="9" fill="#e9edf2" stroke="#9aa6b5"/>
-        <!-- cables -->
         <path d="M275 40 C 275 10, 210 20, 190 70" fill="none" stroke="#333a44" stroke-width="3"/>
         <path d="M299 55 C 299 20, 220 30, 196 80" fill="none" stroke="#c0392b" stroke-width="2.4"/>
         <path d="M324 48 C 324 5, 230 25, 202 90" fill="none" stroke="#2E6BB5" stroke-width="2.4"/>
-        <!-- placa ESP32 -->
         <g transform="translate(40 60) rotate(-18 80 100)">
           <rect x="0" y="0" width="150" height="230" rx="8" fill="#1d1f24" stroke="#3a3f48" stroke-width="2"/>
           <rect x="28" y="16" width="94" height="92" rx="3" fill="#b9bfc8" stroke="#8a919b"/>
@@ -153,7 +137,6 @@
             <circle cx="140" cy="20" r="3"/><circle cx="140" cy="31" r="3"/><circle cx="140" cy="42" r="3"/><circle cx="140" cy="53" r="3"/><circle cx="140" cy="64" r="3"/><circle cx="140" cy="75" r="3"/><circle cx="140" cy="86" r="3"/><circle cx="140" cy="97" r="3"/><circle cx="140" cy="108" r="3"/><circle cx="140" cy="119" r="3"/><circle cx="140" cy="130" r="3"/><circle cx="140" cy="141" r="3"/><circle cx="140" cy="152" r="3"/><circle cx="140" cy="163" r="3"/><circle cx="140" cy="174" r="3"/><circle cx="140" cy="185" r="3"/><circle cx="140" cy="196" r="3"/><circle cx="140" cy="207" r="3"/><circle cx="140" cy="218" r="3"/>
           </g>
         </g>
-        <!-- ondas WiFi -->
         <g fill="none" stroke="#8fb2df" stroke-width="2.4" stroke-linecap="round">
           <path d="M60 40 a26 26 0 0 1 36 0"/><path d="M50 30 a40 40 0 0 1 56 0"/><path d="M40 20 a54 54 0 0 1 76 0"/>
         </g>
@@ -164,7 +147,6 @@
   <div class="sello"><img src="../../docs/assets/favicon.svg" alt="">Water Boys</div>
 </section>
 
-<!-- ============================== BIENVENIDA ============================== -->
 <section class="hoja">
   <div class="cuerpo" style="top:60pt">
     <p>¡Bienvenido! Este booklet explica, paso a paso, cómo armamos <b>Water Boys</b>: un monitor de calidad del agua hecho con un ESP32 que mide el agua cada 20 segundos, guarda las lecturas en la nube y en una base de datos propia, y las muestra en una página web con un semáforo fácil de entender.</p>
@@ -185,7 +167,6 @@
   <div class="num">2</div>
 </section>
 
-<!-- ============================== CONTENIDO ============================== -->
 <section class="hoja">
   <div class="cuerpo" style="top:60pt">
     <h2 style="text-align:center;margin-bottom:18pt">Contenido</h2>
@@ -194,7 +175,6 @@
   <div class="num">3</div>
 </section>
 
-<!-- ============================== DESCARGAS ============================== -->
 <section class="hoja" data-toc="Descargas necesarias">
   <div class="barra">Descargas necesarias</div>
   <div class="cuerpo">
@@ -209,7 +189,6 @@
   <div class="num">4</div>
 </section>
 
-<!-- ============================== 01 KIT ============================== -->
 <section class="hoja separador" style="background:var(--azul)" data-sep="01" data-toc="Presentación del kit">
   <svg class="pix" data-num="01" width="200" height="150"></svg>
   <h1>Presentación<br>del kit</h1>
@@ -275,7 +254,6 @@
   <div class="num">7</div>
 </section>
 
-<!-- ============================== 02 CONEXIONES ============================== -->
 <section class="hoja separador" style="background:var(--teal)" data-sep="02" data-toc="Conexiones">
   <svg class="pix" data-num="02" width="200" height="150"></svg>
   <h1>Conexiones<br>del circuito</h1>
@@ -349,7 +327,6 @@
   <div class="num">11</div>
 </section>
 
-<!-- ============================== 03 FIRMWARE ============================== -->
 <section class="hoja separador" style="background:var(--pizarra)" data-sep="03" data-toc="Programa del ESP32">
   <svg class="pix" data-num="03" width="200" height="150"></svg>
   <h1>Programa<br>del ESP32</h1>
@@ -520,7 +497,6 @@ Agua:si 18 cm    TDS: 306 ppm     WiFi: OK       V pH: 2.477 V</pre>
   <div class="num">16</div>
 </section>
 
-<!-- ============================== 04 NUBE ============================== -->
 <section class="hoja separador" style="background:var(--azul-2)" data-sep="04" data-toc="Nube y base de datos">
   <svg class="pix" data-num="04" width="200" height="150"></svg>
   <h1>Nube y<br>base de datos</h1>
@@ -610,7 +586,6 @@ docker compose --profile thingspeak up -d --build</pre>
   <div class="num">17</div>
 </section>
 
-<!-- ============================== 05 PÁGINA ============================== -->
 <section class="hoja separador" style="background:var(--cian)" data-sep="05" data-toc="Página web">
   <svg class="pix" data-num="05" width="200" height="150"></svg>
   <h1>Página web<br>con semáforo</h1>
@@ -679,7 +654,6 @@ docker compose --profile thingspeak up -d --build</pre>
   <div class="num">21</div>
 </section>
 
-<!-- ============================== REFERENCIAS ============================== -->
 <section class="hoja" data-toc="Referencias">
   <div class="barra">Referencias</div>
   <div class="cuerpo" style="font-size:7.5pt">
@@ -719,7 +693,6 @@ docker compose --profile thingspeak up -d --build</pre>
   <div class="num">22</div>
 </section>
 
-<!-- ============================== CONTRAPORTADA ============================== -->
 <section class="hoja contra">
   <div class="centro">
     <img class="qr" src="img/qr_repo.svg" alt="">
@@ -734,7 +707,6 @@ docker compose --profile thingspeak up -d --build</pre>
 </section>
 
 <script>
-/* Números de pixel de los separadores (estilo del booklet de referencia). */
 var DIGITOS = {
   "0": ["11111","10001","10001","10001","10001","10001","11111"],
   "1": ["00100","01100","00100","00100","00100","00100","01110"],
@@ -756,7 +728,6 @@ document.querySelectorAll("svg.pix").forEach(function (svg) {
   svg.innerHTML = html;
 });
 
-/* Números de página e índice automáticos. */
 var hojas = document.querySelectorAll(".hoja");
 hojas.forEach(function (h, i) { var n = h.querySelector(".num"); if (n) n.textContent = i + 1; });
 var indice = document.getElementById("indice");
@@ -768,7 +739,6 @@ hojas.forEach(function (h, i) {
   indice.appendChild(li);
 });
 
-/* Diagrama de conexiones (figura 2.1). */
 (function () {
   var izq = ["3V3","EN","VP 36","VN 39","34","35","32","33","25","26","27","14","12","GND","13","SD2","SD3","CMD","5V"];
   var der = ["GND","23","22","TX","RX","21","GND","19","18","5","17","16","4","0","2","15","SD1","SD0","CLK"];
@@ -810,34 +780,26 @@ hojas.forEach(function (h, i) {
       : '<rect x="' + (x - 9) + '" y="' + (yy - 3.5) + '" width="18" height="7" rx="2" fill="#e8d3a8" stroke="#8a6d3b" stroke-width=".7"/>';
     return t + '<text x="' + (vertical ? x + 6 : x) + '" y="' + (vertical ? yy + 2 : yy - 6) + '" font-size="5.8" fill="#5b6675"' + (vertical ? "" : ' text-anchor="middle"') + '>' + et + '</text>';
   }
-  // rieles del ESP32
   s += riel(X0 - 5, y(0), "3V3", "end") + riel(X0 - 5, y(13), "GND", "end") + riel(X0 - 5, y(18), "5V", "end") + riel(X1 + 5, y(0), "GND") + riel(X1 + 5, y(6), "GND");
-  // TDS (izquierda arriba): A → VP 36
   s += caja(8, 10, 78, 60, "TDS Keyestudio", "#1f5fbf", [["A", null], ["+", "3V3"], ["−", "GND"]]);
   s += cable("M86 35 H120 V" + y(2) + " H" + (X0 + 4), "#2E6BB5");
-  // TSW-10: salida directa → GPIO 34, alimentado a 3.3 V
   s += caja(8, 78, 78, 60, "TSW-10", "#6b7c93", [["OUT", null], ["VCC", "3V3"], ["GND", "GND"]]);
   s += cable("M86 103 H112 V" + y(4) + " H" + (X0 + 4), "#8e44ad");
-  // PH-4502C: Po → divisor 10k/20k → GPIO 35
   s += caja(8, 146, 78, 60, "PH-4502C", "#1d3f87", [["Po", null], ["V+", "5V"], ["G", "GND"]]);
   s += cable("M86 171 H132 V" + y(5) + " H" + (X0 + 4), "#1d3f87");
   s += resistencia(101, 171, false, "10k/20k");
-  // LCD 16x2 (izquierda abajo): RS 32, E 33, D4 26, D5 27, D6 14, D7 13
   s += caja(8, 224, 78, 102, "LCD 16x2", "#1d6b3a", [["RS", null], ["E", null], ["D4", null], ["D5", null], ["D6", null], ["D7", null]]);
   var lcd = [[249, 96, 6], [262, 104, 7], [275, 112, 9], [288, 120, 10], [301, 128, 11], [314, 92, 14]];
   lcd.forEach(function (c, k) { s += cable("M86 " + c[0] + " H" + c[1] + " V" + y(c[2]) + " H" + (X0 + 4), k % 2 ? "#0F7C8C" : "#0b6666"); });
   s += '<text x="47" y="338" text-anchor="middle" font-size="5.8" fill="#5b6675">VDD, VSS, RW (GND) y V0</text><text x="47" y="345" text-anchor="middle" font-size="5.8" fill="#5b6675">según el módulo</text>';
-  // DS18B20 (derecha arriba): DQ → GPIO 21, pull-up 4.7k a 3V3
   s += caja(294, 130, 78, 60, "DS18B20", "#3A4F7A", [["DQ", null], ["VDD", "3V3"], ["GND", "GND"]], true);
   s += cable("M" + (X1 - 4) + " " + y(5) + " H262 V155 H294", "#c9a227");
   s += '<circle cx="270" cy="155" r="1.8" fill="#c9a227"/>' + cable("M270 155 V134", "#c9a227") + resistencia(270, 125, true, "4.7k") + cable("M270 116 V109", "#c0392b");
   s += '<text x="270" y="105" text-anchor="middle" font-size="6.2" font-weight="700" fill="#c0392b">3V3</text>';
-  // HC-SR04T (derecha abajo): Echo → divisor → 17, Trig → 16
   s += caja(294, 250, 78, 73, "HC-SR04T", "#1d6b3a", [["Echo", null], ["Trig", null], ["VCC", "5V"], ["GND", "GND"]], true);
   s += cable("M" + (X1 - 4) + " " + y(10) + " H252 V275 H294", "#16a085");
   s += cable("M" + (X1 - 4) + " " + y(11) + " H262 V288 H294", "#d35400");
   s += resistencia(278, 275, false, "1k/2k");
-  // leyenda
   s += '<g font-size="6.6" fill="#3a4350"><line x1="8" y1="366" x2="26" y2="366" stroke="#3a4350" stroke-width="1.6"/><text x="30" y="368.5">Señal hacia el ESP32</text>';
   s += '<rect x="11" y="376" width="12" height="6" rx="2" fill="#e8d3a8" stroke="#8a6d3b" stroke-width=".7"/><text x="30" y="381.5">Resistencia / divisor</text>';
   s += '<text x="8" y="398">Todas las GND van juntas.</text><text x="8" y="410">5V = pin 5V/VIN del ESP32.</text></g>';

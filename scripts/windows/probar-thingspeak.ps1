@@ -1,7 +1,4 @@
-﻿# Prueba tu canal de ThingSpeak con los datos del .env.
-#   powershell -ExecutionPolicy Bypass -File scripts\windows\probar-thingspeak.ps1            → lee el canal
-#   powershell -ExecutionPolicy Bypass -File scripts\windows\probar-thingspeak.ps1 -Escribir  → además escribe una lectura
-param([switch]$Escribir)
+﻿param([switch]$Escribir)
 . "$PSScriptRoot\lib.ps1"
 $Api = 'https://api.thingspeak.com'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12

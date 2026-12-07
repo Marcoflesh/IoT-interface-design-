@@ -1,13 +1,6 @@
 #!/usr/bin/env bash
-# Ver desde la terminal que los datos están llegando a MariaDB (sin DBeaver).
-#
-#   bash scripts/fedora/ver-mariadb.sh            → una foto del estado
-#   bash scripts/fedora/ver-mariadb.sh --seguir   → se actualiza cada 5 s (Ctrl+C para salir)
-#
-# Entra como el usuario de la app (DB_USER / DB_PASSWORD del .env), solo lectura.
 set -uo pipefail
 cd "$(dirname "$0")/../.." || exit 1
-# shellcheck source=scripts/fedora/lib-mariadb.sh
 source scripts/fedora/lib-mariadb.sh
 
 [ -f .env ] || { echo "Falta .env"; exit 1; }
@@ -20,7 +13,6 @@ MYSQL_PWD=$(leer_env DB_PASSWORD)
 
 consulta() { mariadb -h "$DB_HOST" -P "$DB_PORT" -u "$DB_USER" "$DB_NAME" --table -e "$1"; }
 
-# Hora de México (UTC-6, sin horario de verano desde 2022). En la base todo está en UTC.
 LOCAL="CONVERT_TZ(%s, '+00:00', '-06:00')"
 printf -v FECHA_L "$LOCAL" "l.fecha"
 printf -v ULTIMA_L "$LOCAL" "ultima_conexion"

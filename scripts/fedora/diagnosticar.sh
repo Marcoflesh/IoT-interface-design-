@@ -1,8 +1,4 @@
 #!/usr/bin/env bash
-# ¿Por qué no abre http://localhost:8080? Revisa Docker, contenedores, puerto, página, API y SELinux,
-# y dice qué hacer en cada caso. No cambia nada.
-#
-# Uso:  bash scripts/fedora/diagnosticar.sh
 set -uo pipefail
 cd "$(dirname "$0")/../.." || exit 1
 

@@ -1,6 +1,4 @@
-﻿# Revisa que todo funcione en Windows: Docker, contenedores, página, API, MariaDB, red y firewall.
-#   powershell -ExecutionPolicy Bypass -File scripts\windows\probar-conexion.ps1
-. "$PSScriptRoot\lib.ps1"
+﻿. "$PSScriptRoot\lib.ps1"
 $Puerto = Get-EnvValor 'WEB_PUERTO' '8080'
 $Base = "http://localhost:$Puerto"
 
@@ -40,7 +38,6 @@ try {
 } catch { Write-Mal 'La API no responde en /api/salud.'; Write-Info 'docker logs calidad-agua-api' }
 
 $llave = Get-EnvValor 'ESP32_API_KEY'
-# Cuerpo vacío: la API revisa la llave antes que los datos. 400 = llave buena (no se guarda nada), 401 = mala.
 try {
   Invoke-RestMethod "$Base/api/lecturas" -Method Post -ContentType 'application/json' -Headers @{ 'X-API-Key' = $llave } -Body '{}' -TimeoutSec 5 | Out-Null
   Write-Mal 'La API aceptó un cuerpo vacío (no debería).'

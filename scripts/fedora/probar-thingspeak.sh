@@ -1,12 +1,6 @@
 #!/usr/bin/env bash
-# Prueba tu canal de ThingSpeak con los datos del .env y explica qué está mal si no puede leerlo.
-#
-#   bash scripts/fedora/probar-thingspeak.sh             → lee el canal (Channel ID + Read API Key)
-#   bash scripts/fedora/probar-thingspeak.sh --escribir  → además escribe una lectura de prueba (Write Key)
-#                                                         (no lo uses en el canal que vas a presentar)
 set -uo pipefail
 cd "$(dirname "$0")/../.." || exit 1
-# shellcheck source=scripts/fedora/lib-mariadb.sh
 source scripts/fedora/lib-mariadb.sh
 
 ok()   { printf '\033[32m✓ %s\033[0m\n' "$1"; }
@@ -17,8 +11,6 @@ API=${THINGSPEAK_API:-https://api.thingspeak.com}
 [ -f .env ] || { mal "Falta .env en $(pwd) (cp .env.example .env)"; exit 1; }
 ok "Leyendo $(pwd)/.env"
 
-# Si una variable aparece varias veces, gana la ÚLTIMA. Avisa, porque es un error muy común
-# (pegar la llave arriba y dejar abajo la línea vacía de la plantilla).
 revisar_repetida() {
   local n lineas
   n=$(grep -cE "^[[:space:]]*$1[[:space:]]*=" .env || true)
@@ -29,7 +21,6 @@ revisar_repetida() {
   fi
   if [ "$n" -eq 0 ]; then
     mal "No hay ninguna línea $1= en el .env."
-    # ¿Hay una con nombre parecido? (ej. THINGSPEAK_READ_ID en lugar de THINGSPEAK_READ_KEY)
     local parecida
     parecida=$(grep -noE "^[[:space:]]*${1%_*}_[A-Za-z_]*[[:space:]]*=" .env | head -1 | tr -d ' =')
     [ -n "$parecida" ] && info "En la línea ${parecida%%:*} está ${parecida#*:}: cámbiale el nombre a $1"
@@ -38,10 +29,8 @@ revisar_repetida() {
   return 0
 }
 
-# Muestra una llave sin revelarla completa: primeras 4 letras, últimas 2 y su largo.
 enmascarar() { local k=$1; [ ${#k} -le 6 ] && printf '%s' "${k//?/•}" || printf '%s…%s' "${k:0:4}" "${k: -2}"; }
 
-# Revisa que una llave de ThingSpeak tenga 16 letras/números; si no, dice qué caracteres sobran.
 revisar_llave() {
   local nombre=$1 valor=$2
   if [ -z "$valor" ]; then mal "$nombre está vacía."; return 1; fi
@@ -78,7 +67,6 @@ if [ -n "$LEER" ] && [ "$LEER" = "$ESCRIBIR" ]; then
 fi
 [ "$FALLAS" -eq 0 ] || { echo; echo "Corrige lo de arriba en el .env y vuelve a correr este script."; exit 1; }
 
-# 1) Escritura de prueba (opcional)
 if [ "${1:-}" = "--escribir" ]; then
   revisar_llave THINGSPEAK_WRITE_KEY "$ESCRIBIR" || exit 1
   R=$(curl -s --max-time 15 "$API/update?api_key=$ESCRIBIR&field1=7.21&field2=1.3&field3=640&field4=22.5")
@@ -89,8 +77,7 @@ if [ "${1:-}" = "--escribir" ]; then
   esac
 fi
 
-# 2) Lectura con la Read Key
-leer_canal() {   # $1 = llave (puede ir vacía) → deja CODIGO y CUERPO
+leer_canal() {
   local url="$API/channels/$CANAL/feeds.json?results=3" r
   [ -n "$1" ] && url="$url&api_key=$1"
   r=$(curl -s --max-time 15 -w '\n%{http_code}' "$url")
@@ -126,7 +113,6 @@ print("  Última entrada: %s" % ("ninguna todavía (canal limpio)" if not f else
       f[-1].get("field1"), f[-1].get("field2"), f[-1].get("field3"), f[-1].get("field4"))))
 '
 
-# ¿De verdad es privado? Sin llave debería rechazar.
 leer_canal ""
 if [ "$CUERPO" != "-1" ] && [ "$CODIGO" = "200" ]; then
   printf '\033[33m! El canal se puede leer sin llave: es público. Si lo quieres privado: Sharing → Keep channel view private.\033[0m\n'

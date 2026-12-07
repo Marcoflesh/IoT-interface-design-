@@ -1,7 +1,3 @@
--- Migración 001 · tabla de lecturas y resumen diario.
--- Cada archivo de esta carpeta se aplica una sola vez, en orden, y queda
--- registrado en schema_migraciones. Todas las sentencias son idempotentes.
-
 CREATE TABLE IF NOT EXISTS schema_migraciones (
   version  CHAR(3)      NOT NULL PRIMARY KEY,
   nombre   VARCHAR(100) NOT NULL,

@@ -1,24 +1,17 @@
-// Validación de lo que manda el ESP32. Sin dependencias, para poder probarla sola.
-
-// Rangos físicos posibles de cada sensor: lo que caiga fuera es un error de lectura,
-// no agua "mala". (Los umbrales de calidad del semáforo viven en la página.)
 const LIMITES_FISICOS = {
   ph: [0, 14],
-  turbidez: [0, 100],       // % (0 = agua limpia)
+  turbidez: [0, 100],
   conductividad: [0, 20000],
   temperatura: [-10, 100]
 };
 
-// Un solo dispositivo: el ESP32 del equipo. Lo que llega directo y lo que copia el puente
-// desde ThingSpeak se guarda con este mismo nombre.
 const DISPOSITIVO = "esp32-1";
 
-// Datos de diagnóstico opcionales (no cuentan como lectura de calidad).
 const LIMITES_DIAGNOSTICO = {
-  rssi: [-120, 0],          // dBm
-  ph_v: [0, 5],             // voltaje del módulo de pH
-  turbidez_v: [0, 5],       // voltaje del sensor de turbidez
-  conductividad_v: [0, 5]   // voltaje del módulo TDS
+  rssi: [-120, 0],
+  ph_v: [0, 5],
+  turbidez_v: [0, 5],
+  conductividad_v: [0, 5]
 };
 
 const RE_ID = /^[A-Za-z0-9_-]{1,32}$/;
@@ -60,7 +53,6 @@ function validarLectura(cuerpo) {
   }
   lectura.dispositivo = DISPOSITIVO;
 
-  // entry_id que ThingSpeak le dio a esta misma lectura: así el puente no la copia otra vez.
   const ts = cuerpo.ts_entry_id;
   if (ts !== undefined && ts !== null && (!Number.isInteger(ts) || ts < 1)) {
     return { error: "ts_entry_id debe ser un entero mayor que 0 o null." };

@@ -1,18 +1,8 @@
-// Puente ThingSpeak → MariaDB.
-// Cada PUENTE_INTERVALO segundos lee las lecturas nuevas del canal y las copia a la tabla lecturas
-// (origen = 'thingspeak') como dispositivo esp32-1. No duplica: usa el entry_id de ThingSpeak, también
-// el que el ESP32 manda junto con su lectura directa a la API. Si la laptop estuvo apagada,
-// al volver trae lo que falta (hasta las últimas 8000 entradas que guarda el canal) con su hora original.
-//
-//   node src/puente-thingspeak.js
-//
-// Variables: THINGSPEAK_CHANNEL_ID, THINGSPEAK_READ_KEY (si el canal es privado),
-// PUENTE_INTERVALO, TS_CAMPO_PH/TURBIDEZ/CONDUCTIVIDAD/TEMPERATURA y las DB_* de la API.
 "use strict";
 
 const { validarLectura, DISPOSITIVO } = require("./validar");
 
-const MAX_THINGSPEAK = 8000;   // lo más que entrega ThingSpeak por consulta
+const MAX_THINGSPEAK = 8000;
 
 function aNumero(v) {
   if (v === null || v === undefined || v === "") return null;
@@ -20,7 +10,6 @@ function aNumero(v) {
   return Number.isFinite(n) ? n : null;
 }
 
-// Una entrada de ThingSpeak → fila para MariaDB (o el motivo por el que se descarta).
 function feedALectura(feed, campos) {
   const { lectura, error } = validarLectura({
     ph: aNumero(feed[campos.ph]),
@@ -48,21 +37,16 @@ async function leerFeed(cfg, resultados) {
   return json.feeds;
 }
 
-// Última entrada que copió el puente. Las que el ESP32 mandó directo (origen api) no cuentan:
-// así, si una lectura no llegó a la API, el puente todavía la copia.
 async function ultimoEntry(pool, canal) {
   const filas = await pool.query("SELECT COALESCE(MAX(ts_entry_id), 0) AS ultimo FROM lecturas WHERE ts_canal = ? AND origen = 'thingspeak'", [canal]);
   return Number(filas[0].ultimo);
 }
 
-// Una pasada del puente. Devuelve cuántas lecturas copió y cuántas descartó.
 async function sincronizar(pool, cfg, log = () => {}) {
   const ultimo = await ultimoEntry(pool, cfg.canal);
   let feeds = await leerFeed(cfg, 100);
-  // Primera vez o hueco (la laptop estuvo apagada): pedir todo el historial disponible.
   if (feeds.length && feeds[0].entry_id > ultimo + 1) feeds = await leerFeed(cfg, MAX_THINGSPEAK);
 
-  // Las que ya están (copiadas antes o mandadas directo por el ESP32 con su ts_entry_id) se saltan.
   const ids = feeds.map((f) => f.entry_id).filter(Number.isInteger);
   const yaEstan = new Set();
   if (ids.length) {
@@ -112,7 +96,7 @@ function configDesdeEntorno(env = process.env) {
     base: (env.THINGSPEAK_URL || "https://api.thingspeak.com").replace(/\/$/, ""),
     canal: env.THINGSPEAK_CHANNEL_ID || "",
     readKey: env.THINGSPEAK_READ_KEY || "",
-    dispositivo: DISPOSITIVO,   // lo copiado de ThingSpeak va al mismo esp32-1
+    dispositivo: DISPOSITIVO,
     intervalo: Math.max(15, Number(env.PUENTE_INTERVALO || 60)),
     campos: {
       ph: env.TS_CAMPO_PH || "field1",

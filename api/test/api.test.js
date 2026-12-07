@@ -1,7 +1,3 @@
-// Pruebas de la API.
-//   Unitarias (siempre):     npm test
-//   Con MariaDB real:        TEST_DB_USER=... TEST_DB_PASSWORD=... TEST_DB_NAME=... npm test
-//   + permisos mínimos:      además TEST_DB_APP_USER=... TEST_DB_APP_PASSWORD=... (usuario con SELECT, INSERT, UPDATE)
 const test = require("node:test");
 const assert = require("node:assert");
 const { validarLectura, leerLimite, leerDispositivo } = require("../src/validar");
@@ -176,7 +172,6 @@ conDB("ESP32 directo + puente de ThingSpeak: una sola fila por lectura en esp32-
   await migrar(pool, { log: () => {} });
   await pool.query("DELETE FROM lecturas");
 
-  // ThingSpeak falso con 3 entradas: 10 y 11 también llegaron directo a la API; 12 solo a ThingSpeak.
   const feeds = [10, 11, 12].map((id, i) => ({
     entry_id: id, created_at: `2026-11-24T19:0${i}:00Z`, field1: null, field2: null, field3: "410", field4: "22.5"
   }));
@@ -192,7 +187,6 @@ conDB("ESP32 directo + puente de ThingSpeak: una sola fila por lectura en esp32-
   const cfg = { ...configDesdeEntorno({ THINGSPEAK_CHANNEL_ID: "123" }), base: `http://127.0.0.1:${ts.address().port}` };
 
   try {
-    // 10: primero la API y luego el puente. 11: el puente se adelantó y luego llega la API.
     assert.strictEqual((await post({ conductividad: 410, temperatura: 22.5, rssi: -60, ts_entry_id: 10 })).status, 201);
     await pool.query("INSERT INTO lecturas (fecha, dispositivo, origen, ts_canal, ts_entry_id, conductividad, temperatura) VALUES ('2026-11-24 19:01:00', 'esp32-1', 'thingspeak', 123, 11, 410, 22.5)");
     assert.strictEqual((await post({ conductividad: 410, temperatura: 22.5, rssi: -61, ts_entry_id: 11 })).status, 201, "si ya estaba, la completa");
@@ -208,7 +202,6 @@ conDB("ESP32 directo + puente de ThingSpeak: una sola fila por lectura en esp32-
       ["esp32-1", "thingspeak", 12, null]
     ]);
 
-    // Sin Channel ID configurado en la API, el ts_entry_id se ignora (no hay con qué enlazarlo).
     const sinCanal = crearApp(pool, KEY).listen(0);
     await fetch(`http://127.0.0.1:${sinCanal.address().port}/api/lecturas`, {
       method: "POST", headers: { "Content-Type": "application/json", "X-API-Key": KEY }, body: JSON.stringify({ ph: 7, ts_entry_id: 99 })
@@ -241,7 +234,7 @@ conDB("migración 006: deja solo esp32-1, junta lo de ThingSpeak y quita distanc
 
     const sql = fs.readFileSync(path.join(__dirname, "..", "migraciones", "006_solo_esp32_1.sql"), "utf8");
     for (const s of sentencias(sql)) await pool.query(s);
-    for (const s of sentencias(sql)) await pool.query(s);   // dos veces: no debe fallar
+    for (const s of sentencias(sql)) await pool.query(s);
 
     const lect = await pool.query("SELECT dispositivo, ph FROM lecturas ORDER BY ph");
     assert.deepStrictEqual(lect.map((f) => [f.dispositivo, f.ph]), [["esp32-1", 7.1], ["esp32-1", 7.2]]);
@@ -297,12 +290,12 @@ conDB("migración 007: turbidez en %, borra valores viejos en NTU mayores a 100"
   try {
     await migrar(pool, { log: () => {} });
     await pool.query("DELETE FROM lecturas");
-    await pool.query("ALTER TABLE lecturas MODIFY COLUMN turbidez DECIMAL(7,2) NULL");   // como estaba antes
+    await pool.query("ALTER TABLE lecturas MODIFY COLUMN turbidez DECIMAL(7,2) NULL");
     await pool.query("INSERT INTO lecturas (fecha, dispositivo, ph, turbidez, temperatura) VALUES (NOW(3), 'esp32-1', 7.1, 3.5, 22), (NOW(3), 'esp32-1', 7.2, 850, 23)");
 
     const sql = fs.readFileSync(path.join(__dirname, "..", "migraciones", "007_turbidez_porcentaje.sql"), "utf8");
     for (const s of sentencias(sql)) await pool.query(s);
-    for (const s of sentencias(sql)) await pool.query(s);   // dos veces: no debe fallar
+    for (const s of sentencias(sql)) await pool.query(s);
 
     const filas = await pool.query("SELECT ph, turbidez, temperatura FROM lecturas ORDER BY ph");
     assert.deepStrictEqual(filas.map((f) => [f.ph, f.turbidez, f.temperatura]), [[7.1, 3.5, 22], [7.2, null, 23]]);

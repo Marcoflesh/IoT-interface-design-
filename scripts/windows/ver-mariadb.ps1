@@ -1,14 +1,10 @@
-﻿# Ver desde PowerShell que los datos llegan a MariaDB (sin DBeaver).
-#   powershell -ExecutionPolicy Bypass -File scripts\windows\ver-mariadb.ps1           → una foto
-#   powershell -ExecutionPolicy Bypass -File scripts\windows\ver-mariadb.ps1 -Seguir   → cada 5 s (Ctrl+C)
-param([switch]$Seguir)
+﻿param([switch]$Seguir)
 . "$PSScriptRoot\lib.ps1"
 
 $usuario = Get-EnvValor 'DB_USER' 'agua'
 $clave = Get-EnvValor 'DB_PASSWORD'
 $base = Get-EnvValor 'DB_NAME' 'calidad_agua'
 
-# Hora de México (UTC-6); en la base todo está en UTC.
 $consultas = @(
   @{ titulo = '== ESP32 (¿hace cuánto mandó datos?)'; sql = @'
 SELECT id AS dispositivo,

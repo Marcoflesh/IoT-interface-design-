@@ -1,13 +1,6 @@
 #!/usr/bin/env bash
-# Pone tu canal de ThingSpeak en la página publicada (docs/js/config.js) usando los datos del .env,
-# para que GitHub Pages lea las lecturas del ESP32.
-#
-#   bash scripts/configurar-pagina.sh     → escribe Channel ID y Read API Key (el canal es privado)
-#
-# Solo pone datos de LECTURA. La Write API Key nunca va en docs/ (es público).
 set -euo pipefail
 cd "$(dirname "$0")/.." || exit 1
-# shellcheck source=scripts/fedora/lib-mariadb.sh
 source scripts/fedora/lib-mariadb.sh
 
 ARCHIVO=docs/js/config.js

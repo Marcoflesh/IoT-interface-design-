@@ -1,6 +1,4 @@
-﻿# Deja que el ESP32 llegue a tu compu por el puerto de la página (WEB_PUERTO del .env, 8080 si no lo cambiaste). Corre en PowerShell COMO ADMINISTRADOR:
-#   powershell -ExecutionPolicy Bypass -File scripts\windows\abrir-firewall.ps1
-. "$PSScriptRoot\lib.ps1"
+﻿. "$PSScriptRoot\lib.ps1"
 
 $admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 if (-not $admin) {
@@ -12,7 +10,6 @@ if (-not $admin) {
 $Puerto = Get-EnvValor 'WEB_PUERTO' '8080'
 $Nombre = "Calidad del Agua $Puerto"
 
-# 1) Red en modo Privado (en Pública Windows bloquea conexiones entrantes)
 $perfil = Get-NetConnectionProfile | Where-Object { $_.IPv4Connectivity -eq 'Internet' } | Select-Object -First 1
 if ($perfil -and "$($perfil.NetworkCategory)" -eq 'Public') {
   Write-Aviso "La red '$($perfil.Name)' está como Pública."
@@ -25,7 +22,6 @@ if ($perfil -and "$($perfil.NetworkCategory)" -eq 'Public') {
   }
 } elseif ($perfil) { Write-Ok "Red '$($perfil.Name)' en modo $($perfil.NetworkCategory)" }
 
-# 2) Regla de entrada para el puerto, solo en redes Privadas
 if (Get-NetFirewallRule -DisplayName $Nombre -ErrorAction SilentlyContinue) {
   Write-Ok "La regla '$Nombre' ya existía"
 } else {
